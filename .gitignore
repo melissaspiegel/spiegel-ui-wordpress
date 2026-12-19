@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Generated build output
+dist/
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log

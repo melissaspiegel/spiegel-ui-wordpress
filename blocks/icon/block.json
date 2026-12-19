@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "spiegel/mdui-icon",
+  "version": "0.1.0",
+  "title": "MDUI Icon",
+  "category": "spiegel-ui",
+  "icon": "screenoptions",
+  "description": "MDUI Icon web component.",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./editor.js"
+}

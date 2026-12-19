@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "spiegel/mdui-top-app-bar",
+  "version": "0.1.0",
+  "title": "MDUI Top App Bar",
+  "category": "spiegel-ui",
+  "icon": "screenoptions",
+  "description": "MDUI Top App Bar web component.",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./editor.js"
+}

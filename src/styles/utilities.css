@@ -1,0 +1,52 @@
+/* Display */
+.d-flex {
+  display: flex;
+}
+
+.d-grid {
+  display: grid;
+}
+
+/* Flex direction */
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+/* Alignment */
+.align-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+/* Spacing */
+.gap-sm {
+  gap: var(--spiegel-space-sm);
+}
+
+.gap-md {
+  gap: var(--spiegel-space-md);
+}
+
+.gap-lg {
+  gap: var(--spiegel-space-lg);
+}
+
+/* Sizing */
+.w-full {
+  width: 100%;
+}
+
+.min-w-0 {
+  min-width: 0;
+}

@@ -1,0 +1,1 @@
+export { SpiegelHeader } from './spiegel-header.js';

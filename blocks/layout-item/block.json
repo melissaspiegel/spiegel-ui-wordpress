@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "spiegel/mdui-layout-item",
+  "version": "0.1.0",
+  "title": "MDUI Layout Item",
+  "category": "spiegel-ui",
+  "icon": "screenoptions",
+  "description": "MDUI Layout Item web component.",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./editor.js"
+}

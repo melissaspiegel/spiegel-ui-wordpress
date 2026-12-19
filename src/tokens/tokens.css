@@ -1,0 +1,29 @@
+:root {
+  /* Typography */
+  --spiegel-font-family: system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+
+  /* Spacing */
+  --spiegel-space-xs: 4px;
+  --spiegel-space-sm: 8px;
+  --spiegel-space-md: 16px;
+  --spiegel-space-lg: 24px;
+  --spiegel-space-xl: 32px;
+
+  /* Layout */
+  --spiegel-header-height: 64px;
+  --spiegel-sidebar-width: 240px;
+
+  /* Border radius */
+  --spiegel-radius-sm: 8px;
+  --spiegel-radius-md: 12px;
+  --spiegel-radius-lg: 20px;
+
+  /* Semantic colors inherited from MDUI */
+  --spiegel-primary: rgb(var(--mdui-color-primary));
+  --spiegel-surface: rgb(var(--mdui-color-surface));
+  --spiegel-on-surface: rgb(var(--mdui-color-on-surface));
+
+  --spiegel-border:
+    rgb(var(--mdui-color-outline-variant));
+}

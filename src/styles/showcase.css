@@ -1,0 +1,32 @@
+.showcase-section {
+  margin-bottom: var(--spiegel-space-xl);
+  padding: var(--spiegel-space-lg);
+  border: 1px solid var(--spiegel-border);
+  border-radius: var(--spiegel-radius-md);
+  scroll-margin-top: 24px;
+}
+
+.component-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spiegel-space-md);
+  padding-block: var(--spiegel-space-lg);
+}
+
+.color-swatch {
+  min-width: 120px;
+  border: 1px solid var(--spiegel-border);
+  border-radius: var(--spiegel-radius-md);
+  overflow: hidden;
+}
+
+.color-swatch div {
+  height: 80px;
+}
+
+.color-swatch p {
+  margin: 0;
+  padding: 12px;
+  font-size: 14px;
+}

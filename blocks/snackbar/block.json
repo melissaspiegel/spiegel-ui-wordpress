@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "spiegel/mdui-snackbar",
+  "version": "0.1.0",
+  "title": "MDUI Snackbar",
+  "category": "spiegel-ui",
+  "icon": "screenoptions",
+  "description": "MDUI Snackbar web component.",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./editor.js"
+}

@@ -1,0 +1,19 @@
+/* Consistent box sizing throughout the Light DOM */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default browser body spacing */
+body {
+  margin: 0;
+}
+
+/* Normalize content spacing */
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}

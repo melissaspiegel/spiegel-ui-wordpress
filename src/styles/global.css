@@ -1,0 +1,16 @@
+/* Inheritable application typography */
+:root {
+  font-family: var(--spiegel-font-family);
+}
+
+/* Application-level background and foreground */
+body {
+  font-family: inherit;
+  background: var(--spiegel-surface);
+  color: var(--spiegel-on-surface);
+}
+
+/* MDUI typography */
+mdui-button {
+  font-family: inherit;
+}
