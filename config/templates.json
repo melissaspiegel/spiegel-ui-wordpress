@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "name": "front-page",
+      "renderer": "front-page"
+    },
+    {
+      "name": "home",
+      "renderer": "home"
+    },
+    {
+      "name": "index",
+      "renderer": "index"
+    },
+    {
+      "name": "page",
+      "renderer": "page"
+    },
+    {
+      "name": "single",
+      "renderer": "single"
+    },
+    {
+      "name": "archive",
+      "renderer": "archive"
+    },
+    {
+      "name": "search",
+      "renderer": "search"
+    },
+    {
+      "name": "404",
+      "renderer": "404"
+    },
+    {
+      "name": "page-no-title",
+      "title": "Page without title",
+      "renderer": "content",
+      "layout": "container",
+      "showTitle": false,
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "full-width",
+      "title": "Full width",
+      "renderer": "content",
+      "layout": "container-fluid",
+      "showTitle": true,
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "narrow-content",
+      "title": "Narrow content",
+      "renderer": "content",
+      "layout": "narrow",
+      "showTitle": true,
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "sidebar-left",
+      "title": "Left sidebar",
+      "renderer": "content",
+      "layout": "sidebar-left",
+      "showTitle": true,
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "sidebar-right",
+      "title": "Right sidebar",
+      "renderer": "content",
+      "layout": "sidebar-right",
+      "showTitle": true,
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "blank-canvas",
+      "title": "Blank canvas",
+      "renderer": "content",
+      "layout": "blank",
+      "showTitle": false,
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "landing-page",
+      "title": "Landing page",
+      "renderer": "content",
+      "layout": "container-fluid",
+      "showTitle": false,
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "documentation",
+      "title": "Documentation",
+      "renderer": "content",
+      "layout": "sidebar-left",
+      "showTitle": true,
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "page-ui-gallery",
+      "title": "UI component gallery",
+      "renderer": "gallery",
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    }
+  ]
+}

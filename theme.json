@@ -13,7 +13,72 @@
       "name": "page-no-title",
       "title": "Page without title",
       "postTypes": [
-        "page"
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "full-width",
+      "title": "Full width",
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "narrow-content",
+      "title": "Narrow content",
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "sidebar-left",
+      "title": "Left sidebar",
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "sidebar-right",
+      "title": "Right sidebar",
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "blank-canvas",
+      "title": "Blank canvas",
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "landing-page",
+      "title": "Landing page",
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "documentation",
+      "title": "Documentation",
+      "postTypes": [
+        "page",
+        "post"
+      ]
+    },
+    {
+      "name": "page-ui-gallery",
+      "title": "UI component gallery",
+      "postTypes": [
+        "page",
+        "post"
       ]
     }
   ]

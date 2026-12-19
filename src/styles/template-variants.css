@@ -1,0 +1,17 @@
+/* Responsive template variants, independent of MDUI Shadow DOM. */
+.container.spiegel-narrow { max-width: 48rem; }
+.spiegel-template-grid { display: grid; gap: 2rem; align-items: start; }
+.spiegel-template-content { min-width: 0; grid-area: content; }
+.spiegel-template-sidebar { min-width: 0; grid-area: sidebar; }
+.spiegel-sidebar-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.spiegel-template-grid { grid-template-areas: "content" "sidebar"; }
+@media (min-width: 992px) {
+  .spiegel-template-grid.sidebar-left {
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+    grid-template-areas: "sidebar content";
+  }
+  .spiegel-template-grid.sidebar-right {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+    grid-template-areas: "content sidebar";
+  }
+}

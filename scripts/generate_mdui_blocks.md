@@ -17,3 +17,7 @@ python3 scripts/generate_theme_templates.py
 python3 scripts/generate_theme_templates.py --apply
 ```
 
+```
+
+```
+
