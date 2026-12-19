@@ -4,7 +4,7 @@
     const { createElement: el, Fragment } = wp.element;
     const { InspectorControls, useBlockProps } = wp.blockEditor;
     const { PanelBody, TextControl, ToggleControl, SelectControl } = wp.components;
-    const config = {"name": "spiegel/mdui-menu", "title": "MDUI Menu", "tag": "mdui-menu", "attributes": {"label": {"type": "string", "default": ""}, "mdui_selects": {"type": "string", "default": ""}, "mdui_value": {"type": "string", "default": ""}, "mdui_dense": {"type": "string", "default": ""}, "mdui_submenu_trigger": {"type": "string", "default": ""}, "mdui_submenu_open_delay": {"type": "string", "default": ""}, "mdui_submenu_close_delay": {"type": "string", "default": ""}}, "fields": [{"kind": "select", "options": ["single", "multiple"], "default": "", "help": "Controls whether menu items can be selected. They are not selectable by default. Possible values:\n• single: Only one item can be selected at a time.\n• multiple: Multiple items can be selected.", "type": "|  'single'\n    |  'multiple' | undefined", "name": "selects", "key": "mdui_selects"}, {"kind": "text", "options": [], "default": "", "help": "The value of the selected <mdui-menu-item>.\n\nNote: The HTML attribute always accepts a string and can only be used as an initial value when selects=\"single\". The JavaScript property is a string when selects=\"single\" and an array of strings when selects=\"multiple\". When selects=\"multiple\", update the JavaScript property to change this value.", "type": "string | string[] | undefined", "name": "value", "key": "mdui_value"}, {"kind": "boolean", "options": [], "default": "false", "help": "Indicates whether the menu items use a compact layout.", "type": "boolean", "name": "dense", "key": "mdui_dense"}, {"kind": "text", "options": [], "default": "click hover", "help": "Defines how submenus open. Multiple space-separated values are supported. Possible values:\n• click: Opens the submenu when the menu item is clicked.\n• hover: Opens the submenu when hovering over a menu item.\n• focus: Opens the submenu when the menu item receives focus.\n• manual: Submenus can only be opened and closed programmatically; no other trigger methods can be specified.", "type": "|  'click'\n    |  'hover'\n    |  'focus'\n    |  'manual'\n    | string", "name": "submenu-trigger", "key": "mdui_submenu_trigger"}, {"kind": "number", "options": [], "default": "200", "help": "The delay (in milliseconds) before a submenu opens on hover.", "type": "number", "name": "submenu-open-delay", "key": "mdui_submenu_open_delay"}, {"kind": "number", "options": [], "default": "200", "help": "The delay (in milliseconds) before a submenu closes on hover.", "type": "number", "name": "submenu-close-delay", "key": "mdui_submenu_close_delay"}], "slots": ["(default)"], "events": ["change"]};
+    const config = {"name": "spiegel/mdui-menu", "title": "MDUI Menu", "tag": "mdui-menu", "attributes": {"label": {"type": "string", "default": ""}, "mdui_selects": {"type": "string", "default": ""}, "mdui_value": {"type": "string", "default": ""}, "mdui_dense": {"type": "string", "default": ""}, "mdui_submenu_trigger": {"type": "string", "default": ""}, "mdui_submenu_open_delay": {"type": "string", "default": ""}, "mdui_submenu_close_delay": {"type": "string", "default": ""}}, "fields": [{"kind": "select", "options": ["single", "multiple"], "default": "", "help": "Controls whether menu items can be selected. They are not selectable by default. Possible values:\n• single: Only one item can be selected at a time.\n• multiple: Multiple items can be selected.", "type": "|  'single'\n    |  'multiple' | undefined", "name": "selects", "key": "mdui_selects"}, {"kind": "text", "options": [], "default": "", "help": "The value of the selected <mdui-menu-item>.\n\nNote: The HTML attribute always accepts a string and can only be used as an initial value when selects=\"single\". The JavaScript property is a string when selects=\"single\" and an array of strings when selects=\"multiple\". When selects=\"multiple\", update the JavaScript property to change this value.", "type": "string | string[] | undefined", "name": "value", "key": "mdui_value"}, {"kind": "boolean", "options": [], "default": "false", "help": "Indicates whether the menu items use a compact layout.", "type": "boolean", "name": "dense", "key": "mdui_dense"}, {"kind": "text", "options": [], "default": "click hover", "help": "Defines how submenus open. Multiple space-separated values are supported. Possible values:\n• click: Opens the submenu when the menu item is clicked.\n• hover: Opens the submenu when hovering over a menu item.\n• focus: Opens the submenu when the menu item receives focus.\n• manual: Submenus can only be opened and closed programmatically; no other trigger methods can be specified.", "type": "|  'click'\n    |  'hover'\n    |  'focus'\n    |  'manual'\n    | string", "name": "submenu-trigger", "key": "mdui_submenu_trigger"}, {"kind": "number", "options": [], "default": "200", "help": "The delay (in milliseconds) before a submenu opens on hover.", "type": "number", "name": "submenu-open-delay", "key": "mdui_submenu_open_delay"}, {"kind": "number", "options": [], "default": "200", "help": "The delay (in milliseconds) before a submenu closes on hover.", "type": "number", "name": "submenu-close-delay", "key": "mdui_submenu_close_delay"}], "groups": [], "slots": ["(default)"], "events": ["change"]};
 
     function renderProps(attributes) {
         const props = {};
@@ -19,13 +19,63 @@
         return props;
     }
 
+    function effectiveValue(field, attrs) {
+        const current = attrs[field.key] ?? '';
+        return current === '' ? (field.default || '') : String(current);
+    }
+
+    function visible(field, attrs) {
+        if (field.hidden) return false;
+        return (field.visibleWhen || []).every(rule => {
+            const source = config.fields.find(candidate => candidate.name === rule.field);
+            if (!source) return false;
+            const value = effectiveValue(source, attrs);
+            switch (rule.operator) {
+                case 'empty': return value.trim() === '';
+                case 'notEmpty': return value.trim() !== '';
+                case 'equals': return value === String(rule.value);
+                case 'notEquals': return value !== String(rule.value);
+                default: return false;
+            }
+        });
+    }
+
+    function propertyPanels(attrs, setAttributes) {
+        const seen = new Set();
+        const panels = [];
+        const fields = config.fields.filter(field => visible(field, attrs));
+        for (const group of config.groups || []) {
+            const children = (group.fields || [])
+                .map(name => fields.find(field => field.name === name))
+                .filter(field => field && !seen.has(field.name))
+                .map(field => {
+                    seen.add(field.name);
+                    return control(field, attrs, setAttributes);
+                });
+            if (children.length) {
+                panels.push(el(PanelBody, {
+                    key: group.id, title: group.title, initialOpen: !!group.initialOpen
+                }, ...children));
+            }
+        }
+        const ungrouped = fields.filter(field => !seen.has(field.name));
+        if (ungrouped.length) {
+            panels.push(el(PanelBody, {
+                key: 'ungrouped',
+                title: (config.groups || []).length ? 'Other MDUI attributes' : 'MDUI attributes',
+                initialOpen: !(config.groups || []).length
+            }, ...ungrouped.map(field => control(field, attrs, setAttributes))));
+        }
+        return panels;
+    }
+
     function control(field, attrs, setAttributes) {
         const current = attrs[field.key] ?? '';
         const effective = current === '' ? field.default : current;
         const change = (value) => setAttributes({ [field.key]: String(value) });
         const common = {
             key: field.key,
-            label: field.name,
+            label: field.label || field.name,
             help: field.help
     ? el(
         'span',
@@ -56,7 +106,7 @@
             ...common,
             type: field.kind === 'number' ? 'number' : 'text',
             value: current,
-            placeholder: field.default || undefined,
+            placeholder: field.placeholder || field.default || undefined,
             onChange: change
         });
     }
@@ -68,7 +118,7 @@
 
         edit({ attributes, setAttributes }) {
             const blockProps = useBlockProps();
-            const controls = config.fields.map(field => control(field, attributes, setAttributes));
+            const panels = propertyPanels(attributes, setAttributes);
             return el(Fragment, null,
                 el(InspectorControls, null,
                     el(PanelBody, { title: 'Content', initialOpen: true },
@@ -79,7 +129,7 @@
                             help: 'For components accepting plain default-slot text.'
                         })
                     ),
-                    el(PanelBody, { title: 'MDUI attributes', initialOpen: true }, ...controls),
+                    ...panels,
                     el(PanelBody, { title: 'Additional API', initialOpen: false },
                         el('p', null, 'Named slots, compound children, methods and events require component-specific adapters.'),
                         el('p', null, 'Slots: ' + (config.slots.join(', ') || 'None documented')),

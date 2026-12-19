@@ -77,6 +77,45 @@ def read_docs(path):
     return result
 
 
+def load_overrides(path):
+    """Keep project-specific editor rules outside the generator."""
+    if not path.is_file():
+        print(f"No override configuration at {path}; using generic controls.")
+        return {}
+    data = read_json(path)
+    if data.get("schemaVersion") != 1:
+        raise SystemExit("Unsupported MDUI override schemaVersion.")
+    print(f"Loaded MDUI overrides: {path}")
+    return data
+
+
+def apply_overrides(fields, overrides, tag):
+    """Decorate existing field metadata without changing stored block keys."""
+    common = overrides.get("defaults", {}).get("fields", {})
+    component = overrides.get("components", {}).get(tag, {})
+    specific = component.get("fields", {})
+    names = {f["name"] for f in fields}
+    allowed = {"label", "help", "placeholder", "hidden", "kind", "options", "visibleWhen"}
+    for field in fields:
+        settings = {**common.get(field["name"], {}), **specific.get(field["name"], {})}
+        for key, value in settings.items():
+            if key not in allowed:
+                raise SystemExit(f"{tag}: unsupported field override {key}")
+            field[key] = value
+        if field["kind"] not in {"text", "number", "select", "boolean"}:
+            raise SystemExit(f"{tag}: invalid control type {field['kind']}")
+        for condition in field.get("visibleWhen", []):
+            if condition.get("operator") not in {"empty", "notEmpty", "equals", "notEquals"}:
+                raise SystemExit(f"{tag}: unsupported conditional operator")
+            if condition.get("field") not in names:
+                print(f"Warning: {tag} condition refers to unavailable field {condition.get('field')}")
+    groups = component.get("groups", [])
+    ids = [g["id"] for g in groups]
+    if len(ids) != len(set(ids)):
+        raise SystemExit(f"{tag}: duplicate group IDs")
+    return groups
+
+
 def classify(attr, english):
     type_text = re.sub(r"/\*.*?\*/", "", attr.get("type", {}).get("text", ""), flags=re.S).strip()
     literals = list(dict.fromkeys(re.findall(r"""['"]([^'"]+)['"]""", type_text)))
@@ -124,13 +163,63 @@ RUNTIME = r"""
         return props;
     }
 
+    function effectiveValue(field, attrs) {
+        const current = attrs[field.key] ?? '';
+        return current === '' ? (field.default || '') : String(current);
+    }
+
+    function visible(field, attrs) {
+        if (field.hidden) return false;
+        return (field.visibleWhen || []).every(rule => {
+            const source = config.fields.find(candidate => candidate.name === rule.field);
+            if (!source) return false;
+            const value = effectiveValue(source, attrs);
+            switch (rule.operator) {
+                case 'empty': return value.trim() === '';
+                case 'notEmpty': return value.trim() !== '';
+                case 'equals': return value === String(rule.value);
+                case 'notEquals': return value !== String(rule.value);
+                default: return false;
+            }
+        });
+    }
+
+    function propertyPanels(attrs, setAttributes) {
+        const seen = new Set();
+        const panels = [];
+        const fields = config.fields.filter(field => visible(field, attrs));
+        for (const group of config.groups || []) {
+            const children = (group.fields || [])
+                .map(name => fields.find(field => field.name === name))
+                .filter(field => field && !seen.has(field.name))
+                .map(field => {
+                    seen.add(field.name);
+                    return control(field, attrs, setAttributes);
+                });
+            if (children.length) {
+                panels.push(el(PanelBody, {
+                    key: group.id, title: group.title, initialOpen: !!group.initialOpen
+                }, ...children));
+            }
+        }
+        const ungrouped = fields.filter(field => !seen.has(field.name));
+        if (ungrouped.length) {
+            panels.push(el(PanelBody, {
+                key: 'ungrouped',
+                title: (config.groups || []).length ? 'Other MDUI attributes' : 'MDUI attributes',
+                initialOpen: !(config.groups || []).length
+            }, ...ungrouped.map(field => control(field, attrs, setAttributes))));
+        }
+        return panels;
+    }
+
     function control(field, attrs, setAttributes) {
         const current = attrs[field.key] ?? '';
         const effective = current === '' ? field.default : current;
         const change = (value) => setAttributes({ [field.key]: String(value) });
         const common = {
             key: field.key,
-            label: field.name,
+            label: field.label || field.name,
             help: field.help
     ? el(
         'span',
@@ -161,7 +250,7 @@ RUNTIME = r"""
             ...common,
             type: field.kind === 'number' ? 'number' : 'text',
             value: current,
-            placeholder: field.default || undefined,
+            placeholder: field.placeholder || field.default || undefined,
             onChange: change
         });
     }
@@ -173,7 +262,7 @@ RUNTIME = r"""
 
         edit({ attributes, setAttributes }) {
             const blockProps = useBlockProps();
-            const controls = config.fields.map(field => control(field, attributes, setAttributes));
+            const panels = propertyPanels(attributes, setAttributes);
             return el(Fragment, null,
                 el(InspectorControls, null,
                     el(PanelBody, { title: 'Content', initialOpen: true },
@@ -184,7 +273,7 @@ RUNTIME = r"""
                             help: 'For components accepting plain default-slot text.'
                         })
                     ),
-                    el(PanelBody, { title: 'MDUI attributes', initialOpen: true }, ...controls),
+                    ...panels,
                     el(PanelBody, { title: 'Additional API', initialOpen: false },
                         el('p', null, 'Named slots, compound children, methods and events require component-specific adapters.'),
                         el('p', null, 'Slots: ' + (config.slots.join(', ') || 'None documented')),
@@ -212,7 +301,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="Write generated files and enable all discovered blocks")
     parser.add_argument("--docs", type=Path, help="Optional MDUI English documentation Markdown file")
+    parser.add_argument("--overrides", type=Path, default=ROOT / "config/mdui-overrides.json", help="Path to Inspector override JSON")
     args = parser.parse_args()
+    overrides = load_overrides(args.overrides)
     mdui = ROOT / "node_modules/mdui"
     manifest = read_json(mdui / "custom-elements.json")
     english_file = mdui / "html-data.en.json"
@@ -275,6 +366,7 @@ def main():
             field.update(name=attr_name, key="mdui_" + attr_name.replace("-", "_"))
             attrs[field["key"]] = {"type": "string", "default": variant if attr_name == "variant" else ""}
             fields.append(field)
+        groups = apply_overrides(fields, overrides, tag)
         metadata.update({
             "$schema": "https://schemas.wp.org/trunk/block.json",
             "apiVersion": 3,
@@ -285,7 +377,7 @@ def main():
             "supports": {**metadata.get("supports", {}), "html": False},
             "editorScript": "file:./editor.js"
         })
-        config = {"name": name, "title": title, "tag": tag, "attributes": attrs, "fields": fields,
+        config = {"name": name, "title": title, "tag": tag, "attributes": attrs, "fields": fields, "groups": groups,
                   "slots": [s.get("name") or "(default)" for s in declaration.get("slots", [])],
                   "events": [e["name"] for e in declaration.get("events", []) if e.get("name")]}
         write(metadata_path, json.dumps(metadata, indent=2, ensure_ascii=False) + "\n")

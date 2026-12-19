@@ -4,7 +4,7 @@
     const { createElement: el, Fragment } = wp.element;
     const { InspectorControls, useBlockProps } = wp.blockEditor;
     const { PanelBody, TextControl, ToggleControl, SelectControl } = wp.components;
-    const config = {"name": "spiegel/mdui-switch", "title": "MDUI Switch", "tag": "mdui-switch", "attributes": {"label": {"type": "string", "default": ""}, "mdui_disabled": {"type": "string", "default": ""}, "mdui_checked": {"type": "string", "default": ""}, "mdui_unchecked_icon": {"type": "string", "default": ""}, "mdui_checked_icon": {"type": "string", "default": ""}, "mdui_required": {"type": "string", "default": ""}, "mdui_form": {"type": "string", "default": ""}, "mdui_name": {"type": "string", "default": ""}, "mdui_value": {"type": "string", "default": ""}, "mdui_autofocus": {"type": "string", "default": ""}, "mdui_focused": {"type": "string", "default": ""}, "mdui_focus_visible": {"type": "string", "default": ""}, "mdui_tabindex": {"type": "string", "default": ""}}, "fields": [{"kind": "boolean", "options": [], "default": "false", "help": "Disables the switch.", "type": "boolean", "name": "disabled", "key": "mdui_disabled"}, {"kind": "boolean", "options": [], "default": "false", "help": "Sets the switch to the checked state.", "type": "boolean", "name": "checked", "key": "mdui_checked"}, {"kind": "text", "options": [], "default": "", "help": "The Material Icons name for the unchecked state. Alternatively, use slot=\"unchecked-icon\".", "type": "string | undefined", "name": "unchecked-icon", "key": "mdui_unchecked_icon"}, {"kind": "text", "options": [], "default": "", "help": "The Material Icons name for the checked state. Alternatively, use slot=\"checked-icon\". Defaults to the check icon; setting an empty string removes the default icon.", "type": "string | undefined", "name": "checked-icon", "key": "mdui_checked_icon"}, {"kind": "boolean", "options": [], "default": "false", "help": "The switch must be checked before the form is submitted.", "type": "boolean", "name": "required", "key": "mdui_required"}, {"kind": "text", "options": [], "default": "", "help": "Associates the switch with a <form> element. Set this to the id of a <form> in the same document. If omitted, the switch uses its parent <form>, if any.\n\nThis lets the switch work with any form in the document, not just the one it is nested in.", "type": "string | undefined", "name": "form", "key": "mdui_form"}, {"kind": "text", "options": [], "default": "", "help": "The name of the switch, which is submitted with form data.", "type": "string", "name": "name", "key": "mdui_name"}, {"kind": "text", "options": [], "default": "on", "help": "The value of the switch, which is submitted with form data.", "type": "string", "name": "value", "key": "mdui_value"}, {"kind": "boolean", "options": [], "default": "false", "help": "Whether the element is focused when the page loads.", "type": "boolean", "name": "autofocus", "key": "mdui_autofocus"}, {"kind": "boolean", "options": [], "default": "false", "help": "", "type": "boolean", "name": "focused", "key": "mdui_focused"}, {"kind": "boolean", "options": [], "default": "false", "help": "", "type": "boolean", "name": "focus-visible", "key": "mdui_focus_visible"}, {"kind": "number", "options": [], "default": "", "help": "The element's tab order when navigating with the Tab key.", "type": "number", "name": "tabindex", "key": "mdui_tabindex"}], "slots": ["unchecked-icon", "checked-icon"], "events": ["focus", "blur", "change", "input", "invalid", "keydown"]};
+    const config = {"name": "spiegel/mdui-switch", "title": "MDUI Switch", "tag": "mdui-switch", "attributes": {"label": {"type": "string", "default": ""}, "mdui_disabled": {"type": "string", "default": ""}, "mdui_checked": {"type": "string", "default": ""}, "mdui_unchecked_icon": {"type": "string", "default": ""}, "mdui_checked_icon": {"type": "string", "default": ""}, "mdui_required": {"type": "string", "default": ""}, "mdui_form": {"type": "string", "default": ""}, "mdui_name": {"type": "string", "default": ""}, "mdui_value": {"type": "string", "default": ""}, "mdui_autofocus": {"type": "string", "default": ""}, "mdui_focused": {"type": "string", "default": ""}, "mdui_focus_visible": {"type": "string", "default": ""}, "mdui_tabindex": {"type": "string", "default": ""}}, "fields": [{"kind": "boolean", "options": [], "default": "false", "help": "Disables the switch.", "type": "boolean", "name": "disabled", "key": "mdui_disabled"}, {"kind": "boolean", "options": [], "default": "false", "help": "Sets the switch to the checked state.", "type": "boolean", "name": "checked", "key": "mdui_checked"}, {"kind": "text", "options": [], "default": "", "help": "The Material Icons name for the unchecked state. Alternatively, use slot=\"unchecked-icon\".", "type": "string | undefined", "name": "unchecked-icon", "key": "mdui_unchecked_icon"}, {"kind": "text", "options": [], "default": "", "help": "The Material Icons name for the checked state. Alternatively, use slot=\"checked-icon\". Defaults to the check icon; setting an empty string removes the default icon.", "type": "string | undefined", "name": "checked-icon", "key": "mdui_checked_icon"}, {"kind": "boolean", "options": [], "default": "false", "help": "The switch must be checked before the form is submitted.", "type": "boolean", "name": "required", "key": "mdui_required"}, {"kind": "text", "options": [], "default": "", "help": "Associates the switch with a <form> element. Set this to the id of a <form> in the same document. If omitted, the switch uses its parent <form>, if any.\n\nThis lets the switch work with any form in the document, not just the one it is nested in.", "type": "string | undefined", "name": "form", "key": "mdui_form"}, {"kind": "text", "options": [], "default": "", "help": "The name of the switch, which is submitted with form data.", "type": "string", "name": "name", "key": "mdui_name"}, {"kind": "text", "options": [], "default": "on", "help": "The value of the switch, which is submitted with form data.", "type": "string", "name": "value", "key": "mdui_value"}, {"kind": "boolean", "options": [], "default": "false", "help": "Whether the element is focused when the page loads.", "type": "boolean", "name": "autofocus", "key": "mdui_autofocus"}, {"kind": "boolean", "options": [], "default": "false", "help": "", "type": "boolean", "name": "focused", "key": "mdui_focused", "hidden": true}, {"kind": "boolean", "options": [], "default": "false", "help": "", "type": "boolean", "name": "focus-visible", "key": "mdui_focus_visible", "hidden": true}, {"kind": "number", "options": [], "default": "", "help": "The element's tab order when navigating with the Tab key.", "type": "number", "name": "tabindex", "key": "mdui_tabindex"}], "groups": [], "slots": ["unchecked-icon", "checked-icon"], "events": ["focus", "blur", "change", "input", "invalid", "keydown"]};
 
     function renderProps(attributes) {
         const props = {};
@@ -19,13 +19,63 @@
         return props;
     }
 
+    function effectiveValue(field, attrs) {
+        const current = attrs[field.key] ?? '';
+        return current === '' ? (field.default || '') : String(current);
+    }
+
+    function visible(field, attrs) {
+        if (field.hidden) return false;
+        return (field.visibleWhen || []).every(rule => {
+            const source = config.fields.find(candidate => candidate.name === rule.field);
+            if (!source) return false;
+            const value = effectiveValue(source, attrs);
+            switch (rule.operator) {
+                case 'empty': return value.trim() === '';
+                case 'notEmpty': return value.trim() !== '';
+                case 'equals': return value === String(rule.value);
+                case 'notEquals': return value !== String(rule.value);
+                default: return false;
+            }
+        });
+    }
+
+    function propertyPanels(attrs, setAttributes) {
+        const seen = new Set();
+        const panels = [];
+        const fields = config.fields.filter(field => visible(field, attrs));
+        for (const group of config.groups || []) {
+            const children = (group.fields || [])
+                .map(name => fields.find(field => field.name === name))
+                .filter(field => field && !seen.has(field.name))
+                .map(field => {
+                    seen.add(field.name);
+                    return control(field, attrs, setAttributes);
+                });
+            if (children.length) {
+                panels.push(el(PanelBody, {
+                    key: group.id, title: group.title, initialOpen: !!group.initialOpen
+                }, ...children));
+            }
+        }
+        const ungrouped = fields.filter(field => !seen.has(field.name));
+        if (ungrouped.length) {
+            panels.push(el(PanelBody, {
+                key: 'ungrouped',
+                title: (config.groups || []).length ? 'Other MDUI attributes' : 'MDUI attributes',
+                initialOpen: !(config.groups || []).length
+            }, ...ungrouped.map(field => control(field, attrs, setAttributes))));
+        }
+        return panels;
+    }
+
     function control(field, attrs, setAttributes) {
         const current = attrs[field.key] ?? '';
         const effective = current === '' ? field.default : current;
         const change = (value) => setAttributes({ [field.key]: String(value) });
         const common = {
             key: field.key,
-            label: field.name,
+            label: field.label || field.name,
             help: field.help
     ? el(
         'span',
@@ -56,7 +106,7 @@
             ...common,
             type: field.kind === 'number' ? 'number' : 'text',
             value: current,
-            placeholder: field.default || undefined,
+            placeholder: field.placeholder || field.default || undefined,
             onChange: change
         });
     }
@@ -68,7 +118,7 @@
 
         edit({ attributes, setAttributes }) {
             const blockProps = useBlockProps();
-            const controls = config.fields.map(field => control(field, attributes, setAttributes));
+            const panels = propertyPanels(attributes, setAttributes);
             return el(Fragment, null,
                 el(InspectorControls, null,
                     el(PanelBody, { title: 'Content', initialOpen: true },
@@ -79,7 +129,7 @@
                             help: 'For components accepting plain default-slot text.'
                         })
                     ),
-                    el(PanelBody, { title: 'MDUI attributes', initialOpen: true }, ...controls),
+                    ...panels,
                     el(PanelBody, { title: 'Additional API', initialOpen: false },
                         el('p', null, 'Named slots, compound children, methods and events require component-specific adapters.'),
                         el('p', null, 'Slots: ' + (config.slots.join(', ') || 'None documented')),

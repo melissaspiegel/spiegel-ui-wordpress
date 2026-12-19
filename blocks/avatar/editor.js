@@ -4,7 +4,7 @@
     const { createElement: el, Fragment } = wp.element;
     const { InspectorControls, useBlockProps } = wp.blockEditor;
     const { PanelBody, TextControl, ToggleControl, SelectControl } = wp.components;
-    const config = {"name": "spiegel/mdui-avatar", "title": "MDUI Avatar", "tag": "mdui-avatar", "attributes": {"label": {"type": "string", "default": ""}, "mdui_src": {"type": "string", "default": ""}, "mdui_fit": {"type": "string", "default": ""}, "mdui_icon": {"type": "string", "default": ""}, "mdui_label": {"type": "string", "default": ""}}, "fields": [{"kind": "text", "options": [], "default": "", "help": "URL of the avatar image.", "type": "string | undefined", "name": "src", "key": "mdui_src"}, {"kind": "select", "options": ["contain", "cover", "fill", "none", "scale-down"], "default": "", "help": "Image resizing method, similar to the CSS [object-fit](https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit) property. Possible values:\n• contain: Scales the image to fit within the box while preserving aspect ratio. The image will be \"letterboxed\" if the aspect ratios do not match.\n• cover: Scales the image to fill the box while preserving aspect ratio. The image will be clipped if the aspect ratios do not match.\n• fill: Default. Scales the image to fill the box; the image may be stretched if aspect ratios do not match.\n• none: No resizing.\n• scale-down: Scales the image down to fit. Behaves like none or contain, whichever results in the smaller image.", "type": "|  'contain'\n    |  'cover'\n    |  'fill'\n    |  'none'\n    |  'scale-down' | undefined", "name": "fit", "key": "mdui_fit"}, {"kind": "text", "options": [], "default": "", "help": "The Material Icons name for the avatar.", "type": "string | undefined", "name": "icon", "key": "mdui_icon"}, {"kind": "text", "options": [], "default": "", "help": "Text description of the avatar.", "type": "string | undefined", "name": "label", "key": "mdui_label"}], "slots": ["(default)"], "events": []};
+    const config = {"name": "spiegel/mdui-avatar", "title": "MDUI Avatar", "tag": "mdui-avatar", "attributes": {"label": {"type": "string", "default": ""}, "mdui_src": {"type": "string", "default": ""}, "mdui_fit": {"type": "string", "default": ""}, "mdui_icon": {"type": "string", "default": ""}, "mdui_label": {"type": "string", "default": ""}}, "fields": [{"kind": "text", "options": [], "default": "", "help": "URL of the avatar image.", "type": "string | undefined", "name": "src", "key": "mdui_src"}, {"kind": "select", "options": ["contain", "cover", "fill", "none", "scale-down"], "default": "", "help": "Image resizing method, similar to the CSS [object-fit](https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit) property. Possible values:\n• contain: Scales the image to fit within the box while preserving aspect ratio. The image will be \"letterboxed\" if the aspect ratios do not match.\n• cover: Scales the image to fill the box while preserving aspect ratio. The image will be clipped if the aspect ratios do not match.\n• fill: Default. Scales the image to fill the box; the image may be stretched if aspect ratios do not match.\n• none: No resizing.\n• scale-down: Scales the image down to fit. Behaves like none or contain, whichever results in the smaller image.", "type": "|  'contain'\n    |  'cover'\n    |  'fill'\n    |  'none'\n    |  'scale-down' | undefined", "name": "fit", "key": "mdui_fit"}, {"kind": "text", "options": [], "default": "", "help": "The Material Icons name for the avatar.", "type": "string | undefined", "name": "icon", "key": "mdui_icon"}, {"kind": "text", "options": [], "default": "", "help": "Text description of the avatar.", "type": "string | undefined", "name": "label", "key": "mdui_label"}], "groups": [], "slots": ["(default)"], "events": []};
 
     function renderProps(attributes) {
         const props = {};
@@ -19,13 +19,63 @@
         return props;
     }
 
+    function effectiveValue(field, attrs) {
+        const current = attrs[field.key] ?? '';
+        return current === '' ? (field.default || '') : String(current);
+    }
+
+    function visible(field, attrs) {
+        if (field.hidden) return false;
+        return (field.visibleWhen || []).every(rule => {
+            const source = config.fields.find(candidate => candidate.name === rule.field);
+            if (!source) return false;
+            const value = effectiveValue(source, attrs);
+            switch (rule.operator) {
+                case 'empty': return value.trim() === '';
+                case 'notEmpty': return value.trim() !== '';
+                case 'equals': return value === String(rule.value);
+                case 'notEquals': return value !== String(rule.value);
+                default: return false;
+            }
+        });
+    }
+
+    function propertyPanels(attrs, setAttributes) {
+        const seen = new Set();
+        const panels = [];
+        const fields = config.fields.filter(field => visible(field, attrs));
+        for (const group of config.groups || []) {
+            const children = (group.fields || [])
+                .map(name => fields.find(field => field.name === name))
+                .filter(field => field && !seen.has(field.name))
+                .map(field => {
+                    seen.add(field.name);
+                    return control(field, attrs, setAttributes);
+                });
+            if (children.length) {
+                panels.push(el(PanelBody, {
+                    key: group.id, title: group.title, initialOpen: !!group.initialOpen
+                }, ...children));
+            }
+        }
+        const ungrouped = fields.filter(field => !seen.has(field.name));
+        if (ungrouped.length) {
+            panels.push(el(PanelBody, {
+                key: 'ungrouped',
+                title: (config.groups || []).length ? 'Other MDUI attributes' : 'MDUI attributes',
+                initialOpen: !(config.groups || []).length
+            }, ...ungrouped.map(field => control(field, attrs, setAttributes))));
+        }
+        return panels;
+    }
+
     function control(field, attrs, setAttributes) {
         const current = attrs[field.key] ?? '';
         const effective = current === '' ? field.default : current;
         const change = (value) => setAttributes({ [field.key]: String(value) });
         const common = {
             key: field.key,
-            label: field.name,
+            label: field.label || field.name,
             help: field.help
     ? el(
         'span',
@@ -56,7 +106,7 @@
             ...common,
             type: field.kind === 'number' ? 'number' : 'text',
             value: current,
-            placeholder: field.default || undefined,
+            placeholder: field.placeholder || field.default || undefined,
             onChange: change
         });
     }
@@ -68,7 +118,7 @@
 
         edit({ attributes, setAttributes }) {
             const blockProps = useBlockProps();
-            const controls = config.fields.map(field => control(field, attributes, setAttributes));
+            const panels = propertyPanels(attributes, setAttributes);
             return el(Fragment, null,
                 el(InspectorControls, null,
                     el(PanelBody, { title: 'Content', initialOpen: true },
@@ -79,7 +129,7 @@
                             help: 'For components accepting plain default-slot text.'
                         })
                     ),
-                    el(PanelBody, { title: 'MDUI attributes', initialOpen: true }, ...controls),
+                    ...panels,
                     el(PanelBody, { title: 'Additional API', initialOpen: false },
                         el('p', null, 'Named slots, compound children, methods and events require component-specific adapters.'),
                         el('p', null, 'Slots: ' + (config.slots.join(', ') || 'None documented')),

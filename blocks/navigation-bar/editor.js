@@ -4,7 +4,7 @@
     const { createElement: el, Fragment } = wp.element;
     const { InspectorControls, useBlockProps } = wp.blockEditor;
     const { PanelBody, TextControl, ToggleControl, SelectControl } = wp.components;
-    const config = {"name": "spiegel/mdui-navigation-bar", "title": "MDUI Navigation Bar", "tag": "mdui-navigation-bar", "attributes": {"label": {"type": "string", "default": ""}, "mdui_hide": {"type": "string", "default": ""}, "mdui_label_visibility": {"type": "string", "default": ""}, "mdui_value": {"type": "string", "default": ""}, "mdui_scroll_behavior": {"type": "string", "default": ""}, "mdui_scroll_target": {"type": "string", "default": ""}, "mdui_scroll_threshold": {"type": "string", "default": ""}, "mdui_order": {"type": "string", "default": ""}}, "fields": [{"kind": "boolean", "options": [], "default": "false", "help": "Whether the navigation bar is hidden.", "type": "boolean", "name": "hide", "key": "mdui_hide"}, {"kind": "select", "options": ["auto", "selected", "labeled", "unlabeled"], "default": "auto", "help": "Specifies when the text is shown. Possible values:\n• auto: Visible if there are 3 or fewer items; otherwise, only visible in the selected state.\n• selected: Only visible in the selected state.\n• labeled: Always visible.\n• unlabeled: Never visible.", "type": "|  'auto'\n    |  'selected'\n    |  'labeled'\n    |  'unlabeled'", "name": "label-visibility", "key": "mdui_label_visibility"}, {"kind": "text", "options": [], "default": "", "help": "The value of the selected <mdui-navigation-bar-item>.", "type": "string | undefined", "name": "value", "key": "mdui_value"}, {"kind": "select", "options": ["hide", "shrink", "elevate"], "default": "", "help": "Defines the scroll behavior. Possible values:\n• hide: Hides when scrolling.", "type": "'hide' | 'shrink' | 'elevate' | undefined", "name": "scroll-behavior", "key": "mdui_scroll_behavior"}, {"kind": "text", "options": [], "default": "", "help": "The element to watch for scroll events. Accepts a CSS selector, a DOM element, or a [JQ object](/en/docs/2/functions/jq). Defaults to window.", "type": "string | HTMLElement | JQ<HTMLElement> | undefined", "name": "scroll-target", "key": "mdui_scroll_target"}, {"kind": "number", "options": [], "default": "", "help": "The scroll distance (in pixels) required to trigger the scroll behavior.", "type": "number | undefined", "name": "scroll-threshold", "key": "mdui_scroll_threshold"}, {"kind": "number", "options": [], "default": "", "help": "Specifies the layout order within the [<mdui-layout>](/en/docs/2/components/layout) component. Items are sorted in ascending order. The default value is 0.", "type": "number | undefined", "name": "order", "key": "mdui_order"}], "slots": ["(default)"], "events": ["change", "show", "shown", "hide", "hidden"]};
+    const config = {"name": "spiegel/mdui-navigation-bar", "title": "MDUI Navigation Bar", "tag": "mdui-navigation-bar", "attributes": {"label": {"type": "string", "default": ""}, "mdui_hide": {"type": "string", "default": ""}, "mdui_label_visibility": {"type": "string", "default": ""}, "mdui_value": {"type": "string", "default": ""}, "mdui_scroll_behavior": {"type": "string", "default": ""}, "mdui_scroll_target": {"type": "string", "default": ""}, "mdui_scroll_threshold": {"type": "string", "default": ""}, "mdui_order": {"type": "string", "default": ""}}, "fields": [{"kind": "boolean", "options": [], "default": "false", "help": "Whether the navigation bar is hidden.", "type": "boolean", "name": "hide", "key": "mdui_hide"}, {"kind": "select", "options": ["auto", "selected", "labeled", "unlabeled"], "default": "auto", "help": "Specifies when the text is shown. Possible values:\n• auto: Visible if there are 3 or fewer items; otherwise, only visible in the selected state.\n• selected: Only visible in the selected state.\n• labeled: Always visible.\n• unlabeled: Never visible.", "type": "|  'auto'\n    |  'selected'\n    |  'labeled'\n    |  'unlabeled'", "name": "label-visibility", "key": "mdui_label_visibility"}, {"kind": "text", "options": [], "default": "", "help": "The value of the selected <mdui-navigation-bar-item>.", "type": "string | undefined", "name": "value", "key": "mdui_value"}, {"kind": "select", "options": ["hide", "shrink", "elevate"], "default": "", "help": "Defines the scroll behavior. Possible values:\n• hide: Hides when scrolling.", "type": "'hide' | 'shrink' | 'elevate' | undefined", "name": "scroll-behavior", "key": "mdui_scroll_behavior"}, {"kind": "text", "options": [], "default": "", "help": "The element to watch for scroll events. Accepts a CSS selector, a DOM element, or a [JQ object](/en/docs/2/functions/jq). Defaults to window.", "type": "string | HTMLElement | JQ<HTMLElement> | undefined", "name": "scroll-target", "key": "mdui_scroll_target"}, {"kind": "number", "options": [], "default": "", "help": "The scroll distance (in pixels) required to trigger the scroll behavior.", "type": "number | undefined", "name": "scroll-threshold", "key": "mdui_scroll_threshold"}, {"kind": "number", "options": [], "default": "", "help": "Specifies the layout order within the [<mdui-layout>](/en/docs/2/components/layout) component. Items are sorted in ascending order. The default value is 0.", "type": "number | undefined", "name": "order", "key": "mdui_order"}], "groups": [], "slots": ["(default)"], "events": ["change", "show", "shown", "hide", "hidden"]};
 
     function renderProps(attributes) {
         const props = {};
@@ -19,13 +19,63 @@
         return props;
     }
 
+    function effectiveValue(field, attrs) {
+        const current = attrs[field.key] ?? '';
+        return current === '' ? (field.default || '') : String(current);
+    }
+
+    function visible(field, attrs) {
+        if (field.hidden) return false;
+        return (field.visibleWhen || []).every(rule => {
+            const source = config.fields.find(candidate => candidate.name === rule.field);
+            if (!source) return false;
+            const value = effectiveValue(source, attrs);
+            switch (rule.operator) {
+                case 'empty': return value.trim() === '';
+                case 'notEmpty': return value.trim() !== '';
+                case 'equals': return value === String(rule.value);
+                case 'notEquals': return value !== String(rule.value);
+                default: return false;
+            }
+        });
+    }
+
+    function propertyPanels(attrs, setAttributes) {
+        const seen = new Set();
+        const panels = [];
+        const fields = config.fields.filter(field => visible(field, attrs));
+        for (const group of config.groups || []) {
+            const children = (group.fields || [])
+                .map(name => fields.find(field => field.name === name))
+                .filter(field => field && !seen.has(field.name))
+                .map(field => {
+                    seen.add(field.name);
+                    return control(field, attrs, setAttributes);
+                });
+            if (children.length) {
+                panels.push(el(PanelBody, {
+                    key: group.id, title: group.title, initialOpen: !!group.initialOpen
+                }, ...children));
+            }
+        }
+        const ungrouped = fields.filter(field => !seen.has(field.name));
+        if (ungrouped.length) {
+            panels.push(el(PanelBody, {
+                key: 'ungrouped',
+                title: (config.groups || []).length ? 'Other MDUI attributes' : 'MDUI attributes',
+                initialOpen: !(config.groups || []).length
+            }, ...ungrouped.map(field => control(field, attrs, setAttributes))));
+        }
+        return panels;
+    }
+
     function control(field, attrs, setAttributes) {
         const current = attrs[field.key] ?? '';
         const effective = current === '' ? field.default : current;
         const change = (value) => setAttributes({ [field.key]: String(value) });
         const common = {
             key: field.key,
-            label: field.name,
+            label: field.label || field.name,
             help: field.help
     ? el(
         'span',
@@ -56,7 +106,7 @@
             ...common,
             type: field.kind === 'number' ? 'number' : 'text',
             value: current,
-            placeholder: field.default || undefined,
+            placeholder: field.placeholder || field.default || undefined,
             onChange: change
         });
     }
@@ -68,7 +118,7 @@
 
         edit({ attributes, setAttributes }) {
             const blockProps = useBlockProps();
-            const controls = config.fields.map(field => control(field, attributes, setAttributes));
+            const panels = propertyPanels(attributes, setAttributes);
             return el(Fragment, null,
                 el(InspectorControls, null,
                     el(PanelBody, { title: 'Content', initialOpen: true },
@@ -79,7 +129,7 @@
                             help: 'For components accepting plain default-slot text.'
                         })
                     ),
-                    el(PanelBody, { title: 'MDUI attributes', initialOpen: true }, ...controls),
+                    ...panels,
                     el(PanelBody, { title: 'Additional API', initialOpen: false },
                         el('p', null, 'Named slots, compound children, methods and events require component-specific adapters.'),
                         el('p', null, 'Slots: ' + (config.slots.join(', ') || 'None documented')),

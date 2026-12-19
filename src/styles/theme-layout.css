@@ -1,0 +1,19 @@
+/* Spiegel responsive layout: no Bootstrap dependency. */
+.spiegel-page { padding-block: clamp(1.5rem, 4vw, 4rem); }
+.spiegel-hero { padding-block: clamp(2rem, 8vw, 6rem); }
+.spiegel-section { margin-block-end: 2rem; scroll-margin-top: 5rem; }
+.spiegel-action-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.spiegel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+.spiegel-grid > *, .spiegel-action-row > * { min-width: 0; margin: 0; }
+.spiegel-demo, .spiegel-feature-card { padding: 1rem; border: 1px solid var(--spiegel-border, currentColor); border-radius: 1rem; }
+.spiegel-swatch { min-height: 6rem; padding: 1rem; border: 1px solid var(--spiegel-border, currentColor); border-radius: 1rem; }
+.spiegel-swatch-primary { background: rgb(var(--mdui-color-primary)); color: rgb(var(--mdui-color-on-primary)); }
+.spiegel-swatch-secondary { background: rgb(var(--mdui-color-secondary)); color: rgb(var(--mdui-color-on-secondary)); }
+.spiegel-swatch-surface { background: rgb(var(--mdui-color-surface)); color: rgb(var(--mdui-color-on-surface)); }
+.spiegel-catalog { columns: 15rem; column-gap: 2rem; }
+.spiegel-catalog > * { break-inside: avoid; }
+.spiegel-footer { padding-block: 2rem; }

@@ -7,5 +7,14 @@
       "contentSize": "780px",
       "wideSize": "1200px"
     }
-  }
+  },
+  "customTemplates": [
+    {
+      "name": "page-no-title",
+      "title": "Page without title",
+      "postTypes": [
+        "page"
+      ]
+    }
+  ]
 }

@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "defaults": {
+    "fields": {
+      "focused": {
+        "hidden": true
+      },
+      "focus-visible": {
+        "hidden": true
+      }
+    }
+  },
+  "components": {
+    "mdui-button": {
+      "groups": [
+        {
+          "id": "appearance",
+          "title": "Appearance",
+          "initialOpen": true,
+          "fields": [
+            "variant",
+            "full-width"
+          ]
+        },
+        {
+          "id": "icons",
+          "title": "Icons",
+          "initialOpen": false,
+          "fields": [
+            "icon",
+            "end-icon"
+          ]
+        },
+        {
+          "id": "behavior",
+          "title": "Behavior",
+          "initialOpen": true,
+          "fields": [
+            "disabled",
+            "loading",
+            "type"
+          ]
+        },
+        {
+          "id": "link",
+          "title": "Link settings",
+          "initialOpen": false,
+          "fields": [
+            "href",
+            "target",
+            "rel",
+            "download"
+          ]
+        },
+        {
+          "id": "form",
+          "title": "Form settings",
+          "initialOpen": false,
+          "fields": [
+            "name",
+            "value",
+            "form",
+            "formaction",
+            "formenctype",
+            "formmethod",
+            "formnovalidate",
+            "formtarget"
+          ]
+        },
+        {
+          "id": "accessibility",
+          "title": "Focus and keyboard",
+          "initialOpen": false,
+          "fields": [
+            "autofocus",
+            "tabindex"
+          ]
+        }
+      ],
+      "fields": {
+        "variant": {
+          "label": "Button variant",
+          "help": "Choose the visual emphasis of the button."
+        },
+        "full-width": {
+          "label": "Full width"
+        },
+        "icon": {
+          "label": "Leading icon",
+          "placeholder": "search"
+        },
+        "end-icon": {
+          "label": "Trailing icon",
+          "placeholder": "arrow_forward"
+        },
+        "href": {
+          "label": "Link URL",
+          "placeholder": "https://example.com"
+        },
+        "target": {
+          "label": "Open link in",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "notEmpty"
+            }
+          ]
+        },
+        "rel": {
+          "label": "Link relationship",
+          "kind": "text",
+          "placeholder": "noopener noreferrer",
+          "help": "Enter one or more space-separated link relationship tokens.",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "notEmpty"
+            }
+          ]
+        },
+        "download": {
+          "label": "Download filename",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "notEmpty"
+            }
+          ]
+        },
+        "type": {
+          "label": "Button type",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "empty"
+            }
+          ]
+        },
+        "name": {
+          "label": "Form field name",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "empty"
+            }
+          ]
+        },
+        "value": {
+          "label": "Form field value",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "empty"
+            }
+          ]
+        },
+        "form": {
+          "label": "Associated form ID",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "empty"
+            }
+          ]
+        },
+        "formaction": {
+          "label": "Form action URL",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "empty"
+            },
+            {
+              "field": "type",
+              "operator": "equals",
+              "value": "submit"
+            }
+          ]
+        },
+        "formenctype": {
+          "label": "Form encoding",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "empty"
+            },
+            {
+              "field": "type",
+              "operator": "equals",
+              "value": "submit"
+            }
+          ]
+        },
+        "formmethod": {
+          "label": "Form method",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "empty"
+            },
+            {
+              "field": "type",
+              "operator": "equals",
+              "value": "submit"
+            }
+          ]
+        },
+        "formnovalidate": {
+          "label": "Skip form validation",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "empty"
+            },
+            {
+              "field": "type",
+              "operator": "equals",
+              "value": "submit"
+            }
+          ]
+        },
+        "formtarget": {
+          "label": "Form response target",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "empty"
+            },
+            {
+              "field": "type",
+              "operator": "equals",
+              "value": "submit"
+            }
+          ]
+        },
+        "autofocus": {
+          "label": "Autofocus",
+          "help": "Use sparingly; moving focus automatically can disorient keyboard and screen reader users."
+        },
+        "tabindex": {
+          "label": "Tab index",
+          "kind": "number",
+          "help": "Use 0 for natural keyboard order, or -1 for programmatic focus. Avoid positive tab order values."
+        }
+      }
+    },
+    "mdui-card": {
+      "groups": [
+        {
+          "id": "appearance",
+          "title": "Appearance",
+          "initialOpen": true,
+          "fields": [
+            "variant"
+          ]
+        },
+        {
+          "id": "link",
+          "title": "Link settings",
+          "initialOpen": false,
+          "fields": [
+            "href",
+            "target",
+            "rel",
+            "download"
+          ]
+        }
+      ],
+      "fields": {
+        "rel": {
+          "kind": "text",
+          "placeholder": "noopener noreferrer",
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "notEmpty"
+            }
+          ]
+        },
+        "target": {
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "notEmpty"
+            }
+          ]
+        },
+        "download": {
+          "visibleWhen": [
+            {
+              "field": "href",
+              "operator": "notEmpty"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
