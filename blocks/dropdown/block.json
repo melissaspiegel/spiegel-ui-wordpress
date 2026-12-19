@@ -2,13 +2,45 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-dropdown",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Dropdown",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Dropdown web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_open": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_disabled": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_trigger": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_placement": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_stay_open_on_click": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_open_delay": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_close_delay": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_open_on_pointer": {
       "type": "string",
       "default": ""
     }

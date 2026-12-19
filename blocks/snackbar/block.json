@@ -2,13 +2,53 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-snackbar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Snackbar",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Snackbar web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_open": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_placement": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_action": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_action_loading": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_closeable": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_close_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_message_line": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_auto_close_delay": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_close_on_outside_click": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_mobile": {
       "type": "string",
       "default": ""
     }

@@ -2,13 +2,37 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-navigation-rail",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Navigation Rail",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Navigation Rail web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_value": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_placement": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_alignment": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_contained": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_divider": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_order": {
       "type": "string",
       "default": ""
     }

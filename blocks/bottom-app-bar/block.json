@@ -2,13 +2,37 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-bottom-app-bar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Bottom App Bar",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Bottom App Bar web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_hide": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_fab_detach": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_scroll_behavior": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_scroll_target": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_scroll_threshold": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_order": {
       "type": "string",
       "default": ""
     }

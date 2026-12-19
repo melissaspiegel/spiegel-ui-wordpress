@@ -2,13 +2,53 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-radio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Radio",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Radio web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_value": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_disabled": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_checked": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_unchecked_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_checked_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_group_disabled": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_autofocus": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focused": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focus_visible": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_tabindex": {
       "type": "string",
       "default": ""
     }

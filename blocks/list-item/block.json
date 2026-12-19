@@ -2,13 +2,89 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-list-item",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI List Item",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI List Item web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_headline": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_headline_line": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_description": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_description_line": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_end_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_disabled": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_active": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_nonclickable": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_rounded": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_alignment": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_href": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_download": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_target": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_rel": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_autofocus": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focused": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focus_visible": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_tabindex": {
       "type": "string",
       "default": ""
     }

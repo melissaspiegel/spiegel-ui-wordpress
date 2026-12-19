@@ -2,13 +2,109 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-select",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Select",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Select web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_variant": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_multiple": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_name": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_value": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_placeholder": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_helper": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_clearable": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_clear_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_placement": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_end_aligned": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_prefix": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_suffix": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_end_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_error_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_form": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_readonly": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_disabled": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_required": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_autofocus": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focused": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focus_visible": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_tabindex": {
       "type": "string",
       "default": ""
     }

@@ -2,13 +2,29 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-collapse-item",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Collapse Item",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Collapse Item web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_value": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_header": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_disabled": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_trigger": {
       "type": "string",
       "default": ""
     }

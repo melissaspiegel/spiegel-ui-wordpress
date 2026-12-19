@@ -1,28 +1,101 @@
+
 (function () {
-    const el = wp.element.createElement;
-    const useBlockProps = wp.blockEditor.useBlockProps;
+    const { registerBlockType } = wp.blocks;
+    const { createElement: el, Fragment } = wp.element;
+    const { InspectorControls, useBlockProps } = wp.blockEditor;
+    const { PanelBody, TextControl, ToggleControl, SelectControl } = wp.components;
+    const config = {"name": "spiegel/mdui-menu", "title": "MDUI Menu", "tag": "mdui-menu", "attributes": {"label": {"type": "string", "default": ""}, "mdui_selects": {"type": "string", "default": ""}, "mdui_value": {"type": "string", "default": ""}, "mdui_dense": {"type": "string", "default": ""}, "mdui_submenu_trigger": {"type": "string", "default": ""}, "mdui_submenu_open_delay": {"type": "string", "default": ""}, "mdui_submenu_close_delay": {"type": "string", "default": ""}}, "fields": [{"kind": "select", "options": ["single", "multiple"], "default": "", "help": "Controls whether menu items can be selected. They are not selectable by default. Possible values:\n• single: Only one item can be selected at a time.\n• multiple: Multiple items can be selected.", "type": "|  'single'\n    |  'multiple' | undefined", "name": "selects", "key": "mdui_selects"}, {"kind": "text", "options": [], "default": "", "help": "The value of the selected <mdui-menu-item>.\n\nNote: The HTML attribute always accepts a string and can only be used as an initial value when selects=\"single\". The JavaScript property is a string when selects=\"single\" and an array of strings when selects=\"multiple\". When selects=\"multiple\", update the JavaScript property to change this value.", "type": "string | string[] | undefined", "name": "value", "key": "mdui_value"}, {"kind": "boolean", "options": [], "default": "false", "help": "Indicates whether the menu items use a compact layout.", "type": "boolean", "name": "dense", "key": "mdui_dense"}, {"kind": "text", "options": [], "default": "click hover", "help": "Defines how submenus open. Multiple space-separated values are supported. Possible values:\n• click: Opens the submenu when the menu item is clicked.\n• hover: Opens the submenu when hovering over a menu item.\n• focus: Opens the submenu when the menu item receives focus.\n• manual: Submenus can only be opened and closed programmatically; no other trigger methods can be specified.", "type": "|  'click'\n    |  'hover'\n    |  'focus'\n    |  'manual'\n    | string", "name": "submenu-trigger", "key": "mdui_submenu_trigger"}, {"kind": "number", "options": [], "default": "200", "help": "The delay (in milliseconds) before a submenu opens on hover.", "type": "number", "name": "submenu-open-delay", "key": "mdui_submenu_open_delay"}, {"kind": "number", "options": [], "default": "200", "help": "The delay (in milliseconds) before a submenu closes on hover.", "type": "number", "name": "submenu-close-delay", "key": "mdui_submenu_close_delay"}], "slots": ["(default)"], "events": ["change"]};
 
-    const tag = "mdui-menu";
-    const properties = {};
+    function renderProps(attributes) {
+        const props = {};
+        for (const field of config.fields) {
+            let value = attributes[field.key];
+            if (value == null || value === '') continue;
+            // Do not allow executable schemes in custom-element URL attributes.
+            if (/^(href|src|formaction)$/i.test(field.name) &&
+                /^(javascript|vbscript|data):/i.test(String(value).replace(/[\s\u0000-\u001f]/g, ''))) continue;
+            props[field.name] = String(value);
+        }
+        return props;
+    }
 
-    wp.blocks.registerBlockType("spiegel/mdui-menu", {
-        title: "MDUI Menu",
+    function control(field, attrs, setAttributes) {
+        const current = attrs[field.key] ?? '';
+        const effective = current === '' ? field.default : current;
+        const change = (value) => setAttributes({ [field.key]: String(value) });
+        const common = {
+            key: field.key,
+            label: field.name,
+            help: field.help
+    ? el(
+        'span',
+        { style: { whiteSpace: 'pre-line' } },
+        field.help
+      )
+    : field.type || undefined
+        };
+        if (field.kind === 'boolean') {
+            return el(ToggleControl, {
+                ...common,
+                checked: effective === 'true',
+                onChange: change
+            });
+        }
+        if (field.kind === 'select') {
+            return el(SelectControl, {
+                ...common,
+                value: current,
+                options: [
+                    { label: field.default ? 'Default (' + field.default + ')' : 'Default', value: '' },
+                    ...field.options.map(value => ({ label: value, value }))
+                ],
+                onChange: change
+            });
+        }
+        return el(TextControl, {
+            ...common,
+            type: field.kind === 'number' ? 'number' : 'text',
+            value: current,
+            placeholder: field.default || undefined,
+            onChange: change
+        });
+    }
+
+    registerBlockType(config.name, {
+        title: config.title,
         category: 'spiegel-ui',
-        attributes: {"label": {"type": "string", "default": ""}},
+        attributes: config.attributes,
 
-        edit: function ({ attributes }) {
-            return el(
-                'div',
-                useBlockProps(),
-                el(tag, properties, attributes.label)
+        edit({ attributes, setAttributes }) {
+            const blockProps = useBlockProps();
+            const controls = config.fields.map(field => control(field, attributes, setAttributes));
+            return el(Fragment, null,
+                el(InspectorControls, null,
+                    el(PanelBody, { title: 'Content', initialOpen: true },
+                        el(TextControl, {
+                            label: 'Text content',
+                            value: attributes.label || '',
+                            onChange: value => setAttributes({ label: value }),
+                            help: 'For components accepting plain default-slot text.'
+                        })
+                    ),
+                    el(PanelBody, { title: 'MDUI attributes', initialOpen: true }, ...controls),
+                    el(PanelBody, { title: 'Additional API', initialOpen: false },
+                        el('p', null, 'Named slots, compound children, methods and events require component-specific adapters.'),
+                        el('p', null, 'Slots: ' + (config.slots.join(', ') || 'None documented')),
+                        el('p', null, 'Events: ' + (config.events.join(', ') || 'None documented'))
+                    )
+                ),
+                el('div', { ...blockProps, onClickCapture: e => e.preventDefault(), onSubmitCapture: e => e.preventDefault() },
+                    el('div', { style: {fontSize:'12px', minHeight:'18px'} }, config.title),
+                    el(config.tag, renderProps(attributes), attributes.label)
+                )
             );
         },
 
-        save: function ({ attributes }) {
-            return el(
-                'div',
-                useBlockProps.save(),
-                el(tag, properties, attributes.label)
+        save({ attributes }) {
+            return el('div', useBlockProps.save(),
+                el(config.tag, renderProps(attributes), attributes.label)
             );
         }
     });

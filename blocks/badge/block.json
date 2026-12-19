@@ -2,13 +2,17 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-badge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Badge",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Badge web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_variant": {
       "type": "string",
       "default": ""
     }

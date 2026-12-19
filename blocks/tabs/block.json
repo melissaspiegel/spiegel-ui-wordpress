@@ -2,13 +2,29 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-tabs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Tabs",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Tabs web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_variant": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_value": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_placement": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_full_width": {
       "type": "string",
       "default": ""
     }

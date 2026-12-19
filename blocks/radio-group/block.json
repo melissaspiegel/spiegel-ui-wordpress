@@ -2,13 +2,33 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-radio-group",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Radio Group",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Radio Group web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_disabled": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_form": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_name": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_value": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_required": {
       "type": "string",
       "default": ""
     }

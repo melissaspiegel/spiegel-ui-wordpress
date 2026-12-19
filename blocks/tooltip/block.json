@@ -2,13 +2,49 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-tooltip",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Tooltip",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Tooltip web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_variant": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_placement": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_open_delay": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_close_delay": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_headline": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_content": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_trigger": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_disabled": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_open": {
       "type": "string",
       "default": ""
     }

@@ -2,13 +2,45 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-navigation-drawer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Navigation Drawer",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Navigation Drawer web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_open": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_modal": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_close_on_esc": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_close_on_overlay_click": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_placement": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_contained": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_mobile": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_order": {
       "type": "string",
       "default": ""
     }

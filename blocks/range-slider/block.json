@@ -2,13 +2,61 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-range-slider",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Range Slider",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Range Slider web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_autofocus": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focused": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focus_visible": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_tabindex": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_min": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_max": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_step": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_tickmarks": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_nolabel": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_disabled": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_form": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_name": {
       "type": "string",
       "default": ""
     }

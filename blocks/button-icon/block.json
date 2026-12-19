@@ -2,13 +2,109 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-button-icon",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Button Icon",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Button Icon web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_variant": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_selected_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_selectable": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_selected": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_href": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_download": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_target": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_rel": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_autofocus": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focused": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focus_visible": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_tabindex": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_disabled": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_loading": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_name": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_value": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_type": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_form": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_formaction": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_formenctype": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_formmethod": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_formnovalidate": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_formtarget": {
       "type": "string",
       "default": ""
     }

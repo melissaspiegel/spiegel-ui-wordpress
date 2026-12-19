@@ -2,13 +2,45 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-dialog",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Dialog",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Dialog web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_headline": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_description": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_open": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_fullscreen": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_close_on_esc": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_close_on_overlay_click": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_stacked_actions": {
       "type": "string",
       "default": ""
     }

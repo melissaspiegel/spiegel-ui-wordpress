@@ -2,13 +2,45 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-top-app-bar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Top App Bar",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Top App Bar web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_variant": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_hide": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_shrink": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_scroll_behavior": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_scrolling": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_scroll_target": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_scroll_threshold": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_order": {
       "type": "string",
       "default": ""
     }

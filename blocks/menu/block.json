@@ -2,13 +2,37 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-menu",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Menu",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Menu web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_selects": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_value": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_dense": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_submenu_trigger": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_submenu_open_delay": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_submenu_close_delay": {
       "type": "string",
       "default": ""
     }

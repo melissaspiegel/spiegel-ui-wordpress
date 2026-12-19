@@ -2,13 +2,193 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-text-field",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Text Field",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Text Field web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_variant": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_type": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_name": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_value": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_placeholder": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_helper": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_helper_on_focus": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_clearable": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_clear_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_end_aligned": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_prefix": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_suffix": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_end_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_error_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_form": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_readonly": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_disabled": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_required": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_rows": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_autosize": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_min_rows": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_max_rows": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_minlength": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_maxlength": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_counter": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_min": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_max": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_step": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_pattern": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_toggle_password": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_show_password_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_hide_password_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_autocapitalize": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_autocorrect": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_autocomplete": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_enterkeyhint": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_spellcheck": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_inputmode": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focused_style": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_autofocus": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focused": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focus_visible": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_tabindex": {
       "type": "string",
       "default": ""
     }

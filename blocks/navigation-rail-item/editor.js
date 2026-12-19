@@ -1,28 +1,101 @@
+
 (function () {
-    const el = wp.element.createElement;
-    const useBlockProps = wp.blockEditor.useBlockProps;
+    const { registerBlockType } = wp.blocks;
+    const { createElement: el, Fragment } = wp.element;
+    const { InspectorControls, useBlockProps } = wp.blockEditor;
+    const { PanelBody, TextControl, ToggleControl, SelectControl } = wp.components;
+    const config = {"name": "spiegel/mdui-navigation-rail-item", "title": "MDUI Navigation Rail Item", "tag": "mdui-navigation-rail-item", "attributes": {"label": {"type": "string", "default": ""}, "mdui_icon": {"type": "string", "default": ""}, "mdui_active_icon": {"type": "string", "default": ""}, "mdui_value": {"type": "string", "default": ""}, "mdui_active": {"type": "string", "default": ""}, "mdui_href": {"type": "string", "default": ""}, "mdui_download": {"type": "string", "default": ""}, "mdui_target": {"type": "string", "default": ""}, "mdui_rel": {"type": "string", "default": ""}, "mdui_autofocus": {"type": "string", "default": ""}, "mdui_focused": {"type": "string", "default": ""}, "mdui_focus_visible": {"type": "string", "default": ""}, "mdui_tabindex": {"type": "string", "default": ""}}, "fields": [{"kind": "text", "options": [], "default": "", "help": "Specifies the Material Icons name for the inactive state. Alternatively, use slot=\"icon\".", "type": "string | undefined", "name": "icon", "key": "mdui_icon"}, {"kind": "text", "options": [], "default": "", "help": "Specifies the Material Icons name for the active state. Alternatively, use slot=\"active-icon\".", "type": "string | undefined", "name": "active-icon", "key": "mdui_active_icon"}, {"kind": "text", "options": [], "default": "", "help": "The value of the navigation item.", "type": "string | undefined", "name": "value", "key": "mdui_value"}, {"kind": "boolean", "options": [], "default": "false", "help": "", "type": "boolean", "name": "active", "key": "mdui_active"}, {"kind": "text", "options": [], "default": "", "help": "The URL for the link. When set, the component renders as an <a> element and supports link-related attributes.", "type": "string", "name": "href", "key": "mdui_href"}, {"kind": "text", "options": [], "default": "", "help": "Downloads the linked URL.\n\nNote: Only available when href is specified.", "type": "string", "name": "download", "key": "mdui_download"}, {"kind": "select", "options": ["_blank", "_parent", "_self", "_top"], "default": "", "help": "Controls where the linked URL opens. Possible values:\n• _blank: Opens in a new tab or window.\n• _parent: Opens in the parent browsing context, or _self if there is no parent.\n• _self: Opens in the current browsing context (default).\n• _top: Opens in the topmost browsing context, or _self if there are no ancestors.\n\nNote: Only available when href is specified.", "type": "|  '_blank'\n      |  '_parent'\n      |  '_self'\n      |  '_top'", "name": "target", "key": "mdui_target"}, {"kind": "select", "options": ["alternate", "author", "bookmark", "external", "help", "license", "me", "next", "nofollow", "noreferrer", "opener", "prev", "search", "tag"], "default": "", "help": "Specifies the relationship of the linked URL as space-separated link types. Possible values:\n• alternate: An alternate version of the current document.\n• author: The author of the current document or article.\n• bookmark: The permalink for the nearest ancestor section.\n• external: The referenced document is not part of the same site as the current document.\n• help: A link to context-sensitive help.\n• license: Content covered by the copyright license described by the referenced document.\n• me: Links to content owned by the current document's author.\n• next: The next document in the series.\n• nofollow: Not endorsed by the original author or publisher.\n• noreferrer: Prevents the Referer header from being sent. Same effect as noopener.\n• opener: Creates a new browsing context when the hyperlink would otherwise open in a top-level context that is not auxiliary (for example, when target=\"_blank\" is specified).\n• prev: The previous document in the series.\n• search: Links to a resource that can be used to search through the current document and its related pages.\n• tag: Marks the current document with the given tag.\n\nNote: Only available when href is specified.", "type": "|  'alternate'\n      |  'author'\n      |  'bookmark'\n      |  'external'\n      |  'help'\n      |  'license'\n      |  'me'\n      |  'next'\n      |  'nofollow'\n      |  'noreferrer'\n      |  'opener'\n      |  'prev'\n      |  'search'\n      |  'tag'", "name": "rel", "key": "mdui_rel"}, {"kind": "boolean", "options": [], "default": "false", "help": "Whether the element is focused when the page loads.", "type": "boolean", "name": "autofocus", "key": "mdui_autofocus"}, {"kind": "boolean", "options": [], "default": "false", "help": "", "type": "boolean", "name": "focused", "key": "mdui_focused"}, {"kind": "boolean", "options": [], "default": "false", "help": "", "type": "boolean", "name": "focus-visible", "key": "mdui_focus_visible"}, {"kind": "number", "options": [], "default": "", "help": "The element's tab order when navigating with the Tab key.", "type": "number", "name": "tabindex", "key": "mdui_tabindex"}], "slots": ["(default)", "icon", "active-icon", "badge"], "events": ["focus", "blur", "keydown"]};
 
-    const tag = "mdui-navigation-rail-item";
-    const properties = {};
+    function renderProps(attributes) {
+        const props = {};
+        for (const field of config.fields) {
+            let value = attributes[field.key];
+            if (value == null || value === '') continue;
+            // Do not allow executable schemes in custom-element URL attributes.
+            if (/^(href|src|formaction)$/i.test(field.name) &&
+                /^(javascript|vbscript|data):/i.test(String(value).replace(/[\s\u0000-\u001f]/g, ''))) continue;
+            props[field.name] = String(value);
+        }
+        return props;
+    }
 
-    wp.blocks.registerBlockType("spiegel/mdui-navigation-rail-item", {
-        title: "MDUI Navigation Rail Item",
+    function control(field, attrs, setAttributes) {
+        const current = attrs[field.key] ?? '';
+        const effective = current === '' ? field.default : current;
+        const change = (value) => setAttributes({ [field.key]: String(value) });
+        const common = {
+            key: field.key,
+            label: field.name,
+            help: field.help
+    ? el(
+        'span',
+        { style: { whiteSpace: 'pre-line' } },
+        field.help
+      )
+    : field.type || undefined
+        };
+        if (field.kind === 'boolean') {
+            return el(ToggleControl, {
+                ...common,
+                checked: effective === 'true',
+                onChange: change
+            });
+        }
+        if (field.kind === 'select') {
+            return el(SelectControl, {
+                ...common,
+                value: current,
+                options: [
+                    { label: field.default ? 'Default (' + field.default + ')' : 'Default', value: '' },
+                    ...field.options.map(value => ({ label: value, value }))
+                ],
+                onChange: change
+            });
+        }
+        return el(TextControl, {
+            ...common,
+            type: field.kind === 'number' ? 'number' : 'text',
+            value: current,
+            placeholder: field.default || undefined,
+            onChange: change
+        });
+    }
+
+    registerBlockType(config.name, {
+        title: config.title,
         category: 'spiegel-ui',
-        attributes: {"label": {"type": "string", "default": ""}},
+        attributes: config.attributes,
 
-        edit: function ({ attributes }) {
-            return el(
-                'div',
-                useBlockProps(),
-                el(tag, properties, attributes.label)
+        edit({ attributes, setAttributes }) {
+            const blockProps = useBlockProps();
+            const controls = config.fields.map(field => control(field, attributes, setAttributes));
+            return el(Fragment, null,
+                el(InspectorControls, null,
+                    el(PanelBody, { title: 'Content', initialOpen: true },
+                        el(TextControl, {
+                            label: 'Text content',
+                            value: attributes.label || '',
+                            onChange: value => setAttributes({ label: value }),
+                            help: 'For components accepting plain default-slot text.'
+                        })
+                    ),
+                    el(PanelBody, { title: 'MDUI attributes', initialOpen: true }, ...controls),
+                    el(PanelBody, { title: 'Additional API', initialOpen: false },
+                        el('p', null, 'Named slots, compound children, methods and events require component-specific adapters.'),
+                        el('p', null, 'Slots: ' + (config.slots.join(', ') || 'None documented')),
+                        el('p', null, 'Events: ' + (config.events.join(', ') || 'None documented'))
+                    )
+                ),
+                el('div', { ...blockProps, onClickCapture: e => e.preventDefault(), onSubmitCapture: e => e.preventDefault() },
+                    el('div', { style: {fontSize:'12px', minHeight:'18px'} }, config.title),
+                    el(config.tag, renderProps(attributes), attributes.label)
+                )
             );
         },
 
-        save: function ({ attributes }) {
-            return el(
-                'div',
-                useBlockProps.save(),
-                el(tag, properties, attributes.label)
+        save({ attributes }) {
+            return el('div', useBlockProps.save(),
+                el(config.tag, renderProps(attributes), attributes.label)
             );
         }
     });

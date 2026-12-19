@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-card",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Card",
   "category": "spiegel-ui",
   "icon": "screenoptions",
@@ -11,6 +11,50 @@
     "label": {
       "type": "string",
       "default": "Card content"
+    },
+    "mdui_variant": {
+      "type": "string",
+      "default": "outlined"
+    },
+    "mdui_clickable": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_disabled": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_href": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_download": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_target": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_rel": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_autofocus": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focused": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_focus_visible": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_tabindex": {
+      "type": "string",
+      "default": ""
     }
   },
   "supports": {

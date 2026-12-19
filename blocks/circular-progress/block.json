@@ -2,13 +2,21 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-circular-progress",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Circular Progress",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Circular Progress web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_max": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_value": {
       "type": "string",
       "default": ""
     }

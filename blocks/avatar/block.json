@@ -2,13 +2,29 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "spiegel/mdui-avatar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "MDUI Avatar",
   "category": "spiegel-ui",
   "icon": "screenoptions",
   "description": "MDUI Avatar web component.",
   "attributes": {
     "label": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_src": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_fit": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_icon": {
+      "type": "string",
+      "default": ""
+    },
+    "mdui_label": {
       "type": "string",
       "default": ""
     }
