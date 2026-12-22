@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "spiegel/card-title",
+  "version": "1.0.0",
+  "title": "Card Title",
+  "category": "spiegel-ui",
+  "icon": "heading",
+  "description": "",
+  "attributes": {
+    "text": {
+      "type": "string",
+      "default": ""
+    },
+    "level": {
+      "type": "number",
+      "default": 2
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "spiegel-content-card-editor",
+  "style": "spiegel-content-card-style",
+  "parent": [
+    "spiegel/content-card"
+  ]
+}

@@ -1,0 +1,266 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>Avatars represent users or entities by displaying images, icons, or characters.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/avatar.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { Avatar } from &#x27;mdui/components/avatar.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-avatar src="https://avatars.githubusercontent.com/u/3030330?s=40&amp;v=4"></mdui-avatar></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-avatar src=&quot;https://avatars.githubusercontent.com/u/3030330?s=40&amp;v=4&quot;&gt;&lt;/mdui-avatar&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-src">Image Avatar</h3>
+<p>Use the <code>src</code> attribute to set an image as the avatar, or pass an <code>&lt;img&gt;</code> element into the default slot.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-avatar src="https://avatars.githubusercontent.com/u/3030330?s=40&amp;v=4"></mdui-avatar>
+
+<mdui-avatar>
+  <img src="https://avatars.githubusercontent.com/u/3030330?s=40&amp;v=4" alt="Example of profile picture">
+</mdui-avatar></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-avatar src=&quot;https://avatars.githubusercontent.com/u/3030330?s=40&amp;v=4&quot;&gt;&lt;/mdui-avatar&gt;
+
+&lt;mdui-avatar&gt;
+  &lt;img src=&quot;https://avatars.githubusercontent.com/u/3030330?s=40&amp;v=4&quot; alt=&quot;Example of profile picture&quot;/&gt;
+&lt;/mdui-avatar&gt;</code></pre>
+<p>The <code>fit</code> attribute controls how the image fits in its container. It works similarly to the native <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit"><code>object-fit</code></a> property.</p>
+<h3 id="example-icon">Icon Avatar</h3>
+<p>Use the <code>icon</code> attribute to set a Material Icon for the avatar. Alternatively, pass an icon element into the default slot.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-avatar icon="people_alt"></mdui-avatar>
+
+<mdui-avatar>
+  <mdui-icon name="people_alt"></mdui-icon>
+</mdui-avatar></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-avatar icon=&quot;people_alt&quot;&gt;&lt;/mdui-avatar&gt;
+
+&lt;mdui-avatar&gt;
+  &lt;mdui-icon name=&quot;people_alt&quot;&gt;&lt;/mdui-icon&gt;
+&lt;/mdui-avatar&gt;</code></pre>
+<h3 id="example-char">Character Avatar</h3>
+<p>You can use any text in the default slot as the avatar.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-avatar>A</mdui-avatar></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-avatar&gt;A&lt;/mdui-avatar&gt;</code></pre>
+<h2 id="mdui-avatar-api">mdui-avatar API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+src
+</td>
+<td>
+src
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+URL of the avatar image.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+fit
+</td>
+<td>
+fit
+</td>
+<td>
+true
+</td>
+<td>
+'contain' | 'cover' | 'fill' | 'none' | 'scale-down'
+</td>
+<td>
+</td>
+<td>
+<p>
+Image resizing method, similar to the CSS <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit"><code>object-fit</code></a> property. Possible values:
+</p>
+<ul>
+<li>
+<code>contain</code>: Scales the image to fit within the box while preserving aspect ratio. The image will be "letterboxed" if the aspect ratios do not match.
+</li>
+<li>
+<code>cover</code>: Scales the image to fill the box while preserving aspect ratio. The image will be clipped if the aspect ratios do not match.
+</li>
+<li>
+<code>fill</code>: Default. Scales the image to fill the box; the image may be stretched if aspect ratios do not match.
+</li>
+<li>
+<code>none</code>: No resizing.
+</li>
+<li>
+<code>scale-down</code>: Scales the image down to fit. Behaves like <code>none</code> or <code>contain</code>, whichever results in the smaller image.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+icon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The Material Icons name for the avatar.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+label
+</td>
+<td>
+label
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Text description of the avatar.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Custom avatar content, such as letters, <code>&lt;img&gt;</code> elements, icons, etc.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+image
+</td>
+<td>
+<p>
+Internal <code>&lt;img&gt;</code> element when using an image avatar.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Internal <code>&lt;mdui-icon&gt;</code> element when using an icon avatar.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner
+</td>
+<td>
+<p>
+The corner radius of the component. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/avatar">MDUI documentation — Avatar Component</a></p>
+</article>
+<!-- /wp:html -->

@@ -1,0 +1,658 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>Tooltips display supplementary information about a specific element and help explain its function.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/tooltip.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { Tooltip } from &#x27;mdui/components/tooltip.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tooltip content=&quot;Plain tooltip&quot;&gt;
+  &lt;mdui-button&gt;button&lt;/mdui-button&gt;
+&lt;/mdui-tooltip&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-plain">Plain Text Tooltip</h3>
+<p>By default, the tooltip displays plain text. The <code>content</code> attribute sets the tooltip content.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tooltip content=&quot;Plain tooltip&quot;&gt;
+  &lt;mdui-button&gt;button&lt;/mdui-button&gt;
+&lt;/mdui-tooltip&gt;</code></pre>
+<p>Alternatively, use the <code>content</code> slot.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tooltip&gt;
+  &lt;mdui-button&gt;button&lt;/mdui-button&gt;
+  &lt;div slot=&quot;content&quot;&gt;
+    &lt;div style=&quot;font-size: 1.4em&quot;&gt;title&lt;/div&gt;
+    &lt;div&gt;content&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/mdui-tooltip&gt;</code></pre>
+<h3 id="example-rich">Rich Text Tooltip</h3>
+<p>For a rich text tooltip, set the <code>variant</code> attribute to <code>rich</code>. The tooltip’s title and content can be specified using the <code>headline</code> and <code>content</code> attributes, respectively.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tooltip
+  variant=&quot;rich&quot;
+  headline=&quot;Rich tooltip&quot;
+  content=&quot;Rich tooltips bring attention to a particular element or feature that warrants the user&#x27;s focus. It supports multiple lines of informational text.&quot;
+&gt;
+  &lt;mdui-button&gt;button&lt;/mdui-button&gt;
+&lt;/mdui-tooltip&gt;</code></pre>
+<p>Alternatively, the <code>headline</code> and <code>content</code> slots can be used to specify the tooltip’s title and content. The <code>action</code> slot is used to specify the tooltip’s action button.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tooltip variant=&quot;rich&quot;&gt;
+  &lt;mdui-button&gt;button&lt;/mdui-button&gt;
+  &lt;div slot=&quot;headline&quot;&gt;Rich tooltip&lt;/div&gt;
+  &lt;div slot=&quot;content&quot;&gt;Rich tooltips bring attention to a particular element or feature that warrants the user&#x27;s focus. It supports multiple lines of informational text.&lt;/div&gt;
+  &lt;mdui-button slot=&quot;action&quot; variant=&quot;text&quot;&gt;Action&lt;/mdui-button&gt;
+&lt;/mdui-tooltip&gt;</code></pre>
+<h3 id="example-placement">Placement</h3>
+<p>The <code>placement</code> attribute sets the tooltip’s position.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div class=&quot;example-placement&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;mdui-tooltip placement=&quot;top-left&quot; content=&quot;top-left&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+    &lt;mdui-tooltip placement=&quot;top-start&quot; content=&quot;top-start&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+    &lt;mdui-tooltip placement=&quot;top&quot; content=&quot;top&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+    &lt;mdui-tooltip placement=&quot;top-end&quot; content=&quot;top-end&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+    &lt;mdui-tooltip placement=&quot;top-right&quot; content=&quot;top-right&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;mdui-tooltip placement=&quot;left-start&quot; content=&quot;left-start&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+    &lt;mdui-tooltip placement=&quot;right-start&quot; content=&quot;right-start&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;mdui-tooltip placement=&quot;left&quot; content=&quot;left&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+    &lt;mdui-tooltip placement=&quot;right&quot; content=&quot;right&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;mdui-tooltip placement=&quot;left-end&quot; content=&quot;left-end&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+    &lt;mdui-tooltip placement=&quot;right-end&quot; content=&quot;right-end&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;mdui-tooltip placement=&quot;bottom-left&quot; content=&quot;bottom-left&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+    &lt;mdui-tooltip placement=&quot;bottom-start&quot; content=&quot;bottom-start&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+    &lt;mdui-tooltip placement=&quot;bottom&quot; content=&quot;bottom&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+    &lt;mdui-tooltip placement=&quot;bottom-end&quot; content=&quot;bottom-end&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+    &lt;mdui-tooltip placement=&quot;bottom-right&quot; content=&quot;bottom-right&quot;&gt;
+      &lt;mdui-card variant=&quot;outlined&quot;&gt;&lt;/mdui-card&gt;
+    &lt;/mdui-tooltip&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.example-placement mdui-card {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0.25rem;
+}
+
+.example-placement .row:nth-child(2) mdui-tooltip:last-child mdui-card,
+.example-placement .row:nth-child(3) mdui-tooltip:last-child mdui-card,
+.example-placement .row:nth-child(4) mdui-tooltip:last-child mdui-card {
+  margin-left: 10rem;
+}
+&lt;/style&gt;</code></pre>
+<h3 id="example-trigger">Trigger Method</h3>
+<p>The <code>trigger</code> attribute sets how the tooltip is triggered.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tooltip trigger=&quot;click&quot; content=&quot;tooltip&quot;&gt;
+  &lt;mdui-button&gt;button&lt;/mdui-button&gt;
+&lt;/mdui-tooltip&gt;</code></pre>
+<h3 id="example-delay">Open/Close Delay</h3>
+<p>When the trigger method is <code>hover</code>, the <code>open-delay</code> and <code>close-delay</code> attributes set the opening and closing delays, respectively. The values are in milliseconds.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tooltip open-delay=&quot;1000&quot; close-delay=&quot;1000&quot; content=&quot;tooltip&quot;&gt;
+  &lt;mdui-button&gt;button&lt;/mdui-button&gt;
+&lt;/mdui-tooltip&gt;</code></pre>
+<h3 id="example-disabled">Disabled State</h3>
+<p>The <code>disabled</code> attribute disables the tooltip.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tooltip disabled content=&quot;tooltip&quot;&gt;
+  &lt;mdui-button&gt;button&lt;/mdui-button&gt;
+&lt;/mdui-tooltip&gt;</code></pre>
+<h2 id="mdui-tooltip-api">mdui-tooltip API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+variant
+</td>
+<td>
+variant
+</td>
+<td>
+true
+</td>
+<td>
+'plain' | 'rich'
+</td>
+<td>
+‘plain’
+</td>
+<td>
+<p>
+Defines the tooltip variant. Default is <code>plain</code>. Possible values:
+</p>
+<ul>
+<li>
+<code>plain</code>: For simple, single-line text.
+</li>
+<li>
+<code>rich</code>: For tooltips with a title, body text, and action buttons.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+placement
+</td>
+<td>
+placement
+</td>
+<td>
+true
+</td>
+<td>
+'auto' | 'top-left' | 'top-start' | 'top' | 'top-end' | 'top-right' | 'bottom-left' | 'bottom-start' | 'bottom' | 'bottom-end' | 'bottom-right' | 'left-start' | 'left' | 'left-end' | 'right-start' | 'right' | 'right-end'
+</td>
+<td>
+‘auto’
+</td>
+<td>
+<p>
+Sets the tooltip position. Default is <code>auto</code>. Possible values:
+</p>
+<ul>
+<li>
+<code>auto</code>: Automatically determined. For <code>variant="plain"</code>, prefers <code>top</code>; for <code>variant="rich"</code>, prefers <code>bottom-right</code>.
+</li>
+<li>
+<code>top-left</code>: Top left.
+</li>
+<li>
+<code>top-start</code>: Top start.
+</li>
+<li>
+<code>top</code>: Top center.
+</li>
+<li>
+<code>top-end</code>: Top end.
+</li>
+<li>
+<code>top-right</code>: Top right.
+</li>
+<li>
+<code>bottom-left</code>: Bottom left.
+</li>
+<li>
+<code>bottom-start</code>: Bottom start.
+</li>
+<li>
+<code>bottom</code>: Bottom center.
+</li>
+<li>
+<code>bottom-end</code>: Bottom end.
+</li>
+<li>
+<code>bottom-right</code>: Bottom right.
+</li>
+<li>
+<code>left-start</code>: Left start.
+</li>
+<li>
+<code>left</code>: Left center.
+</li>
+<li>
+<code>left-end</code>: Left end.
+</li>
+<li>
+<code>right-start</code>: Right start.
+</li>
+<li>
+<code>right</code>: Right center.
+</li>
+<li>
+<code>right-end</code>: Right end.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+open-delay
+</td>
+<td>
+openDelay
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+150
+</td>
+<td>
+<p>
+The delay (in milliseconds) before the tooltip appears on hover.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close-delay
+</td>
+<td>
+closeDelay
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+150
+</td>
+<td>
+<p>
+The delay (in milliseconds) before the tooltip disappears on hover.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+headline
+</td>
+<td>
+headline
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Sets the tooltip title. Only applies when <code>variant="rich"</code>. Alternatively, use <code>slot="headline"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+content
+</td>
+<td>
+content
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Sets the tooltip content. Alternatively, use <code>slot="content"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+trigger
+</td>
+<td>
+trigger
+</td>
+<td>
+true
+</td>
+<td>
+'click' | 'hover' | 'focus' | 'manual' | string
+</td>
+<td>
+‘hover focus’
+</td>
+<td>
+<p>
+Defines how the tooltip opens. Multiple space-separated values are supported. Possible values:
+</p>
+<ul>
+<li>
+<code>click</code>: Triggers on click.
+</li>
+<li>
+<code>hover</code>: Triggers on mouse hover.
+</li>
+<li>
+<code>focus</code>: Triggers on focus.
+</li>
+<li>
+<code>manual</code>: Can only be opened and closed programmatically; no other trigger methods can be specified.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+disabled
+</td>
+<td>
+disabled
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the tooltip.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+open
+</td>
+<td>
+open
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Opens the tooltip.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+open
+</td>
+<td>
+<p>
+Emitted when the tooltip starts to open. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+opened
+</td>
+<td>
+<p>
+Emitted after the tooltip has opened and the animations are completed.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close
+</td>
+<td>
+<p>
+Emitted when the tooltip starts to close. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+closed
+</td>
+<td>
+<p>
+Emitted after the tooltip has closed and the animations are completed.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Target element that triggers the tooltip. Only the first element in the <code>default</code> slot is used as the target.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+headline
+</td>
+<td>
+<p>
+Tooltip title. Only applies when <code>variant="rich"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+content
+</td>
+<td>
+<p>
+Tooltip content, which can include HTML. If you only need plain text, you can also use the <code>content</code> attribute.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+action
+</td>
+<td>
+<p>
+Action button at the bottom of the tooltip. Only available when <code>variant="rich"</code>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+popup
+</td>
+<td>
+<p>
+Container for the tooltip.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+headline
+</td>
+<td>
+<p>
+Title of the tooltip.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+content
+</td>
+<td>
+<p>
+Body text of the tooltip.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+action
+</td>
+<td>
+<p>
+Action button of the tooltip.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner-plain
+</td>
+<td>
+<p>
+Corner radius of the component when <code>variant="plain"</code>. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+–shape-corner-rich
+</td>
+<td>
+<p>
+Corner radius of the component when <code>variant="rich"</code>. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+–z-index
+</td>
+<td>
+<p>
+The CSS <code>z-index</code> value of the component.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/tooltip">MDUI documentation — Tooltip Component</a></p>
+</article>
+<!-- /wp:html -->

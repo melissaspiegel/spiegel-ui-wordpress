@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "spiegel/content-card",
+  "version": "1.0.0",
+  "title": "MDUI Content Card",
+  "category": "spiegel-ui",
+  "icon": "index-card",
+  "description": "A Material Design card containing independently editable content blocks.",
+  "attributes": {
+    "variant": {
+      "type": "string",
+      "default": "elevated"
+    },
+    "clickable": {
+      "type": "boolean",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "href": {
+      "type": "string",
+      "default": ""
+    },
+    "downloadEnabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "download": {
+      "type": "string",
+      "default": ""
+    },
+    "target": {
+      "type": "string",
+      "default": "_self"
+    },
+    "rel": {
+      "type": "string",
+      "default": ""
+    },
+    "autofocus": {
+      "type": "boolean",
+      "default": false
+    },
+    "tabindex": {
+      "type": "string",
+      "default": ""
+    },
+    "shapeCorner": {
+      "type": "string",
+      "default": "default"
+    },
+    "shapeCornerCustom": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "editorScript": "spiegel-content-card-editor",
+  "style": "spiegel-content-card-style"
+}

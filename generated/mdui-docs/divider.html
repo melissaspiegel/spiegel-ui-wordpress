@@ -1,0 +1,136 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>A divider is a thin line that separates content in lists and layouts.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/divider.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { Divider } from &#x27;mdui/components/divider.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-divider></mdui-divider></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-divider&gt;&lt;/mdui-divider&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-vertical">Vertical Divider</h3>
+<p>To display the divider vertically, add the <code>vertical</code> attribute.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div style=&quot;height: 80px;padding: 0 20px&quot;&gt;
+  &lt;mdui-divider vertical&gt;&lt;/mdui-divider&gt;
+&lt;/div&gt;</code></pre>
+<h3 id="example-inset">Left Inset</h3>
+<p>To inset the divider from the left, add the <code>inset</code> attribute. This is typically used in lists to align the divider with the text on the left.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item&gt;Item 1&lt;/mdui-list-item&gt;
+  &lt;mdui-divider inset&gt;&lt;/mdui-divider&gt;
+  &lt;mdui-list-item&gt;Item 2&lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<h3 id="example-middle">Middle Inset</h3>
+<p>To inset the divider from both sides, add the <code>middle</code> attribute.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item&gt;Item 1&lt;/mdui-list-item&gt;
+  &lt;mdui-divider middle&gt;&lt;/mdui-divider&gt;
+  &lt;mdui-list-item&gt;Item 2&lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<h2 id="mdui-divider-api">mdui-divider API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+vertical
+</td>
+<td>
+vertical
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Displays the divider vertically.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+inset
+</td>
+<td>
+inset
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Adds an inset from the left side.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+middle
+</td>
+<td>
+middle
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Adds insets from both the left and right sides.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/divider">MDUI documentation — Divider Component</a></p>
+</article>
+<!-- /wp:html -->

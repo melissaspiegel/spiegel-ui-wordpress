@@ -63,3 +63,4 @@ function spiegel_register_layout_blocks() {
 }
 
 add_action('init', 'spiegel_register_layout_blocks');
+require_once get_theme_file_path('/inc/config-studio.php');

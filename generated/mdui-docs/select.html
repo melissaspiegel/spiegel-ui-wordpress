@@ -1,0 +1,1201 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>The Select component presents options in a dropdown menu.</p>
+<p>This guide focuses on the usage of the <code>&lt;mdui-select&gt;</code> component. For information on dropdown menu items, see the <a href="https://www.mdui.org/en/docs/2/components/menu#menu-item-api"><code>&lt;mdui-menu-item&gt;</code></a> section.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/select.js&#x27;;
+import &#x27;mdui/components/menu-item.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { Select } from &#x27;mdui/components/select.js&#x27;;
+import type { MenuItem } from &#x27;mdui/components/menu-item.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select value=&quot;item-1&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-variant">Variants</h3>
+<p>Use the <code>variant</code> attribute to change the select’s shape.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select variant=&quot;filled&quot; value=&quot;item-1&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;
+
+&lt;mdui-select variant=&quot;outlined&quot; value=&quot;item-1&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;</code></pre>
+<h3 id="example-multiple">Multiple Selection</h3>
+<p>By default, the component allows only a single selection. The <code>value</code> of the <code>&lt;mdui-select&gt;</code> component corresponds to the <code>value</code> of the currently selected <a href="https://www.mdui.org/en/docs/2/components/menu#menu-item-api"><code>&lt;mdui-menu-item&gt;</code></a>.</p>
+<p>To allow multiple selections, add the <code>multiple</code> attribute. In this case, the <code>value</code> of <code>&lt;mdui-select&gt;</code> becomes an array containing the <code>value</code> properties of the currently selected <a href="https://www.mdui.org/en/docs/2/components/menu#menu-item-api"><code>&lt;mdui-menu-item&gt;</code></a> components.</p>
+<p>Note: When multiple selection is enabled, the <code>value</code> property of <code>&lt;mdui-select&gt;</code> is an array and can only be accessed and accessed and updated in JavaScript.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select multiple class=&quot;example-multiple&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-3&quot;&gt;Item 3&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;
+
+&lt;script&gt;
+  // Set default selection to item-1 and item-2
+  const select = document.querySelector(&quot;.example-multiple&quot;);
+  select.value = [&quot;item-1&quot;, &quot;item-2&quot;];
+&lt;/script&gt;</code></pre>
+<h3 id="example-helper-text">Helper Text</h3>
+<p>Use the <code>label</code> attribute to display a label above the select.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select label=&quot;Text Field&quot; value=&quot;item-1&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;</code></pre>
+<p>Use the <code>placeholder</code> attribute to display placeholder text when no value is selected.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select placeholder=&quot;Placeholder&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;</code></pre>
+<p>Use the <code>helper</code> attribute to display helper text at the bottom of the select. Alternatively, use the <code>helper</code> slot to provide helper text.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select helper=&quot;Supporting text&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;
+
+&lt;mdui-select&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;span slot=&quot;helper&quot; style=&quot;color: blue&quot;&gt;Supporting text&lt;/span&gt;
+&lt;/mdui-select&gt;</code></pre>
+<h3 id="example-readonly">Read-Only State</h3>
+<p>To make the select read-only, add the <code>readonly</code> attribute.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select readonly value=&quot;item-1&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;</code></pre>
+<h3 id="example-disabled">Disabled State</h3>
+<p>To disable the select, add the <code>disabled</code> attribute.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select disabled value=&quot;item-1&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;</code></pre>
+<h3 id="example-clearable">Clearable</h3>
+<p>The <code>clearable</code> attribute displays a clear button on the right when the select has a value.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select clearable value=&quot;item-1&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;</code></pre>
+<p>You can customize the clear button using the <code>clear</code> slot.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select clearable value=&quot;item-1&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;mdui-icon slot=&quot;clear&quot; name=&quot;delete&quot;&gt;&lt;/mdui-icon&gt;
+&lt;/mdui-select&gt;</code></pre>
+<h3 id="example-placement">Dropdown Menu Position</h3>
+<p>Use the <code>placement</code> attribute to set the dropdown menu position.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select placement=&quot;top&quot; value=&quot;item-1&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;</code></pre>
+<h3 id="example-end-aligned">Text Alignment</h3>
+<p>To align the text to the right, add the <code>end-aligned</code> attribute.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select end-aligned value=&quot;item-1&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;</code></pre>
+<h3 id="example-prefix-suffix">Prefix, Suffix, and Icons</h3>
+<p>Use the <code>icon</code> and <code>end-icon</code> attributes to add Material Icons to the left and right of the select. Alternatively, use the <code>icon</code> and <code>end-icon</code> slots to add elements to the select.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select value=&quot;item-1&quot; icon=&quot;search&quot; end-icon=&quot;mic&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;
+
+&lt;br/&gt;&lt;br/&gt;
+
+&lt;mdui-select value=&quot;item-1&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;mdui-button-icon slot=&quot;icon&quot; icon=&quot;search&quot;&gt;&lt;/mdui-button-icon&gt;
+  &lt;mdui-button-icon slot=&quot;end-icon&quot; icon=&quot;mic&quot;&gt;&lt;/mdui-button-icon&gt;
+&lt;/mdui-select&gt;</code></pre>
+<p>Use the <code>prefix</code> and <code>suffix</code> attributes to add text to the left and right of the select. Alternatively, use the <code>prefix</code> and <code>suffix</code> slots to add text elements. They appear when the select is focused or has a value.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select value=&quot;item-1&quot; prefix=&quot;$&quot; suffix=&quot;/100&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;
+
+&lt;br/&gt;&lt;br/&gt;
+
+&lt;mdui-select value=&quot;item-1&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;span slot=&quot;prefix&quot; style=&quot;color: blue&quot;&gt;$&lt;/span&gt;
+  &lt;span slot=&quot;suffix&quot; style=&quot;color: blue&quot;&gt;/100&lt;/span&gt;
+&lt;/mdui-select&gt;</code></pre>
+<h2 id="mdui-select-api">mdui-select API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+variant
+</td>
+<td>
+variant
+</td>
+<td>
+true
+</td>
+<td>
+'filled' | 'outlined'
+</td>
+<td>
+‘filled’
+</td>
+<td>
+<p>
+Defines the select variant. Possible values:
+</p>
+<ul>
+<li>
+<code>filled</code>: Solid background with strong visual emphasis.
+</li>
+<li>
+<code>outlined</code>: Bordered with lighter visual emphasis.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+multiple
+</td>
+<td>
+multiple
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Enables multiple selections.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+name
+</td>
+<td>
+name
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+Name of the select, which is submitted with form data.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+false
+</td>
+<td>
+string | string[]
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+Value of the select, which is submitted with form data.
+</p>
+<p>
+If <code>multiple</code> is not set, the value is a string; otherwise, it is an array of strings. HTML attributes can only set string values; array values must be set via the JavaScript property.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+defaultValue
+</td>
+<td>
+false
+</td>
+<td>
+string | string[]
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+Default selected value. The select resets to this value when the form is reset. JavaScript only.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+label
+</td>
+<td>
+label
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Label text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+placeholder
+</td>
+<td>
+placeholder
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Placeholder text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+helper
+</td>
+<td>
+helper
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Helper text displayed below the select. Alternatively, use <code>slot="helper"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+clearable
+</td>
+<td>
+clearable
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Makes the select clearable.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+clear-icon
+</td>
+<td>
+clearIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Material Icons name for the clear button displayed on the right when clearable. Alternatively, use <code>slot="clear-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+placement
+</td>
+<td>
+placement
+</td>
+<td>
+true
+</td>
+<td>
+'auto' | 'bottom' | 'top'
+</td>
+<td>
+‘auto’
+</td>
+<td>
+<p>
+Select placement. Possible values:
+</p>
+<ul>
+<li>
+<code>auto</code>: Automatically determined.
+</li>
+<li>
+<code>bottom</code>: Below the input.
+</li>
+<li>
+<code>top</code>: Above the input.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+end-aligned
+</td>
+<td>
+endAligned
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Aligns text to the right.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+prefix
+</td>
+<td>
+prefix
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Prefix text of the select. Displayed only when the select is focused or has a value. Alternatively, use <code>slot="prefix"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+suffix
+</td>
+<td>
+suffix
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Suffix text of the select. Displayed only when the select is focused or has a value. Alternatively, use <code>slot="suffix"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+icon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Material Icons name for the prefix icon. Alternatively, use <code>slot="icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-icon
+</td>
+<td>
+endIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Material Icons name for the suffix icon. Alternatively, use <code>slot="end-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+error-icon
+</td>
+<td>
+errorIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Material Icons name displayed on the right when form field validation fails. Alternatively, use <code>slot="error-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+form
+</td>
+<td>
+form
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Associates the select with a <code>&lt;form&gt;</code> element. Set this to the <code>id</code> of a <code>&lt;form&gt;</code> in the same document. If omitted, the select uses its parent <code>&lt;form&gt;</code>, if any.
+</p>
+<p>
+This lets the select work with any form in the document, not just the one it is nested in.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+readonly
+</td>
+<td>
+readonly
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Makes the select read-only.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+disabled
+</td>
+<td>
+disabled
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the select.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+required
+</td>
+<td>
+required
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Requires a selection when the form is submitted.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+validity
+</td>
+<td>
+false
+</td>
+<td>
+ValidityState
+</td>
+<td>
+</td>
+<td>
+<p>
+A <a href="https://developer.mozilla.org/en-US/docs/Web/API/ValidityState"><code>ValidityState</code></a> object that represents the element's validity states.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+validationMessage
+</td>
+<td>
+false
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Validation message. Empty string when valid.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+autofocus
+</td>
+<td>
+autofocus
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the element is focused when the page loads.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tabindex
+</td>
+<td>
+tabIndex
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+The element's tab order when navigating with the Tab key.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+checkValidity(): boolean
+</td>
+<td>
+<p>
+Checks the validity of the form field. If it is invalid, it triggers an <code>invalid</code> event and returns <code>false</code>. If valid, it returns <code>true</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+reportValidity(): boolean
+</td>
+<td>
+<p>
+Checks the validity of the form field. If it is invalid, it triggers an <code>invalid</code> event, returns <code>false</code>, and displays a validation message. If valid, it returns <code>true</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+setCustomValidity(message: string): void
+</td>
+<td>
+<p>
+Sets a custom error message. If the message is non-empty, the field is considered invalid.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+click(): void
+</td>
+<td>
+<p>
+Simulates a mouse click on the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+focus(options?: FocusOptions): void
+</td>
+<td>
+<p>
+Sets focus on the element. An optional object parameter may include a <code>preventScroll</code> property. If <code>preventScroll</code> is set to <code>true</code>, the page will not scroll to bring the focused element into view.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur(): void
+</td>
+<td>
+<p>
+Removes focus from the element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+focus
+</td>
+<td>
+<p>
+Emitted when the select gains focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur
+</td>
+<td>
+<p>
+Emitted when the select loses focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+change
+</td>
+<td>
+<p>
+Emitted when the selected value changes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+invalid
+</td>
+<td>
+<p>
+Emitted when the form control's validity is checked and it does not meet the constraints.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+clear
+</td>
+<td>
+<p>
+Emitted when the clear button is clicked. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+<code>&lt;mdui-menu-item&gt;</code> elements.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Left icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-icon
+</td>
+<td>
+<p>
+Right icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+error-icon
+</td>
+<td>
+<p>
+Right icon when validation fails.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+prefix
+</td>
+<td>
+<p>
+Left text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+suffix
+</td>
+<td>
+<p>
+Right text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+clear-button
+</td>
+<td>
+<p>
+Clear button.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+clear-icon
+</td>
+<td>
+<p>
+Icon in the clear button.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+helper
+</td>
+<td>
+<p>
+Bottom helper text.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+chips
+</td>
+<td>
+<p>
+Container for option chips when <code>multiple</code> is enabled.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+chip
+</td>
+<td>
+<p>
+Individual chip representing each multi-select option.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+chip__button
+</td>
+<td>
+<p>
+The <code>&lt;button&gt;</code> element within the chip.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+chip__label
+</td>
+<td>
+<p>
+Text part of the chip.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+chip__delete-icon
+</td>
+<td>
+<p>
+Delete icon within the chip.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field
+</td>
+<td>
+<p>
+Text field, i.e., <a href="https://www.mdui.org/en/docs/2/components/text-field"><code>&lt;mdui-text-field&gt;</code></a> element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__container
+</td>
+<td>
+<p>
+Container for the text field.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__icon
+</td>
+<td>
+<p>
+Icon within the text field.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__end-icon
+</td>
+<td>
+<p>
+Right-side icon within the text field.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__error-icon
+</td>
+<td>
+<p>
+Icon displayed in the text field upon validation failure.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__prefix
+</td>
+<td>
+<p>
+Text on the left side of the text field.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__suffix
+</td>
+<td>
+<p>
+Text on the right side of the text field.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__label
+</td>
+<td>
+<p>
+Label text displayed above the text field.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__input
+</td>
+<td>
+<p>
+The <code>&lt;input&gt;</code> element within the text field.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__clear-button
+</td>
+<td>
+<p>
+Clear button within the text field.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__clear-icon
+</td>
+<td>
+<p>
+Icon within the clear button of the text field.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__supporting
+</td>
+<td>
+<p>
+Container for supporting information at the bottom of the text field, including helper and error messages.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__helper
+</td>
+<td>
+<p>
+Helper text displayed at the bottom of the text field.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+text-field__error
+</td>
+<td>
+<p>
+Error message displayed at the bottom of the text field.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+menu
+</td>
+<td>
+<p>
+Dropdown menu, i.e., <a href="https://www.mdui.org/en/docs/2/components/menu"><code>&lt;mdui-menu&gt;</code></a> element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/select">MDUI documentation — Select Component</a></p>
+</article>
+<!-- /wp:html -->

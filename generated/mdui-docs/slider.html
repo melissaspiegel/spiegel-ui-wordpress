@@ -1,0 +1,618 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>Sliders allow users to select from a range of values.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/slider.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { Slider } from &#x27;mdui/components/slider.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-slider></mdui-slider></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-slider&gt;&lt;/mdui-slider&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-value">Default Value</h3>
+<p>The <code>value</code> property lets you read or set the slider’s value.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-slider value="50"></mdui-slider></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-slider value=&quot;50&quot;&gt;&lt;/mdui-slider&gt;</code></pre>
+<h3 id="example-disabled">Disabled State</h3>
+<p>Add the <code>disabled</code> attribute to disable the slider.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-slider disabled></mdui-slider></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-slider disabled&gt;&lt;/mdui-slider&gt;</code></pre>
+<h3 id="example-min-max">Range</h3>
+<p>Use the <code>min</code> and <code>max</code> attributes to set the slider’s minimum and maximum values.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-slider min="10" max="20"></mdui-slider></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-slider min=&quot;10&quot; max=&quot;20&quot;&gt;&lt;/mdui-slider&gt;</code></pre>
+<h3 id="example-step">Step Interval</h3>
+<p>Use the <code>step</code> attribute to set the slider’s step interval.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-slider step="10"></mdui-slider></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-slider step=&quot;10&quot;&gt;&lt;/mdui-slider&gt;</code></pre>
+<h3 id="example-tickmarks">Tickmarks</h3>
+<p>Add the <code>tickmarks</code> attribute to show tickmarks on the slider.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-slider tickmarks step=&quot;10&quot;&gt;&lt;/mdui-slider&gt;</code></pre>
+<h3 id="example-nolabel">Hide Value Label</h3>
+<p>Add the <code>nolabel</code> attribute to hide the value label.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-slider nolabel&gt;&lt;/mdui-slider&gt;</code></pre>
+<h3 id="example-labelFormatter">Customize Value Label</h3>
+<p>The <code>labelFormatter</code> property lets you customize the value label’s display format. It takes the slider’s current value and returns the text to display.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-slider class=&quot;example-label-formatter&quot;&gt;&lt;/mdui-slider&gt;
+
+&lt;script&gt;
+  const slider = document.querySelector(&quot;.example-label-formatter&quot;);
+  slider.labelFormatter = (value) =&gt; `${value} hours`;
+&lt;/script&gt;</code></pre>
+<h2 id="mdui-slider-api">mdui-slider API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+0
+</td>
+<td>
+<p>
+The value of the slider, which is submitted with form data.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+defaultValue
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+0
+</td>
+<td>
+<p>
+The default value. The slider resets to this value when the form is reset. JavaScript only.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+autofocus
+</td>
+<td>
+autofocus
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the element is focused when the page loads.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tabindex
+</td>
+<td>
+tabIndex
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+The element's tab order when navigating with the Tab key.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+min
+</td>
+<td>
+min
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+0
+</td>
+<td>
+<p>
+Specifies the minimum value. Default is <code>0</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+max
+</td>
+<td>
+max
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+100
+</td>
+<td>
+<p>
+Specifies the maximum value. Default is <code>100</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+step
+</td>
+<td>
+step
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+1
+</td>
+<td>
+<p>
+Specifies the step interval. Default is <code>1</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tickmarks
+</td>
+<td>
+tickmarks
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Adds tickmarks to the slider.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+nolabel
+</td>
+<td>
+nolabel
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Hides the value label.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+disabled
+</td>
+<td>
+disabled
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the slider.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+form
+</td>
+<td>
+form
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Associates the slider with a <code>&lt;form&gt;</code> element. Set this to the <code>id</code> of a <code>&lt;form&gt;</code> in the same document. If omitted, the slider uses its parent <code>&lt;form&gt;</code>, if any.
+</p>
+<p>
+This lets the slider work with any form in the document, not just the one it is nested in.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+name
+</td>
+<td>
+name
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+Specifies the slider's name, which is submitted with form data.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+validity
+</td>
+<td>
+false
+</td>
+<td>
+ValidityState
+</td>
+<td>
+</td>
+<td>
+<p>
+A <a href="https://developer.mozilla.org/en-US/docs/Web/API/ValidityState"><code>ValidityState</code></a> object that represents the element's validity states.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+validationMessage
+</td>
+<td>
+false
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Validation message. Empty string when valid.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+labelFormatter
+</td>
+<td>
+false
+</td>
+<td>
+(value: number) =&gt; string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies a function to format the tooltip's value. The function receives the slider's value as an argument and should return a string to display in the tooltip.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+click(): void
+</td>
+<td>
+<p>
+Simulates a mouse click on the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+focus(options?: FocusOptions): void
+</td>
+<td>
+<p>
+Sets focus on the element. An optional object parameter may include a <code>preventScroll</code> property. If <code>preventScroll</code> is set to <code>true</code>, the page will not scroll to bring the focused element into view.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur(): void
+</td>
+<td>
+<p>
+Removes focus from the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+checkValidity(): boolean
+</td>
+<td>
+<p>
+Checks the validity of the form field. If it is invalid, it triggers an <code>invalid</code> event and returns <code>false</code>. If valid, it returns <code>true</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+reportValidity(): boolean
+</td>
+<td>
+<p>
+Checks the validity of the form field. If it is invalid, it triggers an <code>invalid</code> event, returns <code>false</code>, and displays a validation message. If valid, it returns <code>true</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+setCustomValidity(message: string): void
+</td>
+<td>
+<p>
+Sets a custom error message. If the message is non-empty, the field is considered invalid.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+focus
+</td>
+<td>
+<p>
+Emitted when the slider gains focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur
+</td>
+<td>
+<p>
+Emitted when the slider loses focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+change
+</td>
+<td>
+<p>
+Emitted when the value changes and the slider loses focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+input
+</td>
+<td>
+<p>
+Emitted when the value changes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+invalid
+</td>
+<td>
+<p>
+Emitted when the form control's validity is checked and it does not meet the constraints.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+track-inactive
+</td>
+<td>
+<p>
+Inactive track.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+track-active
+</td>
+<td>
+<p>
+Active track.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+handle
+</td>
+<td>
+<p>
+Slider handle.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+label
+</td>
+<td>
+<p>
+Value label.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tickmark
+</td>
+<td>
+<p>
+Tick mark.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/slider">MDUI documentation — Slider Component</a></p>
+</article>
+<!-- /wp:html -->

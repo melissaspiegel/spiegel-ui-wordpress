@@ -1,0 +1,466 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>Cards are versatile components that hold content and actions for a single subject.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/card.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { Card } from &#x27;mdui/components/card.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-card style=&quot;width: 200px;height: 124px&quot;&gt;Card&lt;/mdui-card&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-variant">Variant</h3>
+<p>The <code>variant</code> attribute determines the card’s appearance.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-card variant=&quot;elevated&quot; style=&quot;width: 200px;height: 124px&quot;&gt;&lt;/mdui-card&gt;
+&lt;mdui-card variant=&quot;filled&quot; style=&quot;width: 200px;height: 124px&quot;&gt;&lt;/mdui-card&gt;
+&lt;mdui-card variant=&quot;outlined&quot; style=&quot;width: 200px;height: 124px&quot;&gt;&lt;/mdui-card&gt;</code></pre>
+<h3 id="example-clickable">Clickable</h3>
+<p>Add the <code>clickable</code> attribute to make the card interactive. This adds hover and click ripple effects.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-card clickable style=&quot;width: 200px;height: 124px&quot;&gt;&lt;/mdui-card&gt;</code></pre>
+<h3 id="example-link">Link</h3>
+<p>Use the <code>href</code> attribute to turn the card into a link. The <code>download</code>, <code>target</code>, and <code>rel</code> attributes are available for link-related functionality.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-card href=&quot;https://www.mdui.org&quot; target=&quot;_blank&quot; style=&quot;width: 200px;height: 124px&quot;&gt;&lt;/mdui-card&gt;</code></pre>
+<h3 id="example-disabled">Disabled State</h3>
+<p>Use the <code>disabled</code> attribute to disable the card.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-card disabled style=&quot;width: 200px;height: 124px&quot;&gt;&lt;/mdui-card&gt;</code></pre>
+<h2 id="mdui-card-api">mdui-card API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+variant
+</td>
+<td>
+variant
+</td>
+<td>
+true
+</td>
+<td>
+'elevated' | 'filled' | 'outlined'
+</td>
+<td>
+‘elevated’
+</td>
+<td>
+<p>
+Defines the card variant. Possible values:
+</p>
+<ul>
+<li>
+<code>elevated</code>: Shadowed, offering more separation from the background than <code>filled</code>, but less than <code>outlined</code>.
+</li>
+<li>
+<code>filled</code>: Provides minimal separation from the background.
+</li>
+<li>
+<code>outlined</code>: Bordered, providing the most separation from the background.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+clickable
+</td>
+<td>
+clickable
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Makes the card clickable. If set, hover and click ripple effects are added.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+disabled
+</td>
+<td>
+disabled
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the card.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+href
+</td>
+<td>
+href
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The URL for the link. When set, the component renders as an <code>&lt;a&gt;</code> element and supports link-related attributes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+download
+</td>
+<td>
+download
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Downloads the linked URL.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+target
+</td>
+<td>
+target
+</td>
+<td>
+true
+</td>
+<td>
+'_blank' | '_parent' | '_self' | '_top'
+</td>
+<td>
+</td>
+<td>
+<p>
+Controls where the linked URL opens. Possible values:
+</p>
+<ul>
+<li>
+<code>_blank</code>: Opens in a new tab or window.
+</li>
+<li>
+<code>_parent</code>: Opens in the parent browsing context, or <code>_self</code> if there is no parent.
+</li>
+<li>
+<code>_self</code>: Opens in the current browsing context (default).
+</li>
+<li>
+<code>_top</code>: Opens in the topmost browsing context, or <code>_self</code> if there are no ancestors.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+rel
+</td>
+<td>
+rel
+</td>
+<td>
+true
+</td>
+<td>
+'alternate' | 'author' | 'bookmark' | 'external' | 'help' | 'license' | 'me' | 'next' | 'nofollow' | 'noreferrer' | 'opener' | 'prev' | 'search' | 'tag'
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the relationship of the linked URL as space-separated link types. Possible values:
+</p>
+<ul>
+<li>
+<code>alternate</code>: An alternate version of the current document.
+</li>
+<li>
+<code>author</code>: The author of the current document or article.
+</li>
+<li>
+<code>bookmark</code>: The permalink for the nearest ancestor section.
+</li>
+<li>
+<code>external</code>: The referenced document is not part of the same site as the current document.
+</li>
+<li>
+<code>help</code>: A link to context-sensitive help.
+</li>
+<li>
+<code>license</code>: Content covered by the copyright license described by the referenced document.
+</li>
+<li>
+<code>me</code>: Links to content owned by the current document's author.
+</li>
+<li>
+<code>next</code>: The next document in the series.
+</li>
+<li>
+<code>nofollow</code>: Not endorsed by the original author or publisher.
+</li>
+<li>
+<code>noreferrer</code>: Prevents the <code>Referer</code> header from being sent. Same effect as <code>noopener</code>.
+</li>
+<li>
+<code>opener</code>: Creates a new browsing context when the hyperlink would otherwise open in a top-level context that is not auxiliary (for example, when <code>target="_blank"</code> is specified).
+</li>
+<li>
+<code>prev</code>: The previous document in the series.
+</li>
+<li>
+<code>search</code>: Links to a resource that can be used to search through the current document and its related pages.
+</li>
+<li>
+<code>tag</code>: Marks the current document with the given tag.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+autofocus
+</td>
+<td>
+autofocus
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the element is focused when the page loads.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tabindex
+</td>
+<td>
+tabIndex
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+The element's tab order when navigating with the Tab key.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+click(): void
+</td>
+<td>
+<p>
+Simulates a mouse click on the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+focus(options?: FocusOptions): void
+</td>
+<td>
+<p>
+Sets focus on the element. An optional object parameter may include a <code>preventScroll</code> property. If <code>preventScroll</code> is set to <code>true</code>, the page will not scroll to bring the focused element into view.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur(): void
+</td>
+<td>
+<p>
+Removes focus from the element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+focus
+</td>
+<td>
+<p>
+Emitted when the card gains focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur
+</td>
+<td>
+<p>
+Emitted when the card loses focus.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Card content.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner
+</td>
+<td>
+<p>
+The corner radius of the component. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/card">MDUI documentation — Card Component</a></p>
+</article>
+<!-- /wp:html -->

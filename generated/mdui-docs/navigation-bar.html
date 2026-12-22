@@ -1,0 +1,983 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>The navigation bar makes it easy to switch between main pages on mobile devices.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/navigation-bar.js&#x27;;
+import &#x27;mdui/components/navigation-bar-item.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { NavigationBar } from &#x27;mdui/components/navigation-bar.js&#x27;;
+import type { NavigationBarItem } from &#x27;mdui/components/navigation-bar-item.js&#x27;;</code></pre>
+<p>Example: (Note: The <code>style="position: relative"</code> in the example is for demonstration purposes. Don’t include it in production.)</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-navigation-bar value=&quot;item-1&quot; style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;place&quot; value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-navigation-bar-item&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;commute&quot; value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-navigation-bar-item&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;people&quot; value=&quot;item-3&quot;&gt;Item 3&lt;/mdui-navigation-bar-item&gt;
+&lt;/mdui-navigation-bar&gt;</code></pre>
+<p><strong>Note:</strong></p>
+<p>By default, this component uses a <code>position: fixed</code> style and automatically adds a <code>padding-bottom</code> style to the <code>body</code> to prevent page content from being obscured. However, it uses a <code>position: absolute</code> style in the following cases:</p>
+<ol>
+<li>When the <code>scroll-target</code> attribute is specified. In this case, <code>padding-bottom</code> is added to the specified element.</li>
+<li>When it’s inside the <a href="https://www.mdui.org/en/docs/2/components/layout"><code>&lt;mdui-layout&gt;&lt;/mdui-layout&gt;</code></a> component. In this case, <code>padding-bottom</code> is not added.</li>
+</ol>
+<h2 id="examples">Examples</h2>
+<h3 id="example-label-visibility">Label Visibility</h3>
+<p>With three or fewer items, labels in the navigation bar are always visible. When there are more than three items, only the selected item’s label is shown.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-navigation-bar value=&quot;item-1&quot; style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;place&quot; value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-navigation-bar-item&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;commute&quot; value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-navigation-bar-item&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;people&quot; value=&quot;item-3&quot;&gt;Item 3&lt;/mdui-navigation-bar-item&gt;
+&lt;/mdui-navigation-bar&gt;
+
+&lt;br/&gt;
+
+&lt;mdui-navigation-bar value=&quot;item-1&quot; style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;place&quot; value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-navigation-bar-item&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;commute&quot; value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-navigation-bar-item&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;directions_railway&quot; value=&quot;item-3&quot;&gt;Item 3&lt;/mdui-navigation-bar-item&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;people&quot; value=&quot;item-4&quot;&gt;Item 4&lt;/mdui-navigation-bar-item&gt;
+&lt;/mdui-navigation-bar&gt;</code></pre>
+<p>The <code>label-visibility</code> attribute on <code>&lt;mdui-navigation-bar&gt;</code> controls the visibility of text labels. Possible values:</p>
+<ul>
+<li><code>selected</code>: Only the text of the selected item is displayed.</li>
+<li><code>labeled</code>: Text is always displayed.</li>
+<li><code>unlabeled</code>: Text is never displayed.</li>
+</ul>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-navigation-bar value=&quot;item-1&quot; label-visibility=&quot;selected&quot; style=&quot;position: relative&quot; class=&quot;example-label&quot;&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;place&quot; value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-navigation-bar-item&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;commute&quot; value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-navigation-bar-item&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;people&quot; value=&quot;item-3&quot;&gt;Item 3&lt;/mdui-navigation-bar-item&gt;
+&lt;/mdui-navigation-bar&gt;
+
+&lt;mdui-segmented-button-group value=&quot;selected&quot; selects=&quot;single&quot; style=&quot;margin-top: 16px&quot;&gt;
+  &lt;mdui-segmented-button value=&quot;selected&quot;&gt;selected&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button value=&quot;labeled&quot;&gt;labeled&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button value=&quot;unlabeled&quot;&gt;unlabeled&lt;/mdui-segmented-button&gt;
+&lt;/mdui-segmented-button-group&gt;
+
+&lt;script&gt;
+  const navigationBar = document.querySelector(&quot;.example-label&quot;);
+  const segmentedButtonGroup = navigationBar.nextElementSibling;
+
+  segmentedButtonGroup.addEventListener(&quot;change&quot;, (event) =&gt; {
+    navigationBar.labelVisibility = event.target.value;
+  });
+&lt;/script&gt;</code></pre>
+<h3 id="example-scroll-target">In Container</h3>
+<p>By default, the navigation bar is fixed to the bottom of the viewport.</p>
+<p>To place the navigation bar in a specific container, set the <code>scroll-target</code> attribute on <code>&lt;mdui-navigation-bar&gt;</code> to the CSS selector or DOM element for the scrollable container. In this case, the navigation bar is positioned relative to its parent element. You must add the styles <code>position: relative; overflow: hidden</code> to the parent element yourself.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div style=&quot;position: relative;overflow: hidden&quot;&gt;
+  &lt;mdui-navigation-bar scroll-target=&quot;.example-scroll-target&quot; value=&quot;item-1&quot;&gt;
+    &lt;mdui-navigation-bar-item icon=&quot;place&quot; value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-navigation-bar-item&gt;
+    &lt;mdui-navigation-bar-item icon=&quot;commute&quot; value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-navigation-bar-item&gt;
+    &lt;mdui-navigation-bar-item icon=&quot;people&quot; value=&quot;item-3&quot;&gt;Item 3&lt;/mdui-navigation-bar-item&gt;
+  &lt;/mdui-navigation-bar&gt;
+
+  &lt;div class=&quot;example-scroll-target&quot; style=&quot;height: 160px;overflow: auto;&quot;&gt;
+    &lt;div style=&quot;height: 1000px&quot;&gt;Page content&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3 id="example-scroll-behavior">Hide on Scroll</h3>
+<p>The <code>scroll-behavior</code> attribute on <code>&lt;mdui-navigation-bar&gt;</code> controls the visibility of the navigation bar during scrolling. Set its value to <code>hide</code> to hide the navigation bar when scrolling down and show it when scrolling up.</p>
+<p>Use the <code>scroll-threshold</code> attribute to set how many pixels must be scrolled before the navigation bar starts hiding.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div style=&quot;position: relative;overflow: hidden&quot;&gt;
+  &lt;mdui-navigation-bar
+    scroll-behavior=&quot;hide&quot;
+    scroll-threshold=&quot;30&quot;
+    scroll-target=&quot;.example-scroll-behavior&quot;
+    value=&quot;item-1&quot;
+  &gt;
+    &lt;mdui-navigation-bar-item icon=&quot;place&quot; value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-navigation-bar-item&gt;
+    &lt;mdui-navigation-bar-item icon=&quot;commute&quot; value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-navigation-bar-item&gt;
+    &lt;mdui-navigation-bar-item icon=&quot;people&quot; value=&quot;item-3&quot;&gt;Item 3&lt;/mdui-navigation-bar-item&gt;
+  &lt;/mdui-navigation-bar&gt;
+
+  &lt;div class=&quot;example-scroll-behavior&quot; style=&quot;height: 160px;overflow: auto;&quot;&gt;
+    &lt;div style=&quot;height: 1000px&quot;&gt;Page content&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3 id="example-icon">Icons</h3>
+<p>The <code>icon</code> attribute on <code>&lt;mdui-navigation-bar-item&gt;</code> sets the icon for the inactive state. The <code>active-icon</code> attribute sets the icon for the active state. Alternatively, use the <code>icon</code> and <code>active-icon</code> slots to set the icons for the inactive and active states.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-navigation-bar value=&quot;item-1&quot; style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-bar-item
+    icon=&quot;place--outlined&quot;
+    active-icon=&quot;place&quot;
+    value=&quot;item-1&quot;
+  &gt;Item 1&lt;/mdui-navigation-bar-item&gt;
+  &lt;mdui-navigation-bar-item value=&quot;item-2&quot;&gt;
+    Item 2
+    &lt;mdui-icon slot=&quot;icon&quot; name=&quot;people--outlined&quot;&gt;&lt;/mdui-icon&gt;
+    &lt;mdui-icon slot=&quot;active-icon&quot; name=&quot;people&quot;&gt;&lt;/mdui-icon&gt;
+  &lt;/mdui-navigation-bar-item&gt;
+&lt;/mdui-navigation-bar&gt;</code></pre>
+<h3 id="example-link">Link</h3>
+<p>Use the <code>href</code> attribute on the <code>&lt;mdui-navigation-bar-item&gt;</code> component to turn the navigation item into a link. The <code>download</code>, <code>target</code>, and <code>rel</code> attributes are available for link-related functionality.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-navigation-bar value=&quot;item-1&quot; style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;place&quot; href=&quot;https://www.mdui.org&quot; target=&quot;_blank&quot; value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-navigation-bar-item&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;commute&quot; value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-navigation-bar-item&gt;
+&lt;/mdui-navigation-bar&gt;</code></pre>
+<h3 id="example-badge">Badge</h3>
+<p>You can add a badge to the <code>&lt;mdui-navigation-bar-item&gt;</code> component using the <code>badge</code> slot.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-navigation-bar value=&quot;item-1&quot; style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;place&quot; value=&quot;item-1&quot;&gt;
+    Item 1
+    &lt;mdui-badge slot=&quot;badge&quot;&gt;99+&lt;/mdui-badge&gt;
+  &lt;/mdui-navigation-bar-item&gt;
+  &lt;mdui-navigation-bar-item icon=&quot;commute&quot; value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-navigation-bar-item&gt;
+&lt;/mdui-navigation-bar&gt;</code></pre>
+<h2 id="mdui-navigation-bar-item-api">mdui-navigation-bar-item API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+icon
+</td>
+<td>
+icon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name for the inactive state. Alternatively, use <code>slot="icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+active-icon
+</td>
+<td>
+activeIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name for the active state. Alternatively, use <code>slot="active-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The value of the navigation item.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+href
+</td>
+<td>
+href
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The URL for the link. When set, the component renders as an <code>&lt;a&gt;</code> element and supports link-related attributes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+download
+</td>
+<td>
+download
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Downloads the linked URL.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+target
+</td>
+<td>
+target
+</td>
+<td>
+true
+</td>
+<td>
+'_blank' | '_parent' | '_self' | '_top'
+</td>
+<td>
+</td>
+<td>
+<p>
+Controls where the linked URL opens. Possible values:
+</p>
+<ul>
+<li>
+<code>_blank</code>: Opens in a new tab or window.
+</li>
+<li>
+<code>_parent</code>: Opens in the parent browsing context, or <code>_self</code> if there is no parent.
+</li>
+<li>
+<code>_self</code>: Opens in the current browsing context (default).
+</li>
+<li>
+<code>_top</code>: Opens in the topmost browsing context, or <code>_self</code> if there are no ancestors.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+rel
+</td>
+<td>
+rel
+</td>
+<td>
+true
+</td>
+<td>
+'alternate' | 'author' | 'bookmark' | 'external' | 'help' | 'license' | 'me' | 'next' | 'nofollow' | 'noreferrer' | 'opener' | 'prev' | 'search' | 'tag'
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the relationship of the linked URL as space-separated link types. Possible values:
+</p>
+<ul>
+<li>
+<code>alternate</code>: An alternate version of the current document.
+</li>
+<li>
+<code>author</code>: The author of the current document or article.
+</li>
+<li>
+<code>bookmark</code>: The permalink for the nearest ancestor section.
+</li>
+<li>
+<code>external</code>: The referenced document is not part of the same site as the current document.
+</li>
+<li>
+<code>help</code>: A link to context-sensitive help.
+</li>
+<li>
+<code>license</code>: Content covered by the copyright license described by the referenced document.
+</li>
+<li>
+<code>me</code>: Links to content owned by the current document's author.
+</li>
+<li>
+<code>next</code>: The next document in the series.
+</li>
+<li>
+<code>nofollow</code>: Not endorsed by the original author or publisher.
+</li>
+<li>
+<code>noreferrer</code>: Prevents the <code>Referer</code> header from being sent. Same effect as <code>noopener</code>.
+</li>
+<li>
+<code>opener</code>: Creates a new browsing context when the hyperlink would otherwise open in a top-level context that is not auxiliary (for example, when <code>target="_blank"</code> is specified).
+</li>
+<li>
+<code>prev</code>: The previous document in the series.
+</li>
+<li>
+<code>search</code>: Links to a resource that can be used to search through the current document and its related pages.
+</li>
+<li>
+<code>tag</code>: Marks the current document with the given tag.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+autofocus
+</td>
+<td>
+autofocus
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the element is focused when the page loads.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tabindex
+</td>
+<td>
+tabIndex
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+The element's tab order when navigating with the Tab key.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+click(): void
+</td>
+<td>
+<p>
+Simulates a mouse click on the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+focus(options?: FocusOptions): void
+</td>
+<td>
+<p>
+Sets focus on the element. An optional object parameter may include a <code>preventScroll</code> property. If <code>preventScroll</code> is set to <code>true</code>, the page will not scroll to bring the focused element into view.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur(): void
+</td>
+<td>
+<p>
+Removes focus from the element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+focus
+</td>
+<td>
+<p>
+Emitted when the navigation bar item gains focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur
+</td>
+<td>
+<p>
+Emitted when the navigation bar item loses focus.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+active-icon
+</td>
+<td>
+<p>
+Icon for the active state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+badge
+</td>
+<td>
+<p>
+Badge.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+container
+</td>
+<td>
+<p>
+Container for the navigation item.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+indicator
+</td>
+<td>
+<p>
+Indicator.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+badge
+</td>
+<td>
+<p>
+Badge.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+active-icon
+</td>
+<td>
+<p>
+Icon for the active state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+label
+</td>
+<td>
+<p>
+Text.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner-indicator
+</td>
+<td>
+<p>
+The corner radius of the indicator. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mdui-navigation-bar-api">mdui-navigation-bar API</h2>
+<h3 id="properties-1">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+hide
+</td>
+<td>
+hide
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the navigation bar is hidden.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+label-visibility
+</td>
+<td>
+labelVisibility
+</td>
+<td>
+true
+</td>
+<td>
+'auto' | 'selected' | 'labeled' | 'unlabeled'
+</td>
+<td>
+‘auto’
+</td>
+<td>
+<p>
+Specifies when the text is shown. Possible values:
+</p>
+<ul>
+<li>
+<code>auto</code>: Visible if there are 3 or fewer items; otherwise, only visible in the selected state.
+</li>
+<li>
+<code>selected</code>: Only visible in the selected state.
+</li>
+<li>
+<code>labeled</code>: Always visible.
+</li>
+<li>
+<code>unlabeled</code>: Never visible.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The value of the selected <code>&lt;mdui-navigation-bar-item&gt;</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+scroll-behavior
+</td>
+<td>
+scrollBehavior
+</td>
+<td>
+true
+</td>
+<td>
+'hide' | 'shrink' | 'elevate'
+</td>
+<td>
+</td>
+<td>
+<p>
+Defines the scroll behavior. Possible values:
+</p>
+<ul>
+<li>
+<code>hide</code>: Hides when scrolling.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+scroll-target
+</td>
+<td>
+scrollTarget
+</td>
+<td>
+false
+</td>
+<td>
+string | HTMLElement | JQ&lt;HTMLElement&gt;
+</td>
+<td>
+</td>
+<td>
+<p>
+The element to watch for scroll events. Accepts a CSS selector, a DOM element, or a <a href="https://www.mdui.org/en/docs/2/functions/jq">JQ object</a>. Defaults to <code>window</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+scroll-threshold
+</td>
+<td>
+scrollThreshold
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+The scroll distance (in pixels) required to trigger the scroll behavior.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+order
+</td>
+<td>
+order
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the layout order within the <a href="https://www.mdui.org/en/docs/2/components/layout"><code>&lt;mdui-layout&gt;</code></a> component. Items are sorted in ascending order. The default value is <code>0</code>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events-1">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+change
+</td>
+<td>
+<p>
+Emitted when the value changes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+show
+</td>
+<td>
+<p>
+Emitted when the navigation bar starts to show. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+shown
+</td>
+<td>
+<p>
+Emitted after the navigation bar has shown and animations are complete.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+hide
+</td>
+<td>
+<p>
+Emitted when the navigation bar starts to hide. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+hidden
+</td>
+<td>
+<p>
+Emitted after the navigation bar has hidden and animations are complete.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots-1">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Contains <code>&lt;mdui-navigation-bar-item&gt;</code> components.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties-1">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner
+</td>
+<td>
+<p>
+The corner radius of the component. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+–z-index
+</td>
+<td>
+<p>
+The CSS <code>z-index</code> value of the component.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/navigation-bar">MDUI documentation — Navigation Bar Component</a></p>
+</article>
+<!-- /wp:html -->

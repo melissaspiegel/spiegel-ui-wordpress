@@ -1,0 +1,1428 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>Segmented button groups combine buttons into a single control. It can present options, switch views, or sort items.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/segmented-button-group.js&#x27;;
+import &#x27;mdui/components/segmented-button.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { SegmentedButtonGroup } from &#x27;mdui/components/segmented-button-group.js&#x27;;
+import type { SegmentedButton } from &#x27;mdui/components/segmented-button.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-segmented-button-group>
+  <mdui-segmented-button>Day</mdui-segmented-button>
+  <mdui-segmented-button>Week</mdui-segmented-button>
+  <mdui-segmented-button>Month</mdui-segmented-button>
+</mdui-segmented-button-group></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-segmented-button-group&gt;
+  &lt;mdui-segmented-button&gt;Day&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button&gt;Week&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button&gt;Month&lt;/mdui-segmented-button&gt;
+&lt;/mdui-segmented-button-group&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-full-width">Full Width</h3>
+<p>To make the component take up the full width of its container, add the <code>full-width</code> attribute to the <code>&lt;mdui-segmented-button-group&gt;</code> component.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-segmented-button-group full-width>
+  <mdui-segmented-button>Day</mdui-segmented-button>
+  <mdui-segmented-button>Week</mdui-segmented-button>
+  <mdui-segmented-button>Month</mdui-segmented-button>
+</mdui-segmented-button-group></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-segmented-button-group full-width&gt;
+  &lt;mdui-segmented-button&gt;Day&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button&gt;Week&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button&gt;Month&lt;/mdui-segmented-button&gt;
+&lt;/mdui-segmented-button-group&gt;</code></pre>
+<h3 id="example-selects-single">Single Selection</h3>
+<p>To enable single selection mode, set the <code>selects</code> attribute of the <code>&lt;mdui-segmented-button-group&gt;</code> component to <code>single</code>. In this mode, the <code>value</code> property of <code>&lt;mdui-segmented-button-group&gt;</code> reflects the <code>value</code> property of the currently selected <code>&lt;mdui-segmented-button&gt;</code>.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-segmented-button-group selects=&quot;single&quot;&gt;
+  &lt;mdui-segmented-button value=&quot;day&quot;&gt;Day&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button value=&quot;week&quot;&gt;Week&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button value=&quot;month&quot;&gt;Month&lt;/mdui-segmented-button&gt;
+&lt;/mdui-segmented-button-group&gt;
+
+&lt;mdui-segmented-button-group selects=&quot;single&quot; value=&quot;week&quot;&gt;
+  &lt;mdui-segmented-button value=&quot;day&quot;&gt;Day&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button value=&quot;week&quot;&gt;Week&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button value=&quot;month&quot;&gt;Month&lt;/mdui-segmented-button&gt;
+&lt;/mdui-segmented-button-group&gt;</code></pre>
+<h3 id="example-selects-multiple">Multiple Selection</h3>
+<p>To enable multiple selection mode, set the <code>selects</code> attribute of the <code>&lt;mdui-segmented-button-group&gt;</code> component to <code>multiple</code>. In this mode, the <code>value</code> property of <code>&lt;mdui-segmented-button-group&gt;</code> is an array consisting of the <code>value</code> properties of the currently selected <code>&lt;mdui-segmented-button&gt;</code> components.</p>
+<p>When multiple selection is enabled, the <code>value</code> property of <code>&lt;mdui-segmented-button-group&gt;</code> is an array and can only be accessed and updated in JavaScript.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-segmented-button-group selects=&quot;multiple&quot;&gt;
+  &lt;mdui-segmented-button value=&quot;day&quot;&gt;Day&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button value=&quot;week&quot;&gt;Week&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button value=&quot;month&quot;&gt;Month&lt;/mdui-segmented-button&gt;
+&lt;/mdui-segmented-button-group&gt;
+
+&lt;mdui-segmented-button-group selects=&quot;multiple&quot; class=&quot;demo-multiple&quot;&gt;
+  &lt;mdui-segmented-button value=&quot;day&quot;&gt;Day&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button value=&quot;week&quot;&gt;Week&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button value=&quot;month&quot;&gt;Month&lt;/mdui-segmented-button&gt;
+&lt;/mdui-segmented-button-group&gt;
+
+&lt;script&gt;
+  // Set the default selection to week and month
+  const group = document.querySelector(&quot;.demo-multiple&quot;);
+  group.value = [&quot;week&quot;, &quot;month&quot;];
+&lt;/script&gt;</code></pre>
+<h3 id="example-icon">Icons</h3>
+<p>To add Material Icons on the left and right sides of the button, use the <code>icon</code> and <code>end-icon</code> attributes on the <code>&lt;mdui-segmented-button&gt;</code> element. Alternatively, use the <code>icon</code> and <code>end-icon</code> slots to add elements on the left and right sides of the button.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-segmented-button-group>
+  <mdui-segmented-button icon="search">Day</mdui-segmented-button>
+  <mdui-segmented-button end-icon="arrow_forward">Week</mdui-segmented-button>
+  <mdui-segmented-button>
+    Month
+    <mdui-icon slot="icon" name="downloading"></mdui-icon>
+    <mdui-icon slot="end-icon" name="attach_file"></mdui-icon>
+  </mdui-segmented-button>
+</mdui-segmented-button-group></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-segmented-button-group&gt;
+  &lt;mdui-segmented-button icon=&quot;search&quot;&gt;Day&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button end-icon=&quot;arrow_forward&quot;&gt;Week&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button&gt;
+    Month
+    &lt;mdui-icon slot=&quot;icon&quot; name=&quot;downloading&quot;&gt;&lt;/mdui-icon&gt;
+    &lt;mdui-icon slot=&quot;end-icon&quot; name=&quot;attach_file&quot;&gt;&lt;/mdui-icon&gt;
+  &lt;/mdui-segmented-button&gt;
+&lt;/mdui-segmented-button-group&gt;</code></pre>
+<p>To set the Material Icon for the selected state, use the <code>selected-icon</code> attribute on the <code>&lt;mdui-segmented-button&gt;</code> element. Alternatively, use the <code>selected-icon</code> slot.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-segmented-button-group selects=&quot;multiple&quot;&gt;
+  &lt;mdui-segmented-button value=&quot;day&quot; selected-icon=&quot;cloud_done&quot;&gt;Day&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button value=&quot;week&quot;&gt;
+    &lt;mdui-icon slot=&quot;selected-icon&quot; name=&quot;cloud_done&quot;&gt;&lt;/mdui-icon&gt;
+    Week
+  &lt;/mdui-segmented-button&gt;
+&lt;/mdui-segmented-button-group&gt;</code></pre>
+<h3 id="example-link">Link</h3>
+<p>To turn the button into a link, use the <code>href</code> attribute on the <code>&lt;mdui-segmented-button&gt;</code> component. The <code>download</code>, <code>target</code>, and <code>rel</code> attributes are available for link-related functionality.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-segmented-button-group&gt;
+  &lt;mdui-segmented-button href=&quot;https://www.mdui.org&quot; target=&quot;_blank&quot;&gt;Link&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button&gt;Week&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button&gt;Month&lt;/mdui-segmented-button&gt;
+&lt;/mdui-segmented-button-group&gt;</code></pre>
+<h3 id="example-disabled">Disabled and Loading States</h3>
+<p>To disable the entire segmented button group, add the <code>disabled</code> attribute to the <code>&lt;mdui-segmented-button-group&gt;</code> element.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-segmented-button-group disabled>
+  <mdui-segmented-button>Day</mdui-segmented-button>
+  <mdui-segmented-button>Week</mdui-segmented-button>
+  <mdui-segmented-button>Month</mdui-segmented-button>
+</mdui-segmented-button-group></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-segmented-button-group disabled&gt;
+  &lt;mdui-segmented-button&gt;Day&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button&gt;Week&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button&gt;Month&lt;/mdui-segmented-button&gt;
+&lt;/mdui-segmented-button-group&gt;</code></pre>
+<p>To disable specific buttons, add the <code>disabled</code> attribute to the <code>&lt;mdui-segmented-button&gt;</code> element. To make a button enter the loading state, add the <code>loading</code> attribute.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-segmented-button-group>
+  <mdui-segmented-button>Day</mdui-segmented-button>
+  <mdui-segmented-button disabled>Week</mdui-segmented-button>
+  <mdui-segmented-button loading>Month</mdui-segmented-button>
+  <mdui-segmented-button disabled loading>Year</mdui-segmented-button>
+</mdui-segmented-button-group></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-segmented-button-group&gt;
+  &lt;mdui-segmented-button&gt;Day&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button disabled&gt;Week&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button loading&gt;Month&lt;/mdui-segmented-button&gt;
+  &lt;mdui-segmented-button disabled loading&gt;Year&lt;/mdui-segmented-button&gt;
+&lt;/mdui-segmented-button-group&gt;</code></pre>
+<h2 id="mdui-segmented-button-group-api">mdui-segmented-button-group API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+full-width
+</td>
+<td>
+fullWidth
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+If set, the segmented button group expands to fill the width of its container.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+selects
+</td>
+<td>
+selects
+</td>
+<td>
+true
+</td>
+<td>
+'single' | 'multiple'
+</td>
+<td>
+</td>
+<td>
+<p>
+Controls whether the segmented button group can be selected. By default, it is not selectable. Possible values:
+</p>
+<ul>
+<li>
+<code>single</code>: Only one can be selected.
+</li>
+<li>
+<code>multiple</code>: Multiple selections are allowed.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+disabled
+</td>
+<td>
+disabled
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the segmented button group.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+required
+</td>
+<td>
+required
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Requires a selection when the form is submitted.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+form
+</td>
+<td>
+form
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Associates the segmented button group with a <code>&lt;form&gt;</code> element. Set this to the <code>id</code> of a <code>&lt;form&gt;</code> in the same document. If omitted, the segmented button group uses its parent <code>&lt;form&gt;</code>, if any.
+</p>
+<p>
+This lets the segmented button group work with any form in the document, not just the one it is nested in.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+name
+</td>
+<td>
+name
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+The name of the segmented button group, which is submitted with form data.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+false
+</td>
+<td>
+string | string[]
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+The value of the selected <code>&lt;mdui-segmented-button&gt;</code>. This value is submitted with form data.
+</p>
+<p>
+<strong>Note</strong>: The HTML attribute always accepts a string and can only be used as an initial value when <code>selects="single"</code>. The JavaScript property is a string when <code>selects="single"</code> and an array of strings when <code>selects="multiple"</code>. When <code>selects="multiple"</code>, update the JavaScript property to change this value.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+defaultValue
+</td>
+<td>
+false
+</td>
+<td>
+string | string[]
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+The default selected value. The group resets to this state when the form is reset. JavaScript only.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+validity
+</td>
+<td>
+false
+</td>
+<td>
+ValidityState
+</td>
+<td>
+</td>
+<td>
+<p>
+A <a href="https://developer.mozilla.org/en-US/docs/Web/API/ValidityState"><code>ValidityState</code></a> object that represents the element's validity states.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+validationMessage
+</td>
+<td>
+false
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Validation message. Empty string when valid.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+checkValidity(): boolean
+</td>
+<td>
+<p>
+Checks the validity of the form field. If it is invalid, it triggers an <code>invalid</code> event and returns <code>false</code>. If valid, it returns <code>true</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+reportValidity(): boolean
+</td>
+<td>
+<p>
+Checks the validity of the form field. If it is invalid, it triggers an <code>invalid</code> event, returns <code>false</code>, and displays a validation message. If valid, it returns <code>true</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+setCustomValidity(message: string): void
+</td>
+<td>
+<p>
+Sets a custom error message. If the message is non-empty, the field is considered invalid.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+change
+</td>
+<td>
+<p>
+Emitted when the selected value changes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+invalid
+</td>
+<td>
+<p>
+Emitted when the form control's validity is checked and it does not meet the constraints.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+<code>&lt;mdui-segmented-button&gt;</code> elements.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner
+</td>
+<td>
+<p>
+The corner radius of the component. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mdui-segmented-button-api">mdui-segmented-button API</h2>
+<h3 id="properties-1">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+icon
+</td>
+<td>
+icon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name for the left icon. Alternatively, use <code>slot="icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-icon
+</td>
+<td>
+endIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name for the right icon. Alternatively, use <code>slot="end-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+selected-icon
+</td>
+<td>
+selectedIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name for the selected state. Alternatively, use <code>slot="selected-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+href
+</td>
+<td>
+href
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The URL for the link. When set, the component renders as an <code>&lt;a&gt;</code> element and supports link-related attributes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+download
+</td>
+<td>
+download
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Downloads the linked URL.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+target
+</td>
+<td>
+target
+</td>
+<td>
+true
+</td>
+<td>
+'_blank' | '_parent' | '_self' | '_top'
+</td>
+<td>
+</td>
+<td>
+<p>
+Controls where the linked URL opens. Possible values:
+</p>
+<ul>
+<li>
+<code>_blank</code>: Opens in a new tab or window.
+</li>
+<li>
+<code>_parent</code>: Opens in the parent browsing context, or <code>_self</code> if there is no parent.
+</li>
+<li>
+<code>_self</code>: Opens in the current browsing context (default).
+</li>
+<li>
+<code>_top</code>: Opens in the topmost browsing context, or <code>_self</code> if there are no ancestors.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+rel
+</td>
+<td>
+rel
+</td>
+<td>
+true
+</td>
+<td>
+'alternate' | 'author' | 'bookmark' | 'external' | 'help' | 'license' | 'me' | 'next' | 'nofollow' | 'noreferrer' | 'opener' | 'prev' | 'search' | 'tag'
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the relationship of the linked URL as space-separated link types. Possible values:
+</p>
+<ul>
+<li>
+<code>alternate</code>: An alternate version of the current document.
+</li>
+<li>
+<code>author</code>: The author of the current document or article.
+</li>
+<li>
+<code>bookmark</code>: The permalink for the nearest ancestor section.
+</li>
+<li>
+<code>external</code>: The referenced document is not part of the same site as the current document.
+</li>
+<li>
+<code>help</code>: A link to context-sensitive help.
+</li>
+<li>
+<code>license</code>: Content covered by the copyright license described by the referenced document.
+</li>
+<li>
+<code>me</code>: Links to content owned by the current document's author.
+</li>
+<li>
+<code>next</code>: The next document in the series.
+</li>
+<li>
+<code>nofollow</code>: Not endorsed by the original author or publisher.
+</li>
+<li>
+<code>noreferrer</code>: Prevents the <code>Referer</code> header from being sent. Same effect as <code>noopener</code>.
+</li>
+<li>
+<code>opener</code>: Creates an auxiliary browsing context if the hyperlink would otherwise create a top-level browsing context that is not an auxiliary one (i.e., when <code>target="_blank"</code>).
+</li>
+<li>
+<code>prev</code>: The previous document in the series.
+</li>
+<li>
+<code>search</code>: Links to a resource that can be used to search through the current document and its related pages.
+</li>
+<li>
+<code>tag</code>: Marks the current document with the given tag.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+autofocus
+</td>
+<td>
+autofocus
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the element is focused when the page loads.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tabindex
+</td>
+<td>
+tabIndex
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+The element's tab order when navigating with the Tab key.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+disabled
+</td>
+<td>
+disabled
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+loading
+</td>
+<td>
+loading
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Indicates that the element is in a loading state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+name
+</td>
+<td>
+name
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+The button name submitted with form data.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is not specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+The button value submitted with form data.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is not specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+type
+</td>
+<td>
+type
+</td>
+<td>
+true
+</td>
+<td>
+'submit' | 'reset' | 'button'
+</td>
+<td>
+‘button’
+</td>
+<td>
+<p>
+Specifies the button's default action. Default: <code>button</code>. Possible values:
+</p>
+<ul>
+<li>
+<code>submit</code>: Submits the form data to the server.
+</li>
+<li>
+<code>reset</code>: Restores all controls to their initial values.
+</li>
+<li>
+<code>button</code>: Does nothing by default.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is not specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+form
+</td>
+<td>
+form
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Associates the button with a <code>&lt;form&gt;</code> element. Set this to the <code>id</code> of a <code>&lt;form&gt;</code> in the same document. If omitted, the button uses its parent <code>&lt;form&gt;</code>, if any.
+</p>
+<p>
+This lets the button target any form in the document, not just the one it is nested in.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is not specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+formaction
+</td>
+<td>
+formAction
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the URL that processes the button's submitted information. Overrides the <code>action</code> attribute of the button's form owner.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is not specified and <code>type="submit"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+formenctype
+</td>
+<td>
+formEnctype
+</td>
+<td>
+true
+</td>
+<td>
+'application/x-www-form-urlencoded' | 'multipart/form-data' | 'text/plain'
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies how to encode the form data. Possible values:
+</p>
+<ul>
+<li>
+<code>application/x-www-form-urlencoded</code>: Default when the attribute is omitted.
+</li>
+<li>
+<code>multipart/form-data</code>: Used for <code>&lt;input&gt;</code> elements with <code>type="file"</code>.
+</li>
+<li>
+<code>text/plain</code>: Useful for debugging, but not for actual form submissions.
+</li>
+</ul>
+<p>
+Overrides the <code>enctype</code> attribute of the button's form owner.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is not specified and <code>type="submit"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+formmethod
+</td>
+<td>
+formMethod
+</td>
+<td>
+true
+</td>
+<td>
+'post' | 'get'
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the HTTP method for form submission. Possible values:
+</p>
+<ul>
+<li>
+<code>post</code>: Sends the form data in the request body.
+</li>
+<li>
+<code>get</code>: Appends the form data to the <code>action</code> URL.
+</li>
+</ul>
+<p>
+Overrides the <code>method</code> attribute of the button's form owner.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is not specified and <code>type="submit"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+formnovalidate
+</td>
+<td>
+formNoValidate
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Specifies that the form should not be validated on submission. Overrides the <code>novalidate</code> attribute of the button's form owner.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is not specified and <code>type="submit"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+formtarget
+</td>
+<td>
+formTarget
+</td>
+<td>
+true
+</td>
+<td>
+'_self' | '_blank' | '_parent' | '_top'
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies where to open the response after form submission. Possible values:
+</p>
+<ul>
+<li>
+<code>_self</code>: Current browsing context (default).
+</li>
+<li>
+<code>_blank</code>: New tab or window.
+</li>
+<li>
+<code>_parent</code>: Parent browsing context, or <code>_self</code> if there is no parent.
+</li>
+<li>
+<code>_top</code>: Topmost browsing context, or <code>_self</code> if there are no ancestors.
+</li>
+</ul>
+<p>
+Overrides the <code>target</code> attribute of the button's form owner.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is not specified and <code>type="submit"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+validity
+</td>
+<td>
+false
+</td>
+<td>
+ValidityState
+</td>
+<td>
+</td>
+<td>
+<p>
+A <a href="https://developer.mozilla.org/en-US/docs/Web/API/ValidityState"><code>ValidityState</code></a> object that represents the element's validity states.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+validationMessage
+</td>
+<td>
+false
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The validation message. Returns an empty string when the element is valid.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods-1">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+click(): void
+</td>
+<td>
+<p>
+Simulates a mouse click on the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+focus(options?: FocusOptions): void
+</td>
+<td>
+<p>
+Sets focus on the element. An optional object parameter may include a <code>preventScroll</code> property. If <code>preventScroll</code> is set to <code>true</code>, the page will not scroll to bring the focused element into view.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur(): void
+</td>
+<td>
+<p>
+Removes focus from the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+checkValidity(): boolean
+</td>
+<td>
+<p>
+Checks the validity of the form field. If it is invalid, it triggers an <code>invalid</code> event and returns <code>false</code>. If valid, it returns <code>true</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+reportValidity(): boolean
+</td>
+<td>
+<p>
+Checks the validity of the form field. If it is invalid, it triggers an <code>invalid</code> event, returns <code>false</code>, and displays a validation message. If valid, it returns <code>true</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+setCustomValidity(message: string): void
+</td>
+<td>
+<p>
+Sets a custom error message. If the message is non-empty, the field is considered invalid.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events-1">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+focus
+</td>
+<td>
+<p>
+Emitted when the segmented button gains focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur
+</td>
+<td>
+<p>
+Emitted when the segmented button loses focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+invalid
+</td>
+<td>
+<p>
+Emitted when the form control's validity is checked and it does not meet the constraints.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots-1">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Text content.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Left icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+selected-icon
+</td>
+<td>
+<p>
+Icon for the selected state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-icon
+</td>
+<td>
+<p>
+Right icon.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+button
+</td>
+<td>
+<p>
+Internal <code>&lt;button&gt;</code> or <code>&lt;a&gt;</code> element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Left icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+selected-icon
+</td>
+<td>
+<p>
+Icon for the selected state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-icon
+</td>
+<td>
+<p>
+Right icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+label
+</td>
+<td>
+<p>
+Text content.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+loading
+</td>
+<td>
+<p>
+The <code>&lt;mdui-circular-progress&gt;</code> element for the loading state.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/segmented-button">MDUI documentation — Segmented Button Component</a></p>
+</article>
+<!-- /wp:html -->

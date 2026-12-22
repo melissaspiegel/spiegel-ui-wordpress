@@ -1,0 +1,792 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>Tabs organize content across different screens and views.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/tabs.js&#x27;;
+import &#x27;mdui/components/tab.js&#x27;;
+import &#x27;mdui/components/tab-panel.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { Tabs } from &#x27;mdui/components/tabs.js&#x27;;
+import type { Tab } from &#x27;mdui/components/tab.js&#x27;;
+import type { TabPanel } from &#x27;mdui/components/tab-panel.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tabs value=&quot;tab-1&quot;&gt;
+  &lt;mdui-tab value=&quot;tab-1&quot;&gt;Tab 1&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-2&quot;&gt;Tab 2&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-3&quot;&gt;Tab 3&lt;/mdui-tab&gt;
+
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-1&quot;&gt;Panel 1&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-2&quot;&gt;Panel 2&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-3&quot;&gt;Panel 3&lt;/mdui-tab-panel&gt;
+&lt;/mdui-tabs&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-variant">Variant</h3>
+<p>The <code>variant</code> attribute on the <code>&lt;mdui-tabs&gt;</code> component lets you change the tab style.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tabs value=&quot;tab-1&quot; variant=&quot;primary&quot;&gt;
+  &lt;mdui-tab value=&quot;tab-1&quot;&gt;Tab 1&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-2&quot;&gt;Tab 2&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-3&quot;&gt;Tab 3&lt;/mdui-tab&gt;
+
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-1&quot;&gt;Panel 1&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-2&quot;&gt;Panel 2&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-3&quot;&gt;Panel 3&lt;/mdui-tab-panel&gt;
+&lt;/mdui-tabs&gt;
+
+&lt;mdui-tabs value=&quot;tab-1&quot; variant=&quot;secondary&quot;&gt;
+  &lt;mdui-tab value=&quot;tab-1&quot;&gt;Tab 1&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-2&quot;&gt;Tab 2&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-3&quot;&gt;Tab 3&lt;/mdui-tab&gt;
+
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-1&quot;&gt;Panel 1&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-2&quot;&gt;Panel 2&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-3&quot;&gt;Panel 3&lt;/mdui-tab-panel&gt;
+&lt;/mdui-tabs&gt;</code></pre>
+<h3 id="example-placement">Tab Placement</h3>
+<p>Use the <code>placement</code> attribute on the <code>&lt;mdui-tabs&gt;</code> component to set the tab positions.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-select class=&quot;example-change-placement&quot; placeholder=&quot;Select placement value&quot; style=&quot;width: 180px&quot;&gt;
+  &lt;mdui-menu-item value=&quot;top-start&quot;&gt;top-start&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;top&quot;&gt;top&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;top-end&quot;&gt;top-end&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;bottom-start&quot;&gt;bottom-start&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;bottom&quot;&gt;bottom&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;bottom-end&quot;&gt;bottom-end&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;left-start&quot;&gt;left-start&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;left&quot;&gt;left&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;left-end&quot;&gt;left-end&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;right-start&quot;&gt;right-start&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;right&quot;&gt;right&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;right-end&quot;&gt;right-end&lt;/mdui-menu-item&gt;
+&lt;/mdui-select&gt;
+
+&lt;mdui-tabs value=&quot;tab-1&quot; placement=&quot;top-start&quot; class=&quot;example-placement&quot;&gt;
+  &lt;mdui-tab value=&quot;tab-1&quot;&gt;Tab 1&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-2&quot;&gt;Tab 2&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-3&quot;&gt;Tab 3&lt;/mdui-tab&gt;
+
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-1&quot; style=&quot;height: 260px&quot;&gt;Panel 1&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-2&quot; style=&quot;height: 260px&quot;&gt;Panel 2&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-3&quot; style=&quot;height: 260px&quot;&gt;Panel 3&lt;/mdui-tab-panel&gt;
+&lt;/mdui-tabs&gt;
+
+&lt;script&gt;
+  const select = document.querySelector(&quot;.example-change-placement&quot;);
+  const tabs = document.querySelector(&quot;.example-placement&quot;);
+
+  select.addEventListener(&quot;change&quot;, (event) =&gt; {
+    tabs.placement = event.target.value;
+  });
+&lt;/script&gt;</code></pre>
+<h3 id="example-full-width">Full Width</h3>
+<p>To make the tabs occupy the entire width and be evenly distributed, add the <code>full-width</code> attribute to the <code>&lt;mdui-tabs&gt;</code> component.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tabs value=&quot;tab-1&quot; full-width&gt;
+  &lt;mdui-tab value=&quot;tab-1&quot;&gt;Tab 1&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-2&quot;&gt;Tab 2&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-3&quot;&gt;Tab 3&lt;/mdui-tab&gt;
+
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-1&quot;&gt;Panel 1&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-2&quot;&gt;Panel 2&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-3&quot;&gt;Panel 3&lt;/mdui-tab-panel&gt;
+&lt;/mdui-tabs&gt;</code></pre>
+<h3 id="example-icon">Icons</h3>
+<p>Add Material Icons to the tabs by setting the <code>icon</code> attribute on the <code>&lt;mdui-tab&gt;</code> component. Alternatively, use the <code>icon</code> slot to add icon elements.</p>
+<p>Arrange the icon and text horizontally by adding the <code>inline</code> attribute.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tabs value=&quot;tab-1&quot;&gt;
+  &lt;mdui-tab value=&quot;tab-1&quot; icon=&quot;library_music&quot;&gt;Tab 1&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-2&quot;&gt;
+    Tab 2
+    &lt;mdui-icon slot=&quot;icon&quot; name=&quot;movie&quot;&gt;&lt;/mdui-icon&gt;
+  &lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-3&quot; icon=&quot;menu_book&quot; inline&gt;Tab 3&lt;/mdui-tab&gt;
+
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-1&quot;&gt;Panel 1&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-2&quot;&gt;Panel 2&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-3&quot;&gt;Panel 3&lt;/mdui-tab-panel&gt;
+&lt;/mdui-tabs&gt;</code></pre>
+<h3 id="example-badge">Badge</h3>
+<p>Add a badge to the <code>&lt;mdui-tab&gt;</code> component using the <code>badge</code> slot.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tabs value=&quot;tab-1&quot;&gt;
+  &lt;mdui-tab value=&quot;tab-1&quot;&gt;
+    Tab 1
+    &lt;mdui-badge slot=&quot;badge&quot;&gt;99+&lt;/mdui-badge&gt;
+  &lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-2&quot;&gt;Tab 2&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-3&quot;&gt;Tab 3&lt;/mdui-tab&gt;
+
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-1&quot;&gt;Panel 1&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-2&quot;&gt;Panel 2&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-3&quot;&gt;Panel 3&lt;/mdui-tab-panel&gt;
+&lt;/mdui-tabs&gt;</code></pre>
+<h3 id="example-custom">Custom Content</h3>
+<p>Use the <code>custom</code> slot in the <code>&lt;mdui-tab&gt;</code> component to fully customize the content of the tabs.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-tabs value=&quot;tab-1&quot;&gt;
+  &lt;mdui-tab value=&quot;tab-1&quot;&gt;
+    Tab 1
+    &lt;mdui-chip slot=&quot;custom&quot; icon=&quot;search&quot;&gt;Icon&lt;/mdui-chip&gt;
+  &lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-2&quot;&gt;Tab 2&lt;/mdui-tab&gt;
+  &lt;mdui-tab value=&quot;tab-3&quot;&gt;Tab 3&lt;/mdui-tab&gt;
+
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-1&quot;&gt;Panel 1&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-2&quot;&gt;Panel 2&lt;/mdui-tab-panel&gt;
+  &lt;mdui-tab-panel slot=&quot;panel&quot; value=&quot;tab-3&quot;&gt;Panel 3&lt;/mdui-tab-panel&gt;
+&lt;/mdui-tabs&gt;</code></pre>
+<h2 id="mdui-tab-panel-api">mdui-tab-panel API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the value of the tab panel.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+The content of the tab panel.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mdui-tab-api">mdui-tab API</h2>
+<h3 id="properties-1">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the tab value.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+icon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name. Alternatively, use <code>slot="icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+inline
+</td>
+<td>
+inline
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Arranges the icon and text horizontally.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+autofocus
+</td>
+<td>
+autofocus
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the element is focused when the page loads.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tabindex
+</td>
+<td>
+tabIndex
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+The element's tab order when navigating with the Tab key.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+click(): void
+</td>
+<td>
+<p>
+Simulates a mouse click on the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+focus(options?: FocusOptions): void
+</td>
+<td>
+<p>
+Sets focus on the element. An optional object parameter may include a <code>preventScroll</code> property. If <code>preventScroll</code> is set to <code>true</code>, the page will not scroll to bring the focused element into view.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur(): void
+</td>
+<td>
+<p>
+Removes focus from the element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+focus
+</td>
+<td>
+<p>
+Emitted when the tab gains focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur
+</td>
+<td>
+<p>
+Emitted when the tab loses focus.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots-1">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Tab text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Tab icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+badge
+</td>
+<td>
+<p>
+Badge.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+custom
+</td>
+<td>
+<p>
+Custom tab content.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+container
+</td>
+<td>
+<p>
+Tab container.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Tab icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+label
+</td>
+<td>
+<p>
+Tab text.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mdui-tabs-api">mdui-tabs API</h2>
+<h3 id="properties-2">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+variant
+</td>
+<td>
+variant
+</td>
+<td>
+true
+</td>
+<td>
+'primary' | 'secondary'
+</td>
+<td>
+‘primary’
+</td>
+<td>
+<p>
+Defines the tab variant. Possible values:
+</p>
+<ul>
+<li>
+<code>primary</code>: Sits below <code>&lt;mdui-top-app-bar&gt;</code> and is used to switch between main application pages.
+</li>
+<li>
+<code>secondary</code>: Sits within the page and is used to switch between related content groups.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the active <code>&lt;mdui-tab&gt;</code> value.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+placement
+</td>
+<td>
+placement
+</td>
+<td>
+true
+</td>
+<td>
+'top-start' | 'top' | 'top-end' | 'bottom-start' | 'bottom' | 'bottom-end' | 'left-start' | 'left' | 'left-end' | 'right-start' | 'right' | 'right-end'
+</td>
+<td>
+‘top-start’
+</td>
+<td>
+<p>
+Defines the tab position. Default is <code>top-start</code>. Possible values:
+</p>
+<ul>
+<li>
+<code>top-start</code>: Top left.
+</li>
+<li>
+<code>top</code>: Top centered.
+</li>
+<li>
+<code>top-end</code>: Top right.
+</li>
+<li>
+<code>bottom-start</code>: Bottom left.
+</li>
+<li>
+<code>bottom</code>: Bottom, centered.
+</li>
+<li>
+<code>bottom-end</code>: Bottom right.
+</li>
+<li>
+<code>left-start</code>: Left top.
+</li>
+<li>
+<code>left</code>: Left, centered.
+</li>
+<li>
+<code>left-end</code>: Left bottom.
+</li>
+<li>
+<code>right-start</code>: Right top.
+</li>
+<li>
+<code>right</code>: Right, centered.
+</li>
+<li>
+<code>right-end</code>: Right bottom.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+full-width
+</td>
+<td>
+fullWidth
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+If set, the tabs will fill the width of their parent element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events-1">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+change
+</td>
+<td>
+<p>
+Emitted when the selected value changes.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots-2">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+<code>&lt;mdui-tab&gt;</code> elements.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+panel
+</td>
+<td>
+<p>
+<code>&lt;mdui-tab-panel&gt;</code> elements.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts-1">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+container
+</td>
+<td>
+<p>
+Container for <code>&lt;mdui-tab&gt;</code> elements.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+indicator
+</td>
+<td>
+<p>
+Indicator for the active state.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/tabs">MDUI documentation — Tabs Component</a></p>
+</article>
+<!-- /wp:html -->

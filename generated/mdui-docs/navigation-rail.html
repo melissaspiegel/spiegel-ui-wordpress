@@ -1,0 +1,1037 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>The navigation rail lets you switch between primary pages on tablets and desktop computers.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/navigation-rail.js&#x27;;
+import &#x27;mdui/components/navigation-rail-item.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { NavigationRail } from &#x27;mdui/components/navigation-rail.js&#x27;;
+import type { NavigationRailItem } from &#x27;mdui/components/navigation-rail-item.js&#x27;;</code></pre>
+<p>Example: (Note: The <code>style="position: relative"</code> in the example is for demonstration purposes. Don’t include it in production.)</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-navigation-rail value=&quot;recent&quot; style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-rail-item icon=&quot;watch_later--outlined&quot; value=&quot;recent&quot;&gt;Recent&lt;/mdui-navigation-rail-item&gt;
+  &lt;mdui-navigation-rail-item icon=&quot;image--outlined&quot; value=&quot;images&quot;&gt;Images&lt;/mdui-navigation-rail-item&gt;
+  &lt;mdui-navigation-rail-item icon=&quot;library_music--outlined&quot; value=&quot;library&quot;&gt;Library&lt;/mdui-navigation-rail-item&gt;
+&lt;/mdui-navigation-rail&gt;</code></pre>
+<p><strong>Notes:</strong></p>
+<p>By default, this component uses the <code>position: fixed</code> style and automatically adds <code>padding-left</code> or <code>padding-right</code> to the <code>body</code> to prevent content from being obscured.</p>
+<p>However, it falls back to <code>position: absolute</code> in the following cases:</p>
+<ol>
+<li>When the <code>contained</code> property of the <code>&lt;mdui-navigation-rail&gt;</code> component is <code>true</code>. In this case, it adds <code>padding-left</code> or <code>padding-right</code> style to the parent element.</li>
+<li>When the component is used inside the <a href="https://www.mdui.org/en/docs/2/components/layout"><code>&lt;mdui-layout&gt;&lt;/mdui-layout&gt;</code></a> component. In this case, <code>padding-left</code> or <code>padding-right</code> style is not added.</li>
+</ol>
+<h2 id="examples">Examples</h2>
+<h3 id="example-contained">In Container</h3>
+<p>By default, the navigation rail appears on the left or right side of the viewport. To place it inside a container, add the <code>contained</code> attribute to the <code>&lt;mdui-navigation-rail&gt;</code> component. This makes the navigation rail position itself relative to the parent element (you need to add <code>position: relative</code> style to the parent element).</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-rail contained&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;watch_later--outlined&quot;&gt;Recent&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;image--outlined&quot;&gt;Images&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;library_music--outlined&quot;&gt;Library&lt;/mdui-navigation-rail-item&gt;
+  &lt;/mdui-navigation-rail&gt;
+
+  &lt;div style=&quot;height: 260px;overflow: auto&quot;&gt;
+    &lt;div style=&quot;height: 1000px&quot;&gt;Page Content&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3 id="example-placement">Right Placement</h3>
+<p>Set the <code>placement</code> attribute of the <code>&lt;mdui-navigation-rail&gt;</code> component to <code>right</code> to display the navigation rail on the right.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-rail placement=&quot;right&quot; contained&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;watch_later--outlined&quot;&gt;Recent&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;image--outlined&quot;&gt;Images&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;library_music--outlined&quot;&gt;Library&lt;/mdui-navigation-rail-item&gt;
+  &lt;/mdui-navigation-rail&gt;
+
+  &lt;div style=&quot;height: 260px;overflow: auto&quot;&gt;
+    &lt;div style=&quot;height: 1000px&quot;&gt;Page Content&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3 id="example-divider">Display a Divider</h3>
+<p>Add the <code>divider</code> attribute to the <code>&lt;mdui-navigation-rail&gt;</code> component to add a divider to the navigation rail, distinguishing it from the page content.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-rail divider contained&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;watch_later--outlined&quot;&gt;Recent&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;image--outlined&quot;&gt;Images&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;library_music--outlined&quot;&gt;Library&lt;/mdui-navigation-rail-item&gt;
+  &lt;/mdui-navigation-rail&gt;
+
+  &lt;div style=&quot;height: 260px;overflow: auto&quot;&gt;
+    &lt;div style=&quot;height: 1000px&quot;&gt;Page Content&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3 id="example-top-bottom">Top/Bottom Elements</h3>
+<p>Inside the <code>&lt;mdui-navigation-rail&gt;</code> component, you can use the <code>top</code> and <code>bottom</code> slots to add elements at the top and bottom.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-rail contained&gt;
+    &lt;mdui-button-icon icon=&quot;menu&quot; slot=&quot;top&quot;&gt;&lt;/mdui-button-icon&gt;
+    &lt;mdui-fab lowered icon=&quot;edit--outlined&quot; slot=&quot;top&quot;&gt;&lt;/mdui-fab&gt;
+    &lt;mdui-button-icon icon=&quot;settings&quot; slot=&quot;bottom&quot;&gt;&lt;/mdui-button-icon&gt;
+
+    &lt;mdui-navigation-rail-item icon=&quot;watch_later--outlined&quot;&gt;Recent&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;image--outlined&quot;&gt;Images&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;library_music--outlined&quot;&gt;Library&lt;/mdui-navigation-rail-item&gt;
+  &lt;/mdui-navigation-rail&gt;
+
+  &lt;div style=&quot;height: 600px;overflow: auto&quot;&gt;
+    &lt;div style=&quot;height: 1000px&quot;&gt;Page Content&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3 id="example-alignment">Vertical Alignment</h3>
+<p>Set the <code>alignment</code> attribute of the <code>&lt;mdui-navigation-rail&gt;</code> component to modify the vertical alignment of navigation items.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div class=&quot;example-alignment&quot; style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-rail alignment=&quot;start&quot; contained&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;watch_later--outlined&quot;&gt;Recent&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;image--outlined&quot;&gt;Images&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;library_music--outlined&quot;&gt;Library&lt;/mdui-navigation-rail-item&gt;
+  &lt;/mdui-navigation-rail&gt;
+
+  &lt;div style=&quot;height: 360px;overflow: auto&quot;&gt;
+    &lt;mdui-segmented-button-group value=&quot;start&quot; selects=&quot;single&quot;&gt;
+      &lt;mdui-segmented-button value=&quot;start&quot;&gt;start&lt;/mdui-segmented-button&gt;
+      &lt;mdui-segmented-button value=&quot;center&quot;&gt;center&lt;/mdui-segmented-button&gt;
+      &lt;mdui-segmented-button value=&quot;end&quot;&gt;end&lt;/mdui-segmented-button&gt;
+    &lt;/mdui-segmented-button-group&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const example = document.querySelector(&quot;.example-alignment&quot;);
+  const navigationRail = example.querySelector(&quot;mdui-navigation-rail&quot;);
+  const segmentedButtonGroup = example.querySelector(&quot;mdui-segmented-button-group&quot;);
+
+  segmentedButtonGroup.addEventListener(&quot;change&quot;, (event) =&gt; {
+    navigationRail.alignment = event.target.value;
+  });
+&lt;/script&gt;</code></pre>
+<h3 id="example-icon">Icons</h3>
+<p>Use the <code>icon</code> attribute on the <code>&lt;mdui-navigation-rail-item&gt;</code> component to set the icon for the inactive state of the navigation item. The <code>active-icon</code> attribute sets the icon for the active state. Alternatively, use the <code>icon</code> and <code>active-icon</code> slots for the inactive and active states respectively.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-rail contained&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;watch_later--outlined&quot;&gt;Recent&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;image--outlined&quot; active-icon=&quot;image--filled&quot;&gt;Images&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item&gt;
+      Library
+      &lt;mdui-icon slot=&quot;icon&quot; name=&quot;library_music--outlined&quot;&gt;&lt;/mdui-icon&gt;
+      &lt;mdui-icon slot=&quot;active-icon&quot; name=&quot;library_music--filled&quot;&gt;&lt;/mdui-icon&gt;
+    &lt;/mdui-navigation-rail-item&gt;
+  &lt;/mdui-navigation-rail&gt;
+
+  &lt;div style=&quot;height: 260px;overflow: auto&quot;&gt;
+    &lt;div style=&quot;height: 1000px&quot;&gt;Page Content&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3 id="example-no-label">Icon Only</h3>
+<p>The <code>&lt;mdui-navigation-rail-item&gt;</code> component can display icons without labels.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-rail contained&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;watch_later--outlined&quot;&gt;&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;image--outlined&quot;&gt;&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;library_music--outlined&quot;&gt;&lt;/mdui-navigation-rail-item&gt;
+  &lt;/mdui-navigation-rail&gt;
+
+  &lt;div style=&quot;height: 260px;overflow: auto&quot;&gt;
+    &lt;div style=&quot;height: 1000px&quot;&gt;Page Content&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3 id="example-link">Link</h3>
+<p>Use the <code>href</code> attribute on the <code>&lt;mdui-navigation-rail-item&gt;</code> component to turn the navigation item into a link. The <code>download</code>, <code>target</code>, and <code>rel</code> attributes are available for link-related functionality.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-rail divider contained&gt;
+    &lt;mdui-navigation-rail-item
+      href=&quot;https://www.mdui.org&quot;
+      target=&quot;_blank&quot;
+      icon=&quot;watch_later--outlined&quot;
+    &gt;Recent&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;image--outlined&quot;&gt;Images&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;library_music--outlined&quot;&gt;Library&lt;/mdui-navigation-rail-item&gt;
+  &lt;/mdui-navigation-rail&gt;
+
+  &lt;div style=&quot;height: 260px;overflow: auto&quot;&gt;
+    &lt;div style=&quot;height: 1000px&quot;&gt;Page Content&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3 id="example-badge">Badge</h3>
+<p>Add a badge to the <code>&lt;mdui-navigation-rail-item&gt;</code> component using the <code>badge</code> slot.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div style=&quot;position: relative&quot;&gt;
+  &lt;mdui-navigation-rail contained&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;watch_later--outlined&quot;&gt;
+      Recent
+      &lt;mdui-badge slot=&quot;badge&quot;&gt;99+&lt;/mdui-badge&gt;
+    &lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;image--outlined&quot;&gt;Images&lt;/mdui-navigation-rail-item&gt;
+    &lt;mdui-navigation-rail-item icon=&quot;library_music--outlined&quot;&gt;Library&lt;/mdui-navigation-rail-item&gt;
+  &lt;/mdui-navigation-rail&gt;
+
+  &lt;div style=&quot;height: 260px;overflow: auto&quot;&gt;
+    &lt;div style=&quot;height: 1000px&quot;&gt;Page Content&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h2 id="mdui-navigation-rail-item-api">mdui-navigation-rail-item API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+icon
+</td>
+<td>
+icon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name for the inactive state. Alternatively, use <code>slot="icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+active-icon
+</td>
+<td>
+activeIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name for the active state. Alternatively, use <code>slot="active-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The value of the navigation item.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+href
+</td>
+<td>
+href
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The URL for the link. When set, the component renders as an <code>&lt;a&gt;</code> element and supports link-related attributes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+download
+</td>
+<td>
+download
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Downloads the linked URL.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+target
+</td>
+<td>
+target
+</td>
+<td>
+true
+</td>
+<td>
+'_blank' | '_parent' | '_self' | '_top'
+</td>
+<td>
+</td>
+<td>
+<p>
+Controls where the linked URL opens. Possible values:
+</p>
+<ul>
+<li>
+<code>_blank</code>: Opens in a new tab or window.
+</li>
+<li>
+<code>_parent</code>: Opens in the parent browsing context, or <code>_self</code> if there is no parent.
+</li>
+<li>
+<code>_self</code>: Opens in the current browsing context (default).
+</li>
+<li>
+<code>_top</code>: Opens in the topmost browsing context, or <code>_self</code> if there are no ancestors.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+rel
+</td>
+<td>
+rel
+</td>
+<td>
+true
+</td>
+<td>
+'alternate' | 'author' | 'bookmark' | 'external' | 'help' | 'license' | 'me' | 'next' | 'nofollow' | 'noreferrer' | 'opener' | 'prev' | 'search' | 'tag'
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the relationship of the linked URL as space-separated link types. Possible values:
+</p>
+<ul>
+<li>
+<code>alternate</code>: An alternate version of the current document.
+</li>
+<li>
+<code>author</code>: The author of the current document or article.
+</li>
+<li>
+<code>bookmark</code>: The permalink for the nearest ancestor section.
+</li>
+<li>
+<code>external</code>: The referenced document is not part of the same site as the current document.
+</li>
+<li>
+<code>help</code>: A link to context-sensitive help.
+</li>
+<li>
+<code>license</code>: Content covered by the copyright license described by the referenced document.
+</li>
+<li>
+<code>me</code>: Links to content owned by the current document's author.
+</li>
+<li>
+<code>next</code>: The next document in the series.
+</li>
+<li>
+<code>nofollow</code>: Not endorsed by the original author or publisher.
+</li>
+<li>
+<code>noreferrer</code>: Prevents the <code>Referer</code> header from being sent. Same effect as <code>noopener</code>.
+</li>
+<li>
+<code>opener</code>: Creates a new browsing context when the hyperlink would otherwise open in a top-level context that is not auxiliary (for example, when <code>target="_blank"</code> is specified).
+</li>
+<li>
+<code>prev</code>: The previous document in the series.
+</li>
+<li>
+<code>search</code>: Links to a resource that can be used to search through the current document and its related pages.
+</li>
+<li>
+<code>tag</code>: Marks the current document with the given tag.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+autofocus
+</td>
+<td>
+autofocus
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the element is focused when the page loads.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tabindex
+</td>
+<td>
+tabIndex
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+The element's tab order when navigating with the Tab key.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+click(): void
+</td>
+<td>
+<p>
+Simulates a mouse click on the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+focus(options?: FocusOptions): void
+</td>
+<td>
+<p>
+Sets focus on the element. An optional object parameter may include a <code>preventScroll</code> property. If <code>preventScroll</code> is set to <code>true</code>, the page will not scroll to bring the focused element into view.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur(): void
+</td>
+<td>
+<p>
+Removes focus from the element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+focus
+</td>
+<td>
+<p>
+Emitted when the navigation rail item gains focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur
+</td>
+<td>
+<p>
+Emitted when the navigation rail item loses focus.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+active-icon
+</td>
+<td>
+<p>
+Icon for the active state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+badge
+</td>
+<td>
+<p>
+Badge.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+container
+</td>
+<td>
+<p>
+Container for the navigation item.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+indicator
+</td>
+<td>
+<p>
+Indicator.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+badge
+</td>
+<td>
+<p>
+Badge.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+active-icon
+</td>
+<td>
+<p>
+Icon for the active state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+label
+</td>
+<td>
+<p>
+Text.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner-indicator
+</td>
+<td>
+<p>
+The corner radius of the indicator. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mdui-navigation-rail-api">mdui-navigation-rail API</h2>
+<h3 id="properties-1">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The value of the selected <code>&lt;mdui-navigation-rail-item&gt;</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+placement
+</td>
+<td>
+placement
+</td>
+<td>
+true
+</td>
+<td>
+'left' | 'right'
+</td>
+<td>
+‘left’
+</td>
+<td>
+<p>
+Sets the navigation rail's position. Possible values:
+</p>
+<ul>
+<li>
+<code>left</code>: Displays on the left.
+</li>
+<li>
+<code>right</code>: Displays on the right.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+alignment
+</td>
+<td>
+alignment
+</td>
+<td>
+true
+</td>
+<td>
+'start' | 'center' | 'end'
+</td>
+<td>
+‘start’
+</td>
+<td>
+<p>
+Sets the alignment of <code>&lt;mdui-navigation-rail-item&gt;</code> elements. Possible values:
+</p>
+<ul>
+<li>
+<code>start</code>: Aligns to the top.
+</li>
+<li>
+<code>center</code>: Aligns to the center.
+</li>
+<li>
+<code>end</code>: Aligns to the bottom.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+contained
+</td>
+<td>
+contained
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+By default, the navigation rail is positioned relative to the <code>body</code> element. If set, it is positioned relative to its parent element.
+</p>
+<p>
+<strong>Note</strong>: You must manually set <code>position: relative;</code> on the parent element when this attribute is set.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+divider
+</td>
+<td>
+divider
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Adds a divider between the navigation rail and the page content.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+order
+</td>
+<td>
+order
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the layout order within the <a href="https://www.mdui.org/en/docs/2/components/layout"><code>&lt;mdui-layout&gt;</code></a> component. Items are sorted in ascending order. The default value is <code>0</code>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events-1">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+change
+</td>
+<td>
+<p>
+Emitted when the value changes.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots-1">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Contains <code>&lt;mdui-navigation-rail-item&gt;</code> components.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+top
+</td>
+<td>
+<p>
+Top element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+bottom
+</td>
+<td>
+<p>
+Bottom element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts-1">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+top
+</td>
+<td>
+<p>
+Container for the top element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+bottom
+</td>
+<td>
+<p>
+Container for the bottom element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+items
+</td>
+<td>
+<p>
+Container for <code>&lt;mdui-navigation-rail-item&gt;</code> components.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties-1">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner
+</td>
+<td>
+<p>
+The corner radius of the component. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+–z-index
+</td>
+<td>
+<p>
+The CSS <code>z-index</code> value of the component.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/navigation-rail">MDUI documentation — Navigation Rail Component</a></p>
+</article>
+<!-- /wp:html -->

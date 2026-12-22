@@ -1,0 +1,647 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>Snackbars provide brief updates about app processes at the bottom of the screen.</p>
+<p>In addition to direct component usage, mdui also offers a <a href="https://www.mdui.org/en/docs/2/functions/snackbar"><code>mdui.snackbar</code></a> function for a simpler way to use the Snackbar component.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/snackbar.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { Snackbar } from &#x27;mdui/components/snackbar.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-snackbar class=&quot;example-snackbar&quot;&gt;Photo archived&lt;/mdui-snackbar&gt;
+
+&lt;mdui-button&gt;Open Snackbar&lt;/mdui-button&gt;
+
+&lt;script&gt;
+  const snackbar = document.querySelector(&quot;.example-snackbar&quot;);
+  const openButton = snackbar.nextElementSibling;
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; snackbar.open = true);
+&lt;/script&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-placement">Placement</h3>
+<p>You can set the snackbar’s position using the <code>placement</code> attribute.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div class=&quot;example-placement&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;mdui-snackbar placement=&quot;top-start&quot;&gt;Photo archived&lt;/mdui-snackbar&gt;
+    &lt;mdui-button variant=&quot;outlined&quot;&gt;top-start&lt;/mdui-button&gt;
+
+    &lt;mdui-snackbar placement=&quot;top&quot;&gt;Photo archived&lt;/mdui-snackbar&gt;
+    &lt;mdui-button variant=&quot;outlined&quot;&gt;top&lt;/mdui-button&gt;
+
+    &lt;mdui-snackbar placement=&quot;top-end&quot;&gt;Photo archived&lt;/mdui-snackbar&gt;
+    &lt;mdui-button variant=&quot;outlined&quot;&gt;top-end&lt;/mdui-button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;mdui-snackbar placement=&quot;bottom-start&quot;&gt;Photo archived&lt;/mdui-snackbar&gt;
+    &lt;mdui-button variant=&quot;outlined&quot;&gt;bottom-start&lt;/mdui-button&gt;
+
+    &lt;mdui-snackbar placement=&quot;bottom&quot;&gt;Photo archived&lt;/mdui-snackbar&gt;
+    &lt;mdui-button variant=&quot;outlined&quot;&gt;bottom&lt;/mdui-button&gt;
+
+    &lt;mdui-snackbar placement=&quot;bottom-end&quot;&gt;Photo archived&lt;/mdui-snackbar&gt;
+    &lt;mdui-button variant=&quot;outlined&quot;&gt;bottom-end&lt;/mdui-button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const snackbars = document.querySelectorAll(&quot;.example-placement mdui-snackbar&quot;);
+
+  snackbars.forEach((snackbar) =&gt; {
+    const button = snackbar.nextElementSibling;
+    button.addEventListener(&quot;click&quot;, () =&gt; snackbar.open = true);
+  });
+&lt;/script&gt;
+
+&lt;style&gt;
+.example-placement mdui-button {
+  margin: 0.25rem;
+  width: 7.5rem;
+}
+&lt;/style&gt;</code></pre>
+<h3 id="example-action">Action Button</h3>
+<p>The <code>action</code> attribute adds an action button on the right side and specifies its text. The <code>action-click</code> event is triggered when the action button is clicked. The <code>action-loading</code> attribute displays a loading state on the action button.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-snackbar action=&quot;Undo&quot; class=&quot;example-action&quot;&gt;Photo archived&lt;/mdui-snackbar&gt;
+
+&lt;mdui-button&gt;Open Snackbar&lt;/mdui-button&gt;
+
+&lt;script&gt;
+  const snackbar = document.querySelector(&quot;.example-action&quot;);
+  const openButton = snackbar.nextElementSibling;
+
+  snackbar.addEventListener(&quot;action-click&quot;, () =&gt; {
+    snackbar.actionLoading = true;
+    setTimeout(() =&gt; snackbar.actionLoading = false, 2000);
+  });
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; snackbar.open = true);
+&lt;/script&gt;</code></pre>
+<p>The <code>action</code> slot can also be used to add elements on the right side.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-snackbar class=&quot;example-action-slot&quot;&gt;
+  Photo archived
+  &lt;mdui-button slot=&quot;action&quot; variant=&quot;text&quot;&gt;Undo&lt;/mdui-button&gt;
+&lt;/mdui-snackbar&gt;
+
+&lt;mdui-button&gt;Open Snackbar&lt;/mdui-button&gt;
+
+&lt;script&gt;
+  const snackbar = document.querySelector(&quot;.example-action-slot&quot;);
+  const openButton = snackbar.nextElementSibling;
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; snackbar.open = true);
+&lt;/script&gt;</code></pre>
+<h3 id="example-closeable">Closeable</h3>
+<p>The <code>closeable</code> attribute adds a close button on the right. Clicking the button closes the snackbar and triggers the <code>close</code> event.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-snackbar closeable class=&quot;example-closeable&quot;&gt;Photo archived&lt;/mdui-snackbar&gt;
+
+&lt;mdui-button&gt;Open Snackbar&lt;/mdui-button&gt;
+
+&lt;script&gt;
+  const snackbar = document.querySelector(&quot;.example-closeable&quot;);
+  const openButton = snackbar.nextElementSibling;
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; snackbar.open = true);
+&lt;/script&gt;</code></pre>
+<p>The <code>close-button</code> slot specifies the close button’s content.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-snackbar closeable class=&quot;example-close-button-slot&quot;&gt;
+  Photo archived
+  &lt;mdui-avatar slot=&quot;close-button&quot; icon=&quot;people_alt&quot;&gt;&lt;/mdui-avatar&gt;
+&lt;/mdui-snackbar&gt;
+
+&lt;mdui-button&gt;Open Snackbar&lt;/mdui-button&gt;
+
+&lt;script&gt;
+  const snackbar = document.querySelector(&quot;.example-close-button-slot&quot;);
+  const openButton = snackbar.nextElementSibling;
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; snackbar.open = true);
+&lt;/script&gt;</code></pre>
+<p>The <code>close-icon</code> attribute sets the Material Icon in the default close button. The <code>close-icon</code> slot sets the icon element in the default close button.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-snackbar
+  closeable
+  close-icon=&quot;delete&quot;
+  class=&quot;example-close-icon&quot;
+&gt;Photo archived&lt;/mdui-snackbar&gt;
+
+&lt;mdui-button&gt;Open Snackbar&lt;/mdui-button&gt;
+
+&lt;script&gt;
+  const snackbar = document.querySelector(&quot;.example-close-icon&quot;);
+  const openButton = snackbar.nextElementSibling;
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; snackbar.open = true);
+&lt;/script&gt;</code></pre>
+<h3 id="example-message-line">Text Lines</h3>
+<p>The <code>message-line</code> attribute limits the number of lines in the message text, with a maximum of <code>2</code> lines.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-snackbar message-line=&quot;1&quot; class=&quot;example-line&quot;&gt;The item already has the label &quot;travel&quot;. You can add a new label. You can add a new label.&lt;/mdui-snackbar&gt;
+
+&lt;mdui-button&gt;Open Snackbar&lt;/mdui-button&gt;
+
+&lt;script&gt;
+  const snackbar = document.querySelector(&quot;.example-line&quot;);
+  const openButton = snackbar.nextElementSibling;
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; snackbar.open = true);
+&lt;/script&gt;</code></pre>
+<h3 id="example-auto-close-delay">Auto Close Delay</h3>
+<p>The <code>auto-close-delay</code> attribute sets the delay for automatic closure, in milliseconds. The default is <code>5000</code> milliseconds.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-snackbar auto-close-delay=&quot;2000&quot; class=&quot;example-close-delay&quot;&gt;Photo archived&lt;/mdui-snackbar&gt;
+
+&lt;mdui-button&gt;Open Snackbar&lt;/mdui-button&gt;
+
+&lt;script&gt;
+  const snackbar = document.querySelector(&quot;.example-close-delay&quot;);
+  const openButton = snackbar.nextElementSibling;
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; snackbar.open = true);
+&lt;/script&gt;</code></pre>
+<h3 id="example-close-on-outside-click">Closing on Outside Click</h3>
+<p>The <code>close-on-outside-click</code> attribute closes the snackbar when clicking outside of its area.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-snackbar close-on-outside-click class=&quot;example-outside&quot;&gt;Photo archived&lt;/mdui-snackbar&gt;
+
+&lt;mdui-button&gt;Open Snackbar&lt;/mdui-button&gt;
+
+&lt;script&gt;
+  const snackbar = document.querySelector(&quot;.example-outside&quot;);
+  const openButton = snackbar.nextElementSibling;
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; snackbar.open = true);
+&lt;/script&gt;</code></pre>
+<h2 id="mdui-snackbar-api">mdui-snackbar API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+open
+</td>
+<td>
+open
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Opens the Snackbar.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+placement
+</td>
+<td>
+placement
+</td>
+<td>
+true
+</td>
+<td>
+'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end'
+</td>
+<td>
+‘bottom’
+</td>
+<td>
+<p>
+Snackbar placement. Default is <code>bottom</code>. Possible values:
+</p>
+<ul>
+<li>
+<code>top</code>: Top center.
+</li>
+<li>
+<code>top-start</code>: Top left.
+</li>
+<li>
+<code>top-end</code>: Top right.
+</li>
+<li>
+<code>bottom</code>: Bottom center.
+</li>
+<li>
+<code>bottom-start</code>: Bottom left.
+</li>
+<li>
+<code>bottom-end</code>: Bottom right.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+action
+</td>
+<td>
+action
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Text for the action button. Alternatively, use <code>slot="action"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+action-loading
+</td>
+<td>
+actionLoading
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the action button is in a loading state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+closeable
+</td>
+<td>
+closeable
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Shows a close button on the right.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close-icon
+</td>
+<td>
+closeIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Material Icons name for the close button. Alternatively, use <code>slot="close-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+message-line
+</td>
+<td>
+messageLine
+</td>
+<td>
+true
+</td>
+<td>
+1 | 2
+</td>
+<td>
+</td>
+<td>
+<p>
+Maximum lines for message text. Default is unlimited. Possible values:
+</p>
+<ul>
+<li>
+<code>1</code>: Single line.
+</li>
+<li>
+<code>2</code>: Two lines.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+auto-close-delay
+</td>
+<td>
+autoCloseDelay
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+5000
+</td>
+<td>
+<p>
+Automatically closes the Snackbar after the given delay (in milliseconds). Set to <code>0</code> to disable auto-close. Default is <code>5000</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close-on-outside-click
+</td>
+<td>
+closeOnOutsideClick
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Closes the Snackbar when the user clicks or touches outside it.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+open
+</td>
+<td>
+<p>
+Emitted when the snackbar starts to open. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+opened
+</td>
+<td>
+<p>
+Emitted after the snackbar opens and animations complete.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close
+</td>
+<td>
+<p>
+Emitted when the snackbar starts to close. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+closed
+</td>
+<td>
+<p>
+Emitted after the snackbar closes and animations complete.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+action-click
+</td>
+<td>
+<p>
+Emitted when the action button is clicked.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Snackbar message.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+action
+</td>
+<td>
+<p>
+Right action button.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close-button
+</td>
+<td>
+<p>
+Right-side close button. Shown if <code>closeable</code> is set.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close-icon
+</td>
+<td>
+<p>
+Icon in the right close button.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+message
+</td>
+<td>
+<p>
+Message text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+action
+</td>
+<td>
+<p>
+Action button.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close-button
+</td>
+<td>
+<p>
+Close button.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close-icon
+</td>
+<td>
+<p>
+Icon in the close button.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner
+</td>
+<td>
+<p>
+The corner radius of the component. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+–z-index
+</td>
+<td>
+<p>
+The CSS <code>z-index</code> value of the component.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/snackbar">MDUI documentation — Snackbar Component</a></p>
+</article>
+<!-- /wp:html -->

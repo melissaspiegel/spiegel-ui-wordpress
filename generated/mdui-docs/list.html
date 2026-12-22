@@ -1,0 +1,957 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>A list is a vertical collection of items that can contain text or images.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/list.js&#x27;;
+import &#x27;mdui/components/list-item.js&#x27;;
+import &#x27;mdui/components/list-subheader.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { List } from &#x27;mdui/components/list.js&#x27;;
+import type { ListItem } from &#x27;mdui/components/list-item.js&#x27;;
+import type { ListSubheader } from &#x27;mdui/components/list-subheader.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-list>
+  <mdui-list-subheader>Subheader</mdui-list-subheader>
+  <mdui-list-item>Item 1</mdui-list-item>
+  <mdui-list-item>Item 2</mdui-list-item>
+</mdui-list></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-subheader&gt;Subheader&lt;/mdui-list-subheader&gt;
+  &lt;mdui-list-item&gt;Item 1&lt;/mdui-list-item&gt;
+  &lt;mdui-list-item&gt;Item 2&lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-text">Text Content</h3>
+<p>The <code>headline</code> attribute on <code>&lt;mdui-list-item&gt;</code> sets the primary text, while the <code>description</code> attribute sets the secondary text.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item headline=&quot;Headline&quot;&gt;&lt;/mdui-list-item&gt;
+  &lt;mdui-list-item headline=&quot;Headline&quot; description=&quot;Supporting text&quot;&gt;&lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<p>Alternatively, use the default slot for the primary text and the <code>description</code> slot for the secondary text.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-list>
+  <mdui-list-item>Headline</mdui-list-item>
+  <mdui-list-item>
+    Headline
+    <span slot="description">Supporting text</span>
+  </mdui-list-item>
+</mdui-list></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item&gt;Headline&lt;/mdui-list-item&gt;
+  &lt;mdui-list-item&gt;
+    Headline
+    &lt;span slot=&quot;description&quot;&gt;Supporting text&lt;/span&gt;
+  &lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<p>By default, both primary and secondary text are shown in full. To limit the number of lines, use the <code>headline-line</code> and <code>description-line</code> attributes. The maximum is <code>3</code> lines.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item headline-line=&quot;1&quot; description-line=&quot;2&quot;&gt;
+    Headline Headline Headline Headline Headline Headline Headline Headline Headline Headline Headline Headline Headline Headline
+    &lt;span slot=&quot;description&quot;&gt;Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text Supporting text&lt;/span&gt;
+  &lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<h3 id="example-side">Side Content</h3>
+<p>The <code>icon</code> and <code>end-icon</code> attributes on <code>&lt;mdui-list-item&gt;</code> add Material Icons to the left and right sides, respectively.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-list>
+  <mdui-list-item icon="people" end-icon="arrow_right">Headline</mdui-list-item>
+</mdui-list></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item icon=&quot;people&quot; end-icon=&quot;arrow_right&quot;&gt;Headline&lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<p>Alternatively, use the <code>icon</code> and <code>end-icon</code> slots to add elements to the left and right sides of the list item.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-list>
+  <mdui-list-item>
+    Headline
+    <mdui-avatar slot="icon" src="https://avatars.githubusercontent.com/u/3030330?s=40&amp;v=4"></mdui-avatar>
+    <mdui-checkbox slot="end-icon"></mdui-checkbox>
+  </mdui-list-item>
+</mdui-list></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item&gt;
+    Headline
+    &lt;mdui-avatar slot=&quot;icon&quot; src=&quot;https://avatars.githubusercontent.com/u/3030330?s=40&amp;v=4&quot;&gt;&lt;/mdui-avatar&gt;
+    &lt;mdui-checkbox slot=&quot;end-icon&quot;&gt;&lt;/mdui-checkbox&gt;
+  &lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<h3 id="example-link">Link</h3>
+<p>The <code>href</code> attribute turns the list item into a link, with <code>download</code>, <code>target</code>, and <code>rel</code> attributes available for link-related functionality.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item href=&quot;https://www.mdui.org&quot; target=&quot;_blank&quot;&gt;Headline&lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<h3 id="example-disabled">Disabled State</h3>
+<p>The <code>disabled</code> attribute on <code>&lt;mdui-list-item&gt;</code> disables the item. This also disables components within the list item.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-list>
+  <mdui-list-item disabled>Headline</mdui-list-item>
+  <mdui-list-item>Headline</mdui-list-item>
+</mdui-list></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item disabled&gt;Headline&lt;/mdui-list-item&gt;
+  &lt;mdui-list-item&gt;Headline&lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<h3 id="example-active">Active State</h3>
+<p>The <code>active</code> attribute on <code>&lt;mdui-list-item&gt;</code> activates the item.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item active&gt;Headline&lt;/mdui-list-item&gt;
+  &lt;mdui-list-item&gt;Headline&lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<h3 id="example-nonclickable">Nonclickable State</h3>
+<p>The <code>nonclickable</code> attribute on <code>&lt;mdui-list-item&gt;</code> removes mouse hover and click ripple effects.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item nonclickable&gt;Headline&lt;/mdui-list-item&gt;
+  &lt;mdui-list-item&gt;Headline&lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<h3 id="example-rounded">Rounded Shape</h3>
+<p>The <code>rounded</code> attribute on <code>&lt;mdui-list-item&gt;</code> gives the item a rounded appearance.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item rounded&gt;Headline&lt;/mdui-list-item&gt;
+  &lt;mdui-list-item rounded&gt;Headline&lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<h3 id="example-alignment">Vertical Alignment</h3>
+<p>The <code>alignment</code> attribute on <code>&lt;mdui-list-item&gt;</code> controls the vertical alignment of side elements. Possible values:</p>
+<ul>
+<li><code>start</code>: align to the top.</li>
+<li><code>center</code>: center aligned.</li>
+<li><code>end</code>: align to the bottom.</li>
+</ul>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item alignment=&quot;start&quot; description=&quot;Supporting text&quot;&gt;
+    Headline
+    &lt;mdui-icon slot=&quot;icon&quot; name=&quot;people&quot;&gt;&lt;/mdui-icon&gt;
+  &lt;/mdui-list-item&gt;
+  &lt;mdui-list-item alignment=&quot;center&quot; description=&quot;Supporting text&quot;&gt;
+    Headline
+    &lt;mdui-icon slot=&quot;icon&quot; name=&quot;people&quot;&gt;&lt;/mdui-icon&gt;
+  &lt;/mdui-list-item&gt;
+  &lt;mdui-list-item alignment=&quot;end&quot; description=&quot;Supporting text&quot;&gt;
+    Headline
+    &lt;mdui-icon slot=&quot;icon&quot; name=&quot;people&quot;&gt;&lt;/mdui-icon&gt;
+  &lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<h3 id="example-custom">Custom Content</h3>
+<p>The <code>custom</code> slot in <code>&lt;mdui-list-item&gt;</code> lets you fully customize the list item content.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-list&gt;
+  &lt;mdui-list-item&gt;
+    &lt;div slot=&quot;custom&quot; style=&quot;display: flex;&quot;&gt;
+      &lt;mdui-icon name=&quot;people&quot;&gt;&lt;/mdui-icon&gt;
+      &lt;div&gt;test&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/mdui-list-item&gt;
+&lt;/mdui-list&gt;</code></pre>
+<h2 id="mdui-list-item-api">mdui-list-item API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+headline
+</td>
+<td>
+headline
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Main text. Alternatively, use the default slot.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+headline-line
+</td>
+<td>
+headlineLine
+</td>
+<td>
+true
+</td>
+<td>
+1 | 2 | 3
+</td>
+<td>
+</td>
+<td>
+<p>
+Maximum number of lines for the main text. Overflow text is truncated. Default is no limit. Possible values:
+</p>
+<ul>
+<li>
+<code>1</code>: Single-line text that truncates when it overflows.
+</li>
+<li>
+<code>2</code>: Two-line text that truncates when it overflows.
+</li>
+<li>
+<code>3</code>: Three-line text that truncates when it overflows.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+description
+</td>
+<td>
+description
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Subtext. Alternatively, use <code>slot="description"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+description-line
+</td>
+<td>
+descriptionLine
+</td>
+<td>
+true
+</td>
+<td>
+1 | 2 | 3
+</td>
+<td>
+</td>
+<td>
+<p>
+Maximum number of lines for the subtext. Overflow text is truncated. Default is no limit. Possible values:
+</p>
+<ul>
+<li>
+<code>1</code>: Single-line text that truncates when it overflows.
+</li>
+<li>
+<code>2</code>: Two-line text that truncates when it overflows.
+</li>
+<li>
+<code>3</code>: Three-line text that truncates when it overflows.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+icon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Material Icons name on the left. Alternatively, use <code>slot="icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-icon
+</td>
+<td>
+endIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Material Icons name on the right. Alternatively, use <code>slot="end-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+disabled
+</td>
+<td>
+disabled
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the list item. It dims the item and disables interactive elements like <a href="https://www.mdui.org/en/docs/2/components/checkbox"><code>&lt;mdui-checkbox&gt;</code></a>, <a href="https://www.mdui.org/en/docs/2/components/radio"><code>&lt;mdui-radio&gt;</code></a>, and <a href="https://www.mdui.org/en/docs/2/components/switch"><code>&lt;mdui-switch&gt;</code></a>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+active
+</td>
+<td>
+active
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Marks the list item as active.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+nonclickable
+</td>
+<td>
+nonclickable
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the list item's default click action, but interactive elements like <a href="https://www.mdui.org/en/docs/2/components/checkbox"><code>&lt;mdui-checkbox&gt;</code></a>, <a href="https://www.mdui.org/en/docs/2/components/radio"><code>&lt;mdui-radio&gt;</code></a>, and <a href="https://www.mdui.org/en/docs/2/components/switch"><code>&lt;mdui-switch&gt;</code></a> inside it remain functional.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+rounded
+</td>
+<td>
+rounded
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Applies a rounded appearance to the list item.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+alignment
+</td>
+<td>
+alignment
+</td>
+<td>
+true
+</td>
+<td>
+'start' | 'center' | 'end'
+</td>
+<td>
+‘center’
+</td>
+<td>
+<p>
+Vertical alignment of the list item. Possible values:
+</p>
+<ul>
+<li>
+<code>start</code>: Aligns to the top.
+</li>
+<li>
+<code>center</code>: Aligns to the center.
+</li>
+<li>
+<code>end</code>: Aligns to the bottom.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+href
+</td>
+<td>
+href
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The URL for the link. When set, the component renders as an <code>&lt;a&gt;</code> element and supports link-related attributes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+download
+</td>
+<td>
+download
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Downloads the linked URL.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+target
+</td>
+<td>
+target
+</td>
+<td>
+true
+</td>
+<td>
+'_blank' | '_parent' | '_self' | '_top'
+</td>
+<td>
+</td>
+<td>
+<p>
+Controls where the linked URL opens. Possible values:
+</p>
+<ul>
+<li>
+<code>_blank</code>: Opens in a new tab or window.
+</li>
+<li>
+<code>_parent</code>: Opens in the parent browsing context, or <code>_self</code> if there is no parent.
+</li>
+<li>
+<code>_self</code>: Opens in the current browsing context (default).
+</li>
+<li>
+<code>_top</code>: Opens in the topmost browsing context, or <code>_self</code> if there are no ancestors.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+rel
+</td>
+<td>
+rel
+</td>
+<td>
+true
+</td>
+<td>
+'alternate' | 'author' | 'bookmark' | 'external' | 'help' | 'license' | 'me' | 'next' | 'nofollow' | 'noreferrer' | 'opener' | 'prev' | 'search' | 'tag'
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the relationship of the linked URL as space-separated link types. Possible values:
+</p>
+<ul>
+<li>
+<code>alternate</code>: An alternate version of the current document.
+</li>
+<li>
+<code>author</code>: The author of the current document or article.
+</li>
+<li>
+<code>bookmark</code>: The permalink for the nearest ancestor section.
+</li>
+<li>
+<code>external</code>: The referenced document is not part of the same site as the current document.
+</li>
+<li>
+<code>help</code>: A link to context-sensitive help.
+</li>
+<li>
+<code>license</code>: Content covered by the copyright license described by the referenced document.
+</li>
+<li>
+<code>me</code>: Links to content owned by the current document's author.
+</li>
+<li>
+<code>next</code>: The next document in the series.
+</li>
+<li>
+<code>nofollow</code>: Not endorsed by the original author or publisher.
+</li>
+<li>
+<code>noreferrer</code>: Prevents the <code>Referer</code> header from being sent. Same effect as <code>noopener</code>.
+</li>
+<li>
+<code>opener</code>: Creates a new browsing context when the hyperlink would otherwise open in a top-level context that is not auxiliary (for example, when <code>target="_blank"</code> is specified).
+</li>
+<li>
+<code>prev</code>: The previous document in the series.
+</li>
+<li>
+<code>search</code>: Links to a resource that can be used to search through the current document and its related pages.
+</li>
+<li>
+<code>tag</code>: Marks the current document with the given tag.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+autofocus
+</td>
+<td>
+autofocus
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the element is focused when the page loads.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tabindex
+</td>
+<td>
+tabIndex
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+The element's tab order when navigating with the Tab key.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+click(): void
+</td>
+<td>
+<p>
+Simulates a mouse click on the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+focus(options?: FocusOptions): void
+</td>
+<td>
+<p>
+Sets focus on the element. An optional object parameter may include a <code>preventScroll</code> property. If <code>preventScroll</code> is set to <code>true</code>, the page will not scroll to bring the focused element into view.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur(): void
+</td>
+<td>
+<p>
+Removes focus from the element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+focus
+</td>
+<td>
+<p>
+Emitted when the list item gains focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur
+</td>
+<td>
+<p>
+Emitted when the list item loses focus.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Main text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+description
+</td>
+<td>
+<p>
+Subtext.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Element on the left of the list item.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-icon
+</td>
+<td>
+<p>
+Element on the right of the list item.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+custom
+</td>
+<td>
+<p>
+Any custom content.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+container
+</td>
+<td>
+<p>
+List item container.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Left icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-icon
+</td>
+<td>
+<p>
+Right icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+body
+</td>
+<td>
+<p>
+Middle section.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+headline
+</td>
+<td>
+<p>
+Main title.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+description
+</td>
+<td>
+<p>
+Subtitle.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner
+</td>
+<td>
+<p>
+The corner radius of the component. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+–shape-corner-rounded
+</td>
+<td>
+<p>
+The corner radius of the component when <code>rounded</code> is specified. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mdui-list-subheader-api">mdui-list-subheader API</h2>
+<h3 id="slots-1">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Subheader text.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mdui-list-api">mdui-list API</h2>
+<h3 id="slots-2">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Contains <code>&lt;mdui-list-item&gt;</code> elements.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/list">MDUI documentation — List Component</a></p>
+</article>
+<!-- /wp:html -->

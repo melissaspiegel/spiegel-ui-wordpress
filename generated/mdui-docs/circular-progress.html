@@ -1,0 +1,100 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>Circular progress indicators show the progress of ongoing tasks.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/circular-progress.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { CircularProgress } from &#x27;mdui/components/circular-progress.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-circular-progress></mdui-circular-progress></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-circular-progress&gt;&lt;/mdui-circular-progress&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-value">Determinate Progress</h3>
+<p>By default, the circular progress indicator is in an indeterminate state. To set the current progress, use the <code>value</code> attribute. The default maximum progress value is <code>1</code>.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-circular-progress value="0.5"></mdui-circular-progress></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-circular-progress value=&quot;0.5&quot;&gt;&lt;/mdui-circular-progress&gt;</code></pre>
+<p>To set the maximum progress value, use the <code>max</code> attribute.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-circular-progress value="30" max="100"></mdui-circular-progress></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-circular-progress value=&quot;30&quot; max=&quot;100&quot;&gt;&lt;/mdui-circular-progress&gt;</code></pre>
+<h2 id="mdui-circular-progress-api">mdui-circular-progress API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+max
+</td>
+<td>
+max
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+1
+</td>
+<td>
+<p>
+Sets the maximum value for the progress indicator. The default value is <code>1</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+Sets the current value of the progress indicator. If not specified, the progress indicator is in an indeterminate state.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/circular-progress">MDUI documentation — Circular Progress Component</a></p>
+</article>
+<!-- /wp:html -->

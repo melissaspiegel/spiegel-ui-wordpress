@@ -1,0 +1,497 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>The Dropdown component shows content in a pop-up menu. It is often used together with the Menu component.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/dropdown.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { Dropdown } from &#x27;mdui/components/dropdown.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-dropdown&gt;
+  &lt;mdui-button slot=&quot;trigger&quot;&gt;Open dropdown&lt;/mdui-button&gt;
+  &lt;mdui-menu&gt;
+    &lt;mdui-menu-item&gt;Item 1&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;/mdui-menu&gt;
+&lt;/mdui-dropdown&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-disabled">Disabled State</h3>
+<p>Add the <code>disabled</code> attribute to disable the dropdown.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-dropdown disabled&gt;
+  &lt;mdui-button slot=&quot;trigger&quot;&gt;Open dropdown&lt;/mdui-button&gt;
+  &lt;mdui-menu&gt;
+    &lt;mdui-menu-item&gt;Item 1&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;/mdui-menu&gt;
+&lt;/mdui-dropdown&gt;</code></pre>
+<h3 id="example-placement">Placement</h3>
+<p>Use the <code>placement</code> attribute to control where the dropdown opens.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-dropdown placement=&quot;right-start&quot;&gt;
+  &lt;mdui-button slot=&quot;trigger&quot;&gt;Open dropdown&lt;/mdui-button&gt;
+  &lt;mdui-menu&gt;
+    &lt;mdui-menu-item&gt;Item 1&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;/mdui-menu&gt;
+&lt;/mdui-dropdown&gt;</code></pre>
+<h3 id="example-trigger">Trigger Method</h3>
+<p>Use the <code>trigger</code> attribute to set how the dropdown opens.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-dropdown trigger=&quot;hover&quot;&gt;
+  &lt;mdui-button slot=&quot;trigger&quot;&gt;Open dropdown&lt;/mdui-button&gt;
+  &lt;mdui-menu&gt;
+    &lt;mdui-menu-item&gt;Item 1&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;/mdui-menu&gt;
+&lt;/mdui-dropdown&gt;</code></pre>
+<h3 id="example-open-on-pointer">Open on Pointer</h3>
+<p>Add the <code>open-on-pointer</code> attribute to open the dropdown at the pointer position. It is often paired with <code>trigger="contextmenu"</code> to open a context menu on right-click.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-dropdown trigger=&quot;contextmenu&quot; open-on-pointer&gt;
+  &lt;mdui-card slot=&quot;trigger&quot; style=&quot;width:100%;height: 80px&quot;&gt;Right-click here to open the menu&lt;/mdui-card&gt;
+  &lt;mdui-menu&gt;
+    &lt;mdui-menu-item&gt;Item 1&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;/mdui-menu&gt;
+&lt;/mdui-dropdown&gt;</code></pre>
+<h3 id="example-stay-open-on-click">Keep Menu Open</h3>
+<p>By default, clicking a menu item in the dropdown component closes it. Add <code>stay-open-on-click</code> to keep it open.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-dropdown trigger=&quot;click&quot; stay-open-on-click&gt;
+  &lt;mdui-button slot=&quot;trigger&quot;&gt;Open dropdown&lt;/mdui-button&gt;
+  &lt;mdui-menu&gt;
+    &lt;mdui-menu-item&gt;Item 1&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;/mdui-menu&gt;
+&lt;/mdui-dropdown&gt;</code></pre>
+<h3 id="example-delay">Open/Close Delay</h3>
+<p>With <code>trigger="hover"</code>, use <code>open-delay</code> and <code>close-delay</code> to set the open and close delays.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-dropdown trigger=&quot;hover&quot; open-delay=&quot;1000&quot; close-delay=&quot;1000&quot;&gt;
+  &lt;mdui-button slot=&quot;trigger&quot;&gt;Open dropdown&lt;/mdui-button&gt;
+  &lt;mdui-menu&gt;
+    &lt;mdui-menu-item&gt;Item 1&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;/mdui-menu&gt;
+&lt;/mdui-dropdown&gt;</code></pre>
+<h2 id="mdui-dropdown-api">mdui-dropdown API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+open
+</td>
+<td>
+open
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Opens the dropdown.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+disabled
+</td>
+<td>
+disabled
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the dropdown.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+trigger
+</td>
+<td>
+trigger
+</td>
+<td>
+true
+</td>
+<td>
+'click' | 'hover' | 'focus' | 'contextmenu' | 'manual' | string
+</td>
+<td>
+‘click’
+</td>
+<td>
+<p>
+Defines how the dropdown opens. Multiple space-separated values are supported. Possible values:
+</p>
+<ul>
+<li>
+<code>click</code>: Triggers on click.
+</li>
+<li>
+<code>hover</code>: Triggers on mouse hover.
+</li>
+<li>
+<code>focus</code>: Triggers on focus.
+</li>
+<li>
+<code>contextmenu</code>: Triggers on right-click or long press.
+</li>
+<li>
+<code>manual</code>: If used, the dropdown can only be opened and closed programmatically, and no other trigger methods can be specified.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+placement
+</td>
+<td>
+placement
+</td>
+<td>
+true
+</td>
+<td>
+'auto' | 'top-start' | 'top' | 'top-end' | 'bottom-start' | 'bottom' | 'bottom-end' | 'left-start' | 'left' | 'left-end' | 'right-start' | 'right' | 'right-end'
+</td>
+<td>
+‘auto’
+</td>
+<td>
+<p>
+Sets the dropdown position. Possible values:
+</p>
+<ul>
+<li>
+<code>auto</code>: Automatically determined.
+</li>
+<li>
+<code>top-start</code>: Above and left-aligned.
+</li>
+<li>
+<code>top</code>: Above and centered.
+</li>
+<li>
+<code>top-end</code>: Above and right-aligned.
+</li>
+<li>
+<code>bottom-start</code>: Below and left-aligned.
+</li>
+<li>
+<code>bottom</code>: Below and centered.
+</li>
+<li>
+<code>bottom-end</code>: Below and right-aligned.
+</li>
+<li>
+<code>left-start</code>: Left and top-aligned.
+</li>
+<li>
+<code>left</code>: Left and centered.
+</li>
+<li>
+<code>left-end</code>: Left and bottom-aligned.
+</li>
+<li>
+<code>right-start</code>: Right and top-aligned.
+</li>
+<li>
+<code>right</code>: Right and centered.
+</li>
+<li>
+<code>right-end</code>: Right and bottom-aligned.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+stay-open-on-click
+</td>
+<td>
+stayOpenOnClick
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Prevents the dropdown from closing when a <a href="https://www.mdui.org/en/docs/2/components/menu#menu-item-api"><code>&lt;mdui-menu-item&gt;</code></a> is clicked.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+open-delay
+</td>
+<td>
+openDelay
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+150
+</td>
+<td>
+<p>
+Sets the delay (in ms) for opening the dropdown on hover.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close-delay
+</td>
+<td>
+closeDelay
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+150
+</td>
+<td>
+<p>
+Sets the delay (in ms) for closing the dropdown on hover.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+open-on-pointer
+</td>
+<td>
+openOnPointer
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Opens the dropdown at the pointer position. This is typically used for context menus.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+open
+</td>
+<td>
+<p>
+Emitted when the dropdown starts to open. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+opened
+</td>
+<td>
+<p>
+Emitted after the dropdown has opened and the animations are completed.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close
+</td>
+<td>
+<p>
+Emitted when the dropdown starts to close. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+closed
+</td>
+<td>
+<p>
+Emitted after the dropdown has closed and the animations are completed.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+The content of the dropdown.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+trigger
+</td>
+<td>
+<p>
+The element that triggers the dropdown, such as an <a href="https://www.mdui.org/en/docs/2/components/button"><code>&lt;mdui-button&gt;</code></a> element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+trigger
+</td>
+<td>
+<p>
+Container for the element that triggers the dropdown; this is the <code>trigger</code> slot container.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+panel
+</td>
+<td>
+<p>
+The container of the dropdown content.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–z-index
+</td>
+<td>
+<p>
+The CSS <code>z-index</code> value of the component.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/dropdown">MDUI documentation — Dropdown Component</a></p>
+</article>
+<!-- /wp:html -->

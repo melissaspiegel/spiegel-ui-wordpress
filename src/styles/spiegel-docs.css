@@ -1,0 +1,55 @@
+/* Import into the Spiegel theme stylesheet. MDUI tokens follow its active theme. */
+.spiegel-component-docs {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.spiegel-component-docs :is(h2, h3, h4) {
+  margin-block: 2rem 0.75rem;
+  scroll-margin-top: 6rem;
+}
+.spiegel-docs-preview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem;
+  margin-block: 1rem 0;
+  border: 1px solid rgb(var(--mdui-color-outline-variant));
+  border-radius: var(--spiegel-radius-md, 12px);
+  background: rgb(var(--mdui-color-surface));
+}
+.spiegel-docs-code {
+  overflow-x: auto;
+  white-space: pre;
+  padding: 1rem;
+  margin-block: 0.75rem 1.5rem;
+  border-radius: var(--spiegel-radius-md, 12px);
+  color: rgb(var(--mdui-color-on-surface));
+  background: rgb(var(--mdui-color-surface-container));
+}
+.spiegel-component-docs table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1rem 2rem;
+  font-size: 0.9rem;
+}
+.spiegel-component-docs :is(th, td) {
+  padding: 0.75rem;
+  border-block-end: 1px solid rgb(var(--mdui-color-outline-variant));
+  text-align: start;
+  vertical-align: top;
+}
+.spiegel-component-docs th {
+  color: rgb(var(--mdui-color-on-surface));
+  background: rgb(var(--mdui-color-surface-container));
+}
+.spiegel-component-docs td > p:first-child { margin-top: 0; }
+.spiegel-component-docs td > p:last-child { margin-bottom: 0; }
+.spiegel-docs-source { margin-block-start: 2rem; }
+@media (max-width: 640px) {
+  .spiegel-component-docs table {
+    display: block;
+    overflow-x: auto;
+  }
+}

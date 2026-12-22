@@ -1,0 +1,767 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>The radio group component is designed for selecting one option from a set of choices.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/radio-group.js&#x27;;
+import &#x27;mdui/components/radio.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { RadioGroup } from &#x27;mdui/components/radio-group.js&#x27;;
+import type { Radio } from &#x27;mdui/components/radio.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-radio-group value="chinese">
+  <mdui-radio value="chinese">Chinese</mdui-radio>
+  <mdui-radio value="english">English</mdui-radio>
+</mdui-radio-group></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-radio-group value=&quot;chinese&quot;&gt;
+  &lt;mdui-radio value=&quot;chinese&quot;&gt;Chinese&lt;/mdui-radio&gt;
+  &lt;mdui-radio value=&quot;english&quot;&gt;English&lt;/mdui-radio&gt;
+&lt;/mdui-radio-group&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-checked">Checked State</h3>
+<p>The <code>value</code> property of the <code>&lt;mdui-radio-group&gt;</code> component corresponds to the <code>value</code> of the currently selected <code>&lt;mdui-radio&gt;</code> component. You can change the selected radio button by updating the <code>value</code> property of the <code>&lt;mdui-radio-group&gt;</code> component.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-radio-group value="chinese">
+  <mdui-radio value="chinese">Chinese</mdui-radio>
+  <mdui-radio value="english">English</mdui-radio>
+</mdui-radio-group></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-radio-group value=&quot;chinese&quot;&gt;
+  &lt;mdui-radio value=&quot;chinese&quot;&gt;Chinese&lt;/mdui-radio&gt;
+  &lt;mdui-radio value=&quot;english&quot;&gt;English&lt;/mdui-radio&gt;
+&lt;/mdui-radio-group&gt;</code></pre>
+<p>The <code>&lt;mdui-radio&gt;</code> component can also be used independently. In this case, use the <code>checked</code> property to access and modify the checked state.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-radio checked>Radio</mdui-radio></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-radio checked&gt;Radio&lt;/mdui-radio&gt;</code></pre>
+<h3 id="example-disabled">Disabled State</h3>
+<p>To disable the entire radio group, add the <code>disabled</code> attribute to the <code>&lt;mdui-radio-group&gt;</code> component.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-radio-group disabled>
+  <mdui-radio value="chinese">Chinese</mdui-radio>
+  <mdui-radio value="english">English</mdui-radio>
+</mdui-radio-group></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-radio-group disabled&gt;
+  &lt;mdui-radio value=&quot;chinese&quot;&gt;Chinese&lt;/mdui-radio&gt;
+  &lt;mdui-radio value=&quot;english&quot;&gt;English&lt;/mdui-radio&gt;
+&lt;/mdui-radio-group&gt;</code></pre>
+<p>To disable a specific radio button, add the <code>disabled</code> attribute to the <code>&lt;mdui-radio&gt;</code> component.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-radio-group>
+  <mdui-radio value="chinese">Chinese</mdui-radio>
+  <mdui-radio value="english" disabled>English</mdui-radio>
+</mdui-radio-group></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-radio-group&gt;
+  &lt;mdui-radio value=&quot;chinese&quot;&gt;Chinese&lt;/mdui-radio&gt;
+  &lt;mdui-radio value=&quot;english&quot; disabled&gt;English&lt;/mdui-radio&gt;
+&lt;/mdui-radio-group&gt;</code></pre>
+<h3 id="example-icon">Icons</h3>
+<p>You can set Material Icons for the unchecked and checked states of the radio button using the <code>unchecked-icon</code> and <code>checked-icon</code> attributes, respectively. Alternatively, you can use the <code>unchecked-icon</code> and <code>checked-icon</code> slots.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-radio-group value=&quot;chinese&quot;&gt;
+  &lt;mdui-radio
+    unchecked-icon=&quot;check_box_outline_blank&quot;
+    checked-icon=&quot;lock&quot;
+    value=&quot;chinese&quot;
+  &gt;Chinese&lt;/mdui-radio&gt;
+  &lt;mdui-radio value=&quot;english&quot;&gt;
+    &lt;mdui-icon slot=&quot;unchecked-icon&quot; name=&quot;check_box_outline_blank&quot;&gt;&lt;/mdui-icon&gt;
+    &lt;mdui-icon slot=&quot;checked-icon&quot; name=&quot;lock&quot;&gt;&lt;/mdui-icon&gt;
+    English
+  &lt;/mdui-radio&gt;
+&lt;/mdui-radio-group&gt;</code></pre>
+<h2 id="mdui-radio-group-api">mdui-radio-group API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+disabled
+</td>
+<td>
+disabled
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the radio group.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+form
+</td>
+<td>
+form
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Associates the radio group with a <code>&lt;form&gt;</code> element. Set this to the <code>id</code> of a <code>&lt;form&gt;</code> in the same document. If omitted, the radio group uses its parent <code>&lt;form&gt;</code>, if any.
+</p>
+<p>
+This lets the radio group work with any form in the document, not just the one it is nested in.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+name
+</td>
+<td>
+name
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+The name of the radio group, which is submitted with form data.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+The value of the selected radio button, which is submitted with form data.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+defaultValue
+</td>
+<td>
+false
+</td>
+<td>
+string
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+The default selected value. The radio group resets to this value when the form is reset. JavaScript only.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+required
+</td>
+<td>
+required
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Requires a radio selection when the form is submitted.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+validity
+</td>
+<td>
+false
+</td>
+<td>
+ValidityState
+</td>
+<td>
+</td>
+<td>
+<p>
+A <a href="https://developer.mozilla.org/en-US/docs/Web/API/ValidityState"><code>ValidityState</code></a> object that represents the element's validity states.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+validationMessage
+</td>
+<td>
+false
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Validation message. Empty string when valid.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+checkValidity(): boolean
+</td>
+<td>
+<p>
+Checks the validity of the form field. If it is invalid, it triggers an <code>invalid</code> event and returns <code>false</code>. If valid, it returns <code>true</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+reportValidity(): boolean
+</td>
+<td>
+<p>
+Checks the validity of the form field. If it is invalid, it triggers an <code>invalid</code> event, returns <code>false</code>, and displays a validation message. If valid, it returns <code>true</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+setCustomValidity(message: string): void
+</td>
+<td>
+<p>
+Sets a custom error message. If the message is non-empty, the field is considered invalid.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+change
+</td>
+<td>
+<p>
+Emitted when the selected value changes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+input
+</td>
+<td>
+<p>
+Emitted when the selected value changes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+invalid
+</td>
+<td>
+<p>
+Emitted when the form control's validity is checked and it does not meet the constraints.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+<code>&lt;mdui-radio&gt;</code> elements.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mdui-radio-api">mdui-radio API</h2>
+<h3 id="properties-1">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+Specifies the value of the radio.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+disabled
+</td>
+<td>
+disabled
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the radio.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+checked
+</td>
+<td>
+checked
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Sets the radio to the checked state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+unchecked-icon
+</td>
+<td>
+uncheckedIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name for the unchecked state. Alternatively, use <code>slot="unchecked-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+checked-icon
+</td>
+<td>
+checkedIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name for the checked state. Alternatively, use <code>slot="checked-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+autofocus
+</td>
+<td>
+autofocus
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the element is focused when the page loads.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tabindex
+</td>
+<td>
+tabIndex
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+The element's tab order when navigating with the Tab key.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods-1">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+click(): void
+</td>
+<td>
+<p>
+Simulates a mouse click on the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+focus(options?: FocusOptions): void
+</td>
+<td>
+<p>
+Sets focus on the element. An optional object parameter may include a <code>preventScroll</code> property. If <code>preventScroll</code> is set to <code>true</code>, the page will not scroll to bring the focused element into view.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur(): void
+</td>
+<td>
+<p>
+Removes focus from the element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events-1">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+focus
+</td>
+<td>
+<p>
+Emitted when the radio gains focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur
+</td>
+<td>
+<p>
+Emitted when the radio loses focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+change
+</td>
+<td>
+<p>
+Emitted when the radio is selected.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots-1">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Text content.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+unchecked-icon
+</td>
+<td>
+<p>
+Icon for the unchecked state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+checked-icon
+</td>
+<td>
+<p>
+Icon for the checked state.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+control
+</td>
+<td>
+<p>
+Container for the left icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+unchecked-icon
+</td>
+<td>
+<p>
+Icon for the unchecked state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+checked-icon
+</td>
+<td>
+<p>
+Icon for the checked state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+label
+</td>
+<td>
+<p>
+Text content.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/radio">MDUI documentation — Radio Component</a></p>
+</article>
+<!-- /wp:html -->

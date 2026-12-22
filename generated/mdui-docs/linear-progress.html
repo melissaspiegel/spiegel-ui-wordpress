@@ -1,0 +1,150 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>Linear progress indicators are horizontal bars that display the status of ongoing operations, such as data loading or form submission.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/linear-progress.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { LinearProgress } from &#x27;mdui/components/linear-progress.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-linear-progress></mdui-linear-progress></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-linear-progress&gt;&lt;/mdui-linear-progress&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-value">Determinate Progress</h3>
+<p>By default, the linear progress indicator is in an indeterminate state. Use the <code>value</code> attribute to set the current progress. The default maximum progress value is <code>1</code>.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-linear-progress value="0.5"></mdui-linear-progress></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-linear-progress value=&quot;0.5&quot;&gt;&lt;/mdui-linear-progress&gt;</code></pre>
+<p>Set the maximum progress value with the <code>max</code> attribute.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-linear-progress value="30" max="100"></mdui-linear-progress></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-linear-progress value=&quot;30&quot; max=&quot;100&quot;&gt;&lt;/mdui-linear-progress&gt;</code></pre>
+<h2 id="mdui-linear-progress-api">mdui-linear-progress API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+max
+</td>
+<td>
+max
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+1
+</td>
+<td>
+<p>
+Sets the maximum value for the progress indicator. The default value is <code>1</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+Sets the current value of the progress indicator. If not specified, the progress indicator is in an indeterminate state.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+indicator
+</td>
+<td>
+<p>
+The indicator part.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner
+</td>
+<td>
+<p>
+The corner radius of the component. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/linear-progress">MDUI documentation — Linear Progress Component</a></p>
+</article>
+<!-- /wp:html -->

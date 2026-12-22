@@ -1,0 +1,1133 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>Menus present a list of choices in a temporary surface. They appear when users interact with a button, action, or other control.</p>
+<p>For dropdown menus, use the <a href="https://www.mdui.org/en/docs/2/components/dropdown"><code>&lt;mdui-dropdown&gt;</code></a> component.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/menu.js&#x27;;
+import &#x27;mdui/components/menu-item.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { Menu } from &#x27;mdui/components/menu.js&#x27;;
+import type { MenuItem } from &#x27;mdui/components/menu-item.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-menu&gt;
+  &lt;mdui-menu-item&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-menu&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-dropdown">Dropdown Menu</h3>
+<p>To create a dropdown menu, use the <a href="https://www.mdui.org/en/docs/2/components/dropdown"><code>&lt;mdui-dropdown&gt;</code></a> component.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-dropdown&gt;
+  &lt;mdui-button slot=&quot;trigger&quot;&gt;Open dropdown&lt;/mdui-button&gt;
+  &lt;mdui-menu&gt;
+    &lt;mdui-menu-item&gt;Item 1&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;/mdui-menu&gt;
+&lt;/mdui-dropdown&gt;</code></pre>
+<h3 id="example-dense">Dense Style</h3>
+<p>For a dense menu style, add the <code>dense</code> attribute to <code>&lt;mdui-menu&gt;</code>.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-menu dense&gt;
+  &lt;mdui-menu-item&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item&gt;Item 3&lt;/mdui-menu-item&gt;
+&lt;/mdui-menu&gt;</code></pre>
+<h3 id="example-disabled">Disabled Items</h3>
+<p>To disable menu items, add the <code>disabled</code> attribute to <code>&lt;mdui-menu-item&gt;</code>.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-menu&gt;
+  &lt;mdui-menu-item disabled&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item&gt;Item 3&lt;/mdui-menu-item&gt;
+&lt;/mdui-menu&gt;</code></pre>
+<h3 id="example-selects-single">Single Selection</h3>
+<p>For single selection, set the <code>selects</code> attribute to <code>single</code> on <code>&lt;mdui-menu&gt;</code>. The <code>value</code> of <code>&lt;mdui-menu&gt;</code> is the <code>value</code> of the selected <code>&lt;mdui-menu-item&gt;</code>.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-menu selects=&quot;single&quot; value=&quot;item-2&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-menu&gt;</code></pre>
+<h3 id="example-selects-multiple">Multiple Selection</h3>
+<p>For multiple selection, set the <code>selects</code> attribute to <code>multiple</code> on <code>&lt;mdui-menu&gt;</code>. The <code>value</code> of <code>&lt;mdui-menu&gt;</code> is an array of the selected <code>&lt;mdui-menu-item&gt;</code> values.</p>
+<p>Note: For multiple selection, the <code>value</code> of <code>&lt;mdui-menu&gt;</code> is an array and can only be accessed and updated in JavaScript.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-menu selects=&quot;multiple&quot; class=&quot;example-multiple&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;Item 2&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-3&quot;&gt;Item 3&lt;/mdui-menu-item&gt;
+&lt;/mdui-menu&gt;
+
+&lt;script&gt;
+  // Set default selection to item-1 and item-2
+  const menu = document.querySelector(&quot;.example-multiple&quot;);
+  menu.value = [&quot;item-1&quot;, &quot;item-2&quot;];
+&lt;/script&gt;</code></pre>
+<h3 id="example-icon">Icons</h3>
+<p>To add Material Icons on the left and right, add <code>icon</code>, <code>end-icon</code> attributes to <code>&lt;mdui-menu-item&gt;</code>. Use <code>end-text</code> attribute to add text on the right side. Alternatively, use <code>icon</code>, <code>end-icon</code>, <code>end-text</code> slots for the same purpose.</p>
+<p>Setting the <code>icon</code> attribute to an empty string reserves space for a left-side icon so the item aligns with the others.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-menu&gt;
+  &lt;mdui-menu-item icon=&quot;visibility&quot; end-icon=&quot;add_circle&quot; end-text=&quot;Ctrl+X&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item&gt;
+    Item 2
+    &lt;mdui-icon slot=&quot;icon&quot; name=&quot;visibility&quot;&gt;&lt;/mdui-icon&gt;
+    &lt;mdui-icon slot=&quot;end-icon&quot; name=&quot;add_circle&quot;&gt;&lt;/mdui-icon&gt;
+    &lt;span slot=&quot;end-text&quot;&gt;Ctrl+X&lt;/span&gt;
+  &lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item icon=&quot;&quot;&gt;Item 3&lt;/mdui-menu-item&gt;
+&lt;/mdui-menu&gt;</code></pre>
+<p>For single or multiple selection, use the <code>selected-icon</code> attribute or slot to define the selected-state icon.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-menu selects=&quot;multiple&quot;&gt;
+  &lt;mdui-menu-item value=&quot;item-1&quot; selected-icon=&quot;cloud_done&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item value=&quot;item-2&quot;&gt;
+    &lt;mdui-icon slot=&quot;selected-icon&quot; name=&quot;done_outline&quot;&gt;&lt;/mdui-icon&gt;
+    Item 2
+  &lt;/mdui-menu-item&gt;
+&lt;/mdui-menu&gt;</code></pre>
+<h3 id="example-link">Link</h3>
+<p>To turn the menu item into a link, use the <code>href</code> attribute on the <code>&lt;mdui-menu-item&gt;</code> component. <code>download</code>, <code>target</code>, and <code>rel</code> attributes are available for link-related functionality.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-menu&gt;
+  &lt;mdui-menu-item href=&quot;https://www.mdui.org&quot; target=&quot;_blank&quot;&gt;Item 1&lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item&gt;Item 2&lt;/mdui-menu-item&gt;
+&lt;/mdui-menu&gt;</code></pre>
+<h3 id="example-submenu">Submenu</h3>
+<p>Use the <code>submenu</code> slot in <code>&lt;mdui-menu-item&gt;</code> to define submenu items.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-menu&gt;
+  &lt;mdui-menu-item&gt;
+    Line spacing
+    &lt;mdui-menu-item slot=&quot;submenu&quot;&gt;Single&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item slot=&quot;submenu&quot;&gt;1.5&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item slot=&quot;submenu&quot;&gt;Double&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item slot=&quot;submenu&quot;&gt;Custom: 1.2&lt;/mdui-menu-item&gt;
+  &lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item&gt;Paragraph style&lt;/mdui-menu-item&gt;
+&lt;/mdui-menu&gt;</code></pre>
+<p>Use the <code>submenu-trigger</code> attribute on <code>&lt;mdui-menu&gt;</code> to define how the submenu opens.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-menu submenu-trigger=&quot;click&quot;&gt;
+  &lt;mdui-menu-item&gt;
+    Line spacing
+    &lt;mdui-menu-item slot=&quot;submenu&quot;&gt;Single&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item slot=&quot;submenu&quot;&gt;1.5&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item slot=&quot;submenu&quot;&gt;Double&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item slot=&quot;submenu&quot;&gt;Custom: 1.2&lt;/mdui-menu-item&gt;
+  &lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item&gt;Paragraph style&lt;/mdui-menu-item&gt;
+&lt;/mdui-menu&gt;</code></pre>
+<p>When <code>submenu-trigger="hover"</code> is set, use <code>submenu-open-delay</code> and <code>submenu-close-delay</code> attributes on <code>&lt;mdui-menu&gt;</code> to set the delay for opening and closing the submenu.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-menu submenu-trigger=&quot;hover&quot; submenu-open-delay=&quot;1000&quot; submenu-close-delay=&quot;1000&quot;&gt;
+  &lt;mdui-menu-item&gt;
+    Line spacing
+    &lt;mdui-menu-item slot=&quot;submenu&quot;&gt;Single&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item slot=&quot;submenu&quot;&gt;1.5&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item slot=&quot;submenu&quot;&gt;Double&lt;/mdui-menu-item&gt;
+    &lt;mdui-menu-item slot=&quot;submenu&quot;&gt;Custom: 1.2&lt;/mdui-menu-item&gt;
+  &lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item&gt;Paragraph style&lt;/mdui-menu-item&gt;
+&lt;/mdui-menu&gt;</code></pre>
+<h3 id="example-custom">Custom Content</h3>
+<p>To fully customize the menu item content, use the <code>custom</code> slot in <code>&lt;mdui-menu-item&gt;</code>.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;style&gt;
+  .custom-item {
+    padding: 4px 12px;
+  }
+
+  .custom-item .secondary {
+    display: none;
+    color: #888;
+    font-size: 13px;
+  }
+
+  .custom-item:hover .secondary {
+    display: block
+  }
+&lt;/style&gt;
+
+&lt;mdui-menu&gt;
+  &lt;mdui-menu-item&gt;
+    &lt;div slot=&quot;custom&quot; class=&quot;custom-item&quot;&gt;
+      &lt;div&gt;ABS&lt;/div&gt;
+      &lt;div class=&quot;secondary&quot;&gt;Absolute value of the number&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item&gt;
+    &lt;div slot=&quot;custom&quot; class=&quot;custom-item&quot;&gt;
+      &lt;div&gt;ACOS&lt;/div&gt;
+      &lt;div class=&quot;secondary&quot;&gt;Arc cosine of the number, in radians&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/mdui-menu-item&gt;
+  &lt;mdui-menu-item&gt;
+    &lt;div slot=&quot;custom&quot; class=&quot;custom-item&quot;&gt;
+      &lt;div&gt;ACOSH&lt;/div&gt;
+      &lt;div class=&quot;secondary&quot;&gt;Inverse hyperbolic cosine of the number&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/mdui-menu-item&gt;
+&lt;/mdui-menu&gt;</code></pre>
+<h2 id="mdui-menu-item-api">mdui-menu-item API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The value of the menu item.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+disabled
+</td>
+<td>
+disabled
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the menu item.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+icon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name for the left icon. Alternatively, use <code>slot="icon"</code>. An empty string reserves space for an icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-icon
+</td>
+<td>
+endIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name for the right icon. Alternatively, use <code>slot="end-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-text
+</td>
+<td>
+endText
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the right text. Alternatively, use <code>slot="end-text"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+selected-icon
+</td>
+<td>
+selectedIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the Material Icons name for the selected state. Alternatively, use <code>slot="selected-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+submenu-open
+</td>
+<td>
+submenuOpen
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Opens the submenu.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+href
+</td>
+<td>
+href
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+The URL for the link. When set, the component renders as an <code>&lt;a&gt;</code> element and supports link-related attributes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+download
+</td>
+<td>
+download
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Downloads the linked URL.
+</p>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+target
+</td>
+<td>
+target
+</td>
+<td>
+true
+</td>
+<td>
+'_blank' | '_parent' | '_self' | '_top'
+</td>
+<td>
+</td>
+<td>
+<p>
+Controls where the linked URL opens. Possible values:
+</p>
+<ul>
+<li>
+<code>_blank</code>: Opens in a new tab or window.
+</li>
+<li>
+<code>_parent</code>: Opens in the parent browsing context, or <code>_self</code> if there is no parent.
+</li>
+<li>
+<code>_self</code>: Opens in the current browsing context (default).
+</li>
+<li>
+<code>_top</code>: Opens in the topmost browsing context, or <code>_self</code> if there are no ancestors.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+rel
+</td>
+<td>
+rel
+</td>
+<td>
+true
+</td>
+<td>
+'alternate' | 'author' | 'bookmark' | 'external' | 'help' | 'license' | 'me' | 'next' | 'nofollow' | 'noreferrer' | 'opener' | 'prev' | 'search' | 'tag'
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the relationship of the linked URL as space-separated link types. Possible values:
+</p>
+<ul>
+<li>
+<code>alternate</code>: An alternate version of the current document.
+</li>
+<li>
+<code>author</code>: The author of the current document or article.
+</li>
+<li>
+<code>bookmark</code>: The permalink for the nearest ancestor section.
+</li>
+<li>
+<code>external</code>: The referenced document is not part of the same site as the current document.
+</li>
+<li>
+<code>help</code>: A link to context-sensitive help.
+</li>
+<li>
+<code>license</code>: Content covered by the copyright license described by the referenced document.
+</li>
+<li>
+<code>me</code>: Links to content owned by the current document's author.
+</li>
+<li>
+<code>next</code>: The next document in the series.
+</li>
+<li>
+<code>nofollow</code>: Not endorsed by the original author or publisher.
+</li>
+<li>
+<code>noreferrer</code>: Prevents the <code>Referer</code> header from being sent. Same effect as <code>noopener</code>.
+</li>
+<li>
+<code>opener</code>: Creates a new browsing context when the hyperlink would otherwise open in a top-level context that is not auxiliary (for example, when <code>target="_blank"</code> is specified).
+</li>
+<li>
+<code>prev</code>: The previous document in the series.
+</li>
+<li>
+<code>search</code>: Links to a resource that can be used to search through the current document and its related pages.
+</li>
+<li>
+<code>tag</code>: Marks the current document with the given tag.
+</li>
+</ul>
+<p>
+<strong>Note</strong>: Only available when <code>href</code> is specified.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+autofocus
+</td>
+<td>
+autofocus
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the element is focused when the page loads.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tabindex
+</td>
+<td>
+tabIndex
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+The element's tab order when navigating with the Tab key.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+click(): void
+</td>
+<td>
+<p>
+Simulates a mouse click on the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+focus(options?: FocusOptions): void
+</td>
+<td>
+<p>
+Sets focus on the element. An optional object parameter may include a <code>preventScroll</code> property. If <code>preventScroll</code> is set to <code>true</code>, the page will not scroll to bring the focused element into view.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur(): void
+</td>
+<td>
+<p>
+Removes focus from the element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+focus
+</td>
+<td>
+<p>
+Emitted when the menu item gains focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur
+</td>
+<td>
+<p>
+Emitted when the menu item loses focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+submenu-open
+</td>
+<td>
+<p>
+Emitted when the submenu starts to open. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+submenu-opened
+</td>
+<td>
+<p>
+Emitted after the submenu has opened and the animations are completed.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+submenu-close
+</td>
+<td>
+<p>
+Emitted when the submenu starts to close. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+submenu-closed
+</td>
+<td>
+<p>
+Emitted after the submenu has closed and the animations are completed.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Menu item text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Left icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-icon
+</td>
+<td>
+<p>
+Right icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-text
+</td>
+<td>
+<p>
+Right text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+selected-icon
+</td>
+<td>
+<p>
+Icon for the selected state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+submenu
+</td>
+<td>
+<p>
+Submenu.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+custom
+</td>
+<td>
+<p>
+Any custom content.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+container
+</td>
+<td>
+<p>
+Menu item container.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+icon
+</td>
+<td>
+<p>
+Left icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+label
+</td>
+<td>
+<p>
+Text content.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-icon
+</td>
+<td>
+<p>
+Right icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+end-text
+</td>
+<td>
+<p>
+Right text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+selected-icon
+</td>
+<td>
+<p>
+Icon for the selected state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+submenu
+</td>
+<td>
+<p>
+Submenu element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mdui-menu-api">mdui-menu API</h2>
+<h3 id="properties-1">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+selects
+</td>
+<td>
+selects
+</td>
+<td>
+true
+</td>
+<td>
+'single' | 'multiple'
+</td>
+<td>
+</td>
+<td>
+<p>
+Controls whether menu items can be selected. They are not selectable by default. Possible values:
+</p>
+<ul>
+<li>
+<code>single</code>: Only one item can be selected at a time.
+</li>
+<li>
+<code>multiple</code>: Multiple items can be selected.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+false
+</td>
+<td>
+string | string[]
+</td>
+<td>
+</td>
+<td>
+<p>
+The value of the selected <code>&lt;mdui-menu-item&gt;</code>.
+</p>
+<p>
+<strong>Note</strong>: The HTML attribute always accepts a string and can only be used as an initial value when <code>selects="single"</code>. The JavaScript property is a string when <code>selects="single"</code> and an array of strings when <code>selects="multiple"</code>. When <code>selects="multiple"</code>, update the JavaScript property to change this value.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+dense
+</td>
+<td>
+dense
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Indicates whether the menu items use a compact layout.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+submenu-trigger
+</td>
+<td>
+submenuTrigger
+</td>
+<td>
+true
+</td>
+<td>
+'click' | 'hover' | 'focus' | 'manual' | string
+</td>
+<td>
+‘click hover’
+</td>
+<td>
+<p>
+Defines how submenus open. Multiple space-separated values are supported. Possible values:
+</p>
+<ul>
+<li>
+<code>click</code>: Opens the submenu when the menu item is clicked.
+</li>
+<li>
+<code>hover</code>: Opens the submenu when hovering over a menu item.
+</li>
+<li>
+<code>focus</code>: Opens the submenu when the menu item receives focus.
+</li>
+<li>
+<code>manual</code>: Submenus can only be opened and closed programmatically; no other trigger methods can be specified.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+submenu-open-delay
+</td>
+<td>
+submenuOpenDelay
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+200
+</td>
+<td>
+<p>
+The delay (in milliseconds) before a submenu opens on hover.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+submenu-close-delay
+</td>
+<td>
+submenuCloseDelay
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+200
+</td>
+<td>
+<p>
+The delay (in milliseconds) before a submenu closes on hover.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods-1">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+focus(options?: FocusOptions): void
+</td>
+<td>
+<p>
+Sets focus on the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur(): void
+</td>
+<td>
+<p>
+Removes focus from the element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events-1">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+change
+</td>
+<td>
+<p>
+Emitted when the selected state of menu items changes.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots-1">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Submenu items (<code>&lt;mdui-menu-item&gt;</code>), dividers (<a href="https://www.mdui.org/en/docs/2/components/divider"><code>&lt;mdui-divider&gt;</code></a>), and other elements.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner
+</td>
+<td>
+<p>
+The corner radius of the component. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/menu">MDUI documentation — Menu Component</a></p>
+</article>
+<!-- /wp:html -->

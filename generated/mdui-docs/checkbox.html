@@ -1,0 +1,682 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>Checkboxes allow users to select one or more options from a set. Each checkbox can toggle between checked and unchecked states.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/checkbox.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { Checkbox } from &#x27;mdui/components/checkbox.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-checkbox>Checkbox</mdui-checkbox></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-checkbox&gt;Checkbox&lt;/mdui-checkbox&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-checked">Checked State</h3>
+<p>The <code>checked</code> property is <code>true</code> when the checkbox is checked. Add the <code>checked</code> attribute to set the checkbox to the checked state by default.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-checkbox checked>Checkbox</mdui-checkbox></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-checkbox checked&gt;Checkbox&lt;/mdui-checkbox&gt;</code></pre>
+<h3 id="example-disabled">Disabled State</h3>
+<p>Use the <code>disabled</code> attribute to disable the checkbox.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-checkbox disabled>Checkbox</mdui-checkbox>
+<mdui-checkbox disabled checked>Checkbox</mdui-checkbox></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-checkbox disabled&gt;Checkbox&lt;/mdui-checkbox&gt;
+&lt;mdui-checkbox disabled checked&gt;Checkbox&lt;/mdui-checkbox&gt;</code></pre>
+<h3 id="example-indeterminate">Indeterminate State</h3>
+<p>The <code>indeterminate</code> attribute sets the checkbox to an indeterminate state.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-checkbox indeterminate>Checkbox</mdui-checkbox></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-checkbox indeterminate&gt;Checkbox&lt;/mdui-checkbox&gt;</code></pre>
+<h3 id="example-icon">Icons</h3>
+<p>Use the <code>unchecked-icon</code>, <code>checked-icon</code>, and <code>indeterminate-icon</code> attributes to set the Material Icons for the checkbox in unchecked, checked, and indeterminate states, respectively. Alternatively, use the corresponding slots to set the icons.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-checkbox
+  unchecked-icon=&quot;radio_button_unchecked&quot;
+  checked-icon=&quot;check_circle&quot;
+  indeterminate-icon=&quot;playlist_add_check_circle&quot;
+&gt;Checkbox&lt;/mdui-checkbox&gt;
+
+&lt;mdui-checkbox
+  indeterminate
+  unchecked-icon=&quot;radio_button_unchecked&quot;
+  checked-icon=&quot;check_circle&quot;
+  indeterminate-icon=&quot;playlist_add_check_circle&quot;
+&gt;Checkbox&lt;/mdui-checkbox&gt;
+
+&lt;br/&gt;
+
+&lt;mdui-checkbox&gt;
+  &lt;mdui-icon slot=&quot;unchecked-icon&quot; name=&quot;radio_button_unchecked&quot;&gt;&lt;/mdui-icon&gt;
+  &lt;mdui-icon slot=&quot;checked-icon&quot; name=&quot;check_circle&quot;&gt;&lt;/mdui-icon&gt;
+  &lt;mdui-icon slot=&quot;indeterminate-icon&quot; name=&quot;playlist_add_check_circle&quot;&gt;&lt;/mdui-icon&gt;
+  Checkbox
+&lt;/mdui-checkbox&gt;
+
+&lt;mdui-checkbox indeterminate&gt;
+  &lt;mdui-icon slot=&quot;unchecked-icon&quot; name=&quot;radio_button_unchecked&quot;&gt;&lt;/mdui-icon&gt;
+  &lt;mdui-icon slot=&quot;checked-icon&quot; name=&quot;check_circle&quot;&gt;&lt;/mdui-icon&gt;
+  &lt;mdui-icon slot=&quot;indeterminate-icon&quot; name=&quot;playlist_add_check_circle&quot;&gt;&lt;/mdui-icon&gt;
+  Checkbox
+&lt;/mdui-checkbox&gt;</code></pre>
+<h2 id="mdui-checkbox-api">mdui-checkbox API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+disabled
+</td>
+<td>
+disabled
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Disables the checkbox.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+checked
+</td>
+<td>
+checked
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Sets the checkbox to the checked state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+defaultChecked
+</td>
+<td>
+false
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Sets the default checked state. The checkbox resets to this state when the form is reset. JavaScript only.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+indeterminate
+</td>
+<td>
+indeterminate
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Sets the checkbox to an indeterminate state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+required
+</td>
+<td>
+required
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+The checkbox must be checked to submit the form.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+form
+</td>
+<td>
+form
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Associates the checkbox with a <code>&lt;form&gt;</code> element. Set this to the <code>id</code> of a <code>&lt;form&gt;</code> in the same document. If omitted, the checkbox uses its parent <code>&lt;form&gt;</code>, if any.
+</p>
+<p>
+This lets the checkbox work with any form in the document, not just the one it is nested in.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+name
+</td>
+<td>
+name
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+’’
+</td>
+<td>
+<p>
+Sets the checkbox's name, which is submitted with form data.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+value
+</td>
+<td>
+value
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+‘on’
+</td>
+<td>
+<p>
+Sets the checkbox's value, which is submitted with form data.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+unchecked-icon
+</td>
+<td>
+uncheckedIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Sets the Material Icons name for the unchecked state. Alternatively, use <code>slot="unchecked-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+checked-icon
+</td>
+<td>
+checkedIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Sets the Material Icons name for the checked state. Alternatively, use <code>slot="checked-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+indeterminate-icon
+</td>
+<td>
+indeterminateIcon
+</td>
+<td>
+true
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Sets the Material Icons name for the indeterminate state. Alternatively, use <code>slot="indeterminate-icon"</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+validity
+</td>
+<td>
+false
+</td>
+<td>
+ValidityState
+</td>
+<td>
+</td>
+<td>
+<p>
+A <a href="https://developer.mozilla.org/en-US/docs/Web/API/ValidityState"><code>ValidityState</code></a> object that represents the element's validity states.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+undefined
+</td>
+<td>
+validationMessage
+</td>
+<td>
+false
+</td>
+<td>
+string
+</td>
+<td>
+</td>
+<td>
+<p>
+Validation message. Empty string when valid.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+autofocus
+</td>
+<td>
+autofocus
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Whether the element is focused when the page loads.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+tabindex
+</td>
+<td>
+tabIndex
+</td>
+<td>
+false
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+The element's tab order when navigating with the Tab key.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods">Methods</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+checkValidity(): boolean
+</td>
+<td>
+<p>
+Checks the validity of the form field. If it is invalid, it triggers an <code>invalid</code> event and returns <code>false</code>. If valid, it returns <code>true</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+reportValidity(): boolean
+</td>
+<td>
+<p>
+Checks the validity of the form field. If it is invalid, it triggers an <code>invalid</code> event, returns <code>false</code>, and displays a validation message. If valid, it returns <code>true</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+setCustomValidity(message: string): void
+</td>
+<td>
+<p>
+Sets a custom error message. If the message is non-empty, the field is considered invalid.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+click(): void
+</td>
+<td>
+<p>
+Simulates a mouse click on the element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+focus(options?: FocusOptions): void
+</td>
+<td>
+<p>
+Sets focus on the element. An optional object parameter may include a <code>preventScroll</code> property. If <code>preventScroll</code> is set to <code>true</code>, the page will not scroll to bring the focused element into view.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur(): void
+</td>
+<td>
+<p>
+Removes focus from the element.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+focus
+</td>
+<td>
+<p>
+Emitted when the checkbox gains focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+blur
+</td>
+<td>
+<p>
+Emitted when the checkbox loses focus.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+change
+</td>
+<td>
+<p>
+Emitted when the checked state changes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+input
+</td>
+<td>
+<p>
+Emitted when the checked state changes.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+invalid
+</td>
+<td>
+<p>
+Emitted when the form control's validity is checked and it does not meet the constraints.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Text.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+unchecked-icon
+</td>
+<td>
+<p>
+Icon for the unchecked state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+checked-icon
+</td>
+<td>
+<p>
+Icon for the checked state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+indeterminate-icon
+</td>
+<td>
+<p>
+Icon for the indeterminate state.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+control
+</td>
+<td>
+<p>
+Container for the left icon.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+unchecked-icon
+</td>
+<td>
+<p>
+Icon for the unchecked state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+checked-icon
+</td>
+<td>
+<p>
+Icon for the checked state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+indeterminate-icon
+</td>
+<td>
+<p>
+Icon for the indeterminate state.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+label
+</td>
+<td>
+<p>
+Text.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/checkbox">MDUI documentation — Checkbox Component</a></p>
+</article>
+<!-- /wp:html -->

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "spiegel/card-thumbnail",
+  "version": "1.0.0",
+  "title": "Card Thumbnail",
+  "category": "spiegel-ui",
+  "icon": "format-image",
+  "description": "",
+  "attributes": {
+    "imageId": {
+      "type": "number",
+      "default": 0
+    },
+    "url": {
+      "type": "string",
+      "default": ""
+    },
+    "alt": {
+      "type": "string",
+      "default": ""
+    },
+    "decorative": {
+      "type": "boolean",
+      "default": false
+    },
+    "aspect": {
+      "type": "string",
+      "default": "16/9"
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "spiegel-content-card-editor",
+  "style": "spiegel-content-card-style",
+  "parent": [
+    "spiegel/content-card"
+  ]
+}

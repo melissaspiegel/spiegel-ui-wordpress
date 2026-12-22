@@ -1,0 +1,135 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>Badges provide dynamic information, such as counts or status indications. They can contain labels or numbers.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/badge.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { Badge } from &#x27;mdui/components/badge.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-badge>12</mdui-badge></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-badge&gt;12&lt;/mdui-badge&gt;</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="example-variant">Variants</h3>
+<p>The <code>variant</code> attribute controls the badge’s shape. A <code>large</code> value creates a larger badge. Specify the content to display in the default slot.</p>
+
+<div class="spiegel-docs-preview" aria-label="Live example"><mdui-badge variant="small"></mdui-badge>
+<mdui-badge variant="large">99+</mdui-badge></div>
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-badge variant=&quot;small&quot;&gt;&lt;/mdui-badge&gt;
+&lt;mdui-badge variant=&quot;large&quot;&gt;99+&lt;/mdui-badge&gt;</code></pre>
+<h2 id="mdui-badge-api">mdui-badge API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+variant
+</td>
+<td>
+variant
+</td>
+<td>
+true
+</td>
+<td>
+'small' | 'large'
+</td>
+<td>
+‘large’
+</td>
+<td>
+<p>
+Defines the badge size. Possible values:
+</p>
+<ul>
+<li>
+<code>small</code>: A small badge without text.
+</li>
+<li>
+<code>large</code>: A large badge with text.
+</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+The text to be displayed.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner
+</td>
+<td>
+<p>
+The corner radius of the component. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/badge">MDUI documentation — Badge Component</a></p>
+</article>
+<!-- /wp:html -->

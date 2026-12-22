@@ -1,0 +1,464 @@
+<!-- wp:html -->
+<!-- spiegel-mdui-docs:v1 -->
+<article class="spiegel-component-docs">
+<p>The navigation drawer provides side navigation between pages on a website.</p>
+<p>Typically, the <a href="https://www.mdui.org/en/docs/2/components/list"><code>&lt;mdui-list&gt;</code></a> component is used within the navigation drawer to add navigation items.</p>
+<h2 id="usage">Usage</h2>
+<p>Import the component:</p>
+
+<pre class="spiegel-docs-code"><code class="language-js">import &#x27;mdui/components/navigation-drawer.js&#x27;;</code></pre>
+<p>Import the TypeScript type:</p>
+
+<pre class="spiegel-docs-code"><code class="language-ts">import type { NavigationDrawer } from &#x27;mdui/components/navigation-drawer.js&#x27;;</code></pre>
+<p>Example:</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;mdui-navigation-drawer close-on-overlay-click class=&quot;example-drawer&quot;&gt;
+  &lt;mdui-button&gt;Close Navigation Drawer&lt;/mdui-button&gt;
+&lt;/mdui-navigation-drawer&gt;
+
+&lt;mdui-button&gt;Open Navigation Drawer&lt;/mdui-button&gt;
+
+&lt;script&gt;
+  const navigationDrawer = document.querySelector(&quot;.example-drawer&quot;);
+  const openButton = navigationDrawer.nextElementSibling;
+  const closeButton = navigationDrawer.querySelector(&quot;mdui-button&quot;);
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; navigationDrawer.open = true);
+  closeButton.addEventListener(&quot;click&quot;, () =&gt; navigationDrawer.open = false);
+&lt;/script&gt;</code></pre>
+<p><strong>Notes:</strong></p>
+<p>By default, this component uses <code>position: fixed</code>.</p>
+<p>When <code>modal</code> is <code>false</code> and the breakpoint is at least <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#breakpoint"><code>--mdui-breakpoint-md</code></a>, it automatically adds <code>padding-left</code> or <code>padding-right</code> to the body to prevent content from being obscured.</p>
+<p>However, it uses a <code>position: absolute</code> style in the following cases:</p>
+<ol>
+<li>When the <code>contained</code> property is <code>true</code>.</li>
+<li>When the component is used inside the <a href="https://www.mdui.org/en/docs/2/components/layout"><code>&lt;mdui-layout&gt;&lt;/mdui-layout&gt;</code></a> component. In this case, <code>padding-left</code> or <code>padding-right</code> is not added.</li>
+</ol>
+<h2 id="examples">Examples</h2>
+<h3 id="example-contained">In Container</h3>
+<p>By default, the navigation drawer appears on the left or right side of the viewport. To place it inside a container, add the <code>contained</code> attribute. This makes the navigation drawer position itself relative to the parent element (you need to add <code>position: relative; overflow: hidden;</code> styles to the parent element).</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div class=&quot;example-contained&quot; style=&quot;position: relative; overflow: hidden&quot;&gt;
+  &lt;mdui-navigation-drawer contained&gt;
+    &lt;mdui-button class=&quot;close&quot;&gt;Close Navigation Drawer&lt;/mdui-button&gt;
+  &lt;/mdui-navigation-drawer&gt;
+
+  &lt;div style=&quot;height: 160px;&quot;&gt;
+    &lt;mdui-button class=&quot;open&quot;&gt;Open Navigation Drawer&lt;/mdui-button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const example = document.querySelector(&quot;.example-contained&quot;);
+  const navigationDrawer = example.querySelector(&quot;mdui-navigation-drawer&quot;);
+  const openButton = example.querySelector(&quot;.open&quot;);
+  const closeButton = example.querySelector(&quot;.close&quot;);
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; navigationDrawer.open = true);
+  closeButton.addEventListener(&quot;click&quot;, () =&gt; navigationDrawer.open = false);
+&lt;/script&gt;</code></pre>
+<h3 id="example-modal">Modal</h3>
+<p>The <code>modal</code> attribute displays a modal overlay when the navigation drawer is open. Note that if the window or parent element width is less than <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#breakpoint"><code>--mdui-breakpoint-md</code></a>, this attribute is ignored and the modal overlay is always displayed.</p>
+<p>The <code>close-on-esc</code> attribute lets the navigation drawer close when the ESC key is pressed.</p>
+<p>The <code>close-on-overlay-click</code> attribute lets the navigation drawer close when the modal overlay is clicked.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div class=&quot;example-modal&quot; style=&quot;position: relative; overflow: hidden&quot;&gt;
+  &lt;mdui-navigation-drawer modal close-on-esc close-on-overlay-click contained&gt;
+    &lt;mdui-button class=&quot;close&quot;&gt;Close Navigation Drawer&lt;/mdui-button&gt;
+  &lt;/mdui-navigation-drawer&gt;
+
+  &lt;div style=&quot;height: 160px;&quot;&gt;
+    &lt;mdui-button class=&quot;open&quot;&gt;Open Navigation Drawer&lt;/mdui-button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const example = document.querySelector(&quot;.example-modal&quot;);
+  const navigationDrawer = example.querySelector(&quot;mdui-navigation-drawer&quot;);
+  const openButton = example.querySelector(&quot;.open&quot;);
+  const closeButton = example.querySelector(&quot;.close&quot;);
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; navigationDrawer.open = true);
+  closeButton.addEventListener(&quot;click&quot;, () =&gt; navigationDrawer.open = false);
+&lt;/script&gt;</code></pre>
+<h3 id="example-placement">Right Placement</h3>
+<p>Use the <code>placement</code> attribute to place the navigation drawer on the right side.</p>
+
+<pre class="spiegel-docs-code"><code class="language-html">&lt;div class=&quot;example-placement&quot; style=&quot;position: relative; overflow: hidden&quot;&gt;
+  &lt;mdui-navigation-drawer placement=&quot;right&quot; modal close-on-esc close-on-overlay-click contained&gt;
+    &lt;mdui-button class=&quot;close&quot;&gt;Close Navigation Drawer&lt;/mdui-button&gt;
+  &lt;/mdui-navigation-drawer&gt;
+
+  &lt;div style=&quot;height: 160px;&quot;&gt;
+    &lt;mdui-button class=&quot;open&quot;&gt;Open Navigation Drawer&lt;/mdui-button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const example = document.querySelector(&quot;.example-placement&quot;);
+  const navigationDrawer = example.querySelector(&quot;mdui-navigation-drawer&quot;);
+  const openButton = example.querySelector(&quot;.open&quot;);
+  const closeButton = example.querySelector(&quot;.close&quot;);
+
+  openButton.addEventListener(&quot;click&quot;, () =&gt; navigationDrawer.open = true);
+  closeButton.addEventListener(&quot;click&quot;, () =&gt; navigationDrawer.open = false);
+&lt;/script&gt;</code></pre>
+<h2 id="mdui-navigation-drawer-api">mdui-navigation-drawer API</h2>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Attribute
+</th>
+<th scope="col">
+Property
+</th>
+<th scope="col">
+Reflect
+</th>
+<th scope="col">
+Type
+</th>
+<th scope="col">
+Default
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+open
+</td>
+<td>
+open
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Opens the navigation drawer.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+modal
+</td>
+<td>
+modal
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Displays an overlay when open.
+</p>
+<p>
+On narrow devices (screen width &lt; <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#breakpoint"><code>–mdui-breakpoint-md</code></a>), the overlay is always displayed.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close-on-esc
+</td>
+<td>
+closeOnEsc
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Closes the drawer when the ESC key is pressed and an overlay is present.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close-on-overlay-click
+</td>
+<td>
+closeOnOverlayClick
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+Closes the drawer when the overlay is clicked.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+placement
+</td>
+<td>
+placement
+</td>
+<td>
+true
+</td>
+<td>
+'left' | 'right'
+</td>
+<td>
+‘left’
+</td>
+<td>
+<p>
+Sets the drawer's position. Possible values:
+</p>
+<ul>
+<li>
+<code>left</code>: Displays on the left side.
+</li>
+<li>
+<code>right</code>: Displays on the right side.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+contained
+</td>
+<td>
+contained
+</td>
+<td>
+true
+</td>
+<td>
+boolean
+</td>
+<td>
+false
+</td>
+<td>
+<p>
+By default, the navigation drawer is positioned relative to the <code>body</code> element. If set, it is positioned relative to its parent element.
+</p>
+<p>
+<strong>Note</strong>: You must manually set <code>position: relative; overflow: hidden;</code> on the parent element when this attribute is set.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+order
+</td>
+<td>
+order
+</td>
+<td>
+true
+</td>
+<td>
+number
+</td>
+<td>
+</td>
+<td>
+<p>
+Specifies the layout order within the <a href="https://www.mdui.org/en/docs/2/components/layout"><code>&lt;mdui-layout&gt;</code></a> component. Items are sorted in ascending order. The default value is <code>0</code>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+open
+</td>
+<td>
+<p>
+Emitted when the navigation drawer starts to open. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+opened
+</td>
+<td>
+<p>
+Emitted after the navigation drawer has opened and the animations are completed.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+close
+</td>
+<td>
+<p>
+Emitted when the navigation drawer starts to close. Can be prevented with <code>event.preventDefault()</code>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+closed
+</td>
+<td>
+<p>
+Emitted after the navigation drawer has closed and the animations are completed.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+overlay-click
+</td>
+<td>
+<p>
+Emitted when the overlay is clicked.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slots">Slots</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+(default)
+</td>
+<td>
+<p>
+Contents of the navigation drawer.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-parts">CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+overlay
+</td>
+<td>
+<p>
+Overlay element.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+panel
+</td>
+<td>
+<p>
+Container for the navigation drawer.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="css-custom-properties">CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+Name
+</th>
+<th scope="col">
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+–shape-corner
+</td>
+<td>
+<p>
+The corner radius of the component. You can use a specific pixel value, but it is recommended to reference <a href="https://www.mdui.org/en/docs/2/styles/design-tokens#shape-corner">design tokens</a>.
+</p>
+</td>
+</tr>
+<tr>
+<td>
+–z-index
+</td>
+<td>
+<p>
+The CSS <code>z-index</code> value of the component.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<p class="spiegel-docs-source">Source: <a href="https://www.mdui.org/en/docs/2/components/navigation-drawer">MDUI documentation — Navigation Drawer Component</a></p>
+</article>
+<!-- /wp:html -->
