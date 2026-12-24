@@ -8,7 +8,8 @@
     "dev": "vite build --watch",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "upgrade:blocks": "python3 scripts/upgrade_mdui_blocks.py --apply"
+    "upgrade:blocks": "python3 scripts/upgrade_mdui_blocks.py --apply",
+    "generate:docs": "python3 scripts/import_mdui_docs.py --apply"
   },
   "keywords": [],
   "author": "",
