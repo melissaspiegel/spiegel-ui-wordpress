@@ -6,6 +6,9 @@ import 'mdui/mdui.css';
 import './tokens/tokens.css';
 import './styles/index.css';
 
+import './styles/portfolio-home.css';
+import './styles/portfolio-shell.css';
+
 // Bootstrap components
 import 'bootstrap';
 
