@@ -1,0 +1,26 @@
+{
+    "key": "ui_options_page_moxiesyntax_config",
+    "title": "MoxieSyntax Configuration",
+    "active": true,
+    "menu_order": 0,
+    "page_title": "MoxieSyntax Configuration",
+    "menu_slug": "moxiesyntax-config",
+    "parent_slug": "none",
+    "advanced_configuration": 1,
+    "icon_url": "",
+    "menu_title": "MoxieSyntax",
+    "position": 3,
+    "redirect": 0,
+    "description": "Manage global links, author details, branding and social sharing.",
+    "menu_icon": {
+        "type": "dashicons",
+        "value": "dashicons-admin-generic"
+    },
+    "update_button": "Update",
+    "updated_message": "Options Updated",
+    "capability": "manage_options",
+    "data_storage": "options",
+    "post_id": "",
+    "autoload": 0,
+    "modified": 1798328175
+}

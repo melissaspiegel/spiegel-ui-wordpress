@@ -1,0 +1,43 @@
+
+{
+  "site": {
+    "name": "MoxieSyntax",
+    "url": "https://moxiesyntax.com",
+    "tagline": "Engineering with purpose.",
+    "description": "Accessible software. Intelligent tools."
+  },
+  "author": {
+    "name": "Melissa Spiegel",
+    "title": "Senior Software Engineer"
+  },
+  "links": {
+    "github": {
+      "label": "GitHub",
+      "href": "https://github.com/melissaspiegel",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/melissaspiegel",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    },
+    "medium": {
+      "label": "Medium",
+      "href": "https://medium.com/@melissarspiegel",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    }
+  },
+  "branding": {
+    "logo": "/assets/branding/logo.svg",
+    "icon": "/assets/branding/icon.svg",
+    "socialImage": "/assets/branding/og-image.png",
+    "colors": {
+      "primary": "#C6F432",
+      "surface": "#101820",
+      "onSurface": "#F8FAFC"
+    }
+  }
+}
