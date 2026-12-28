@@ -1,0 +1,237 @@
+/**
+ * Portfolio — editorial, project-led layout.
+ *
+ * Scope every rule to this page. Existing Spiegel UI templates, theme
+ * utilities and documentation remain unchanged. MDUI provides the controls.
+ */
+main.spiegel-portfolio {
+  --sp-portfolio-ink: rgb(var(--mdui-color-on-surface, 29 24 35));
+  --sp-portfolio-muted: rgb(var(--mdui-color-on-surface-variant, 76 70 86));
+  --sp-portfolio-surface: rgb(var(--mdui-color-surface, 255 251 255));
+  --sp-portfolio-panel: rgb(var(--mdui-color-surface-container-low, 247 242 250));
+  --sp-portfolio-line: rgb(var(--mdui-color-outline-variant, 205 195 215));
+  --sp-portfolio-accent: rgb(var(--mdui-color-primary, 103 80 164));
+  box-sizing: border-box;
+  width: min(1180px, calc(100% - 56px));
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(36px, 6vw, 80px) 0 64px;
+  color: var(--sp-portfolio-ink);
+  text-align: left;
+}
+.spiegel-portfolio *,
+.spiegel-portfolio *::before,
+.spiegel-portfolio *::after { box-sizing: border-box; }
+.spiegel-portfolio .wp-block-group,
+.spiegel-portfolio p,
+.spiegel-portfolio h1,
+.spiegel-portfolio h2,
+.spiegel-portfolio h3,
+.spiegel-portfolio figure,
+.spiegel-portfolio .wp-block-spiegel-mdui-button {
+  margin: 0;
+  min-width: 0;
+  max-width: none;
+}
+.spiegel-portfolio p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--sp-portfolio-muted);
+  overflow-wrap: break-word;
+}
+.spiegel-portfolio h1,
+.spiegel-portfolio h2,
+.spiegel-portfolio h3 {
+  color: var(--sp-portfolio-ink);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+}
+.spiegel-portfolio h2 { font-size: clamp(1.6rem, 2.9vw, 2.2rem); }
+.spiegel-portfolio h3 { font-size: clamp(1.28rem, 2vw, 1.65rem); }
+.spiegel-portfolio .sp-portfolio-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.7fr);
+  align-items: end;
+  gap: clamp(24px, 6vw, 76px);
+  padding: 0 0 clamp(34px, 5vw, 58px);
+  border-bottom: 1px solid var(--sp-portfolio-line);
+}
+.spiegel-portfolio .sp-portfolio-introduction {
+  display: grid;
+  gap: 18px;
+}
+.spiegel-portfolio .sp-portfolio-role {
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--sp-portfolio-accent);
+  letter-spacing: 0.005em;
+}
+.spiegel-portfolio .sp-portfolio-hero h1 {
+  font-size: clamp(2.7rem, 6.5vw, 5rem);
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.spiegel-portfolio .sp-portfolio-lead {
+  max-width: 52ch;
+  font-size: clamp(1.05rem, 1.75vw, 1.28rem);
+  line-height: 1.5;
+}
+.spiegel-portfolio .sp-portfolio-hero-aside {
+  display: grid;
+  gap: 10px;
+  padding: 22px 0 4px 24px;
+  border-left: 2px solid var(--sp-portfolio-line);
+}
+.spiegel-portfolio .sp-portfolio-hero-aside h2 {
+  font-size: 0.93rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  margin-bottom: 3px;
+}
+.spiegel-portfolio .sp-portfolio-focus {
+  color: var(--sp-portfolio-ink);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.spiegel-portfolio .sp-portfolio-stack {
+  color: var(--sp-portfolio-accent);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-weight: 610;
+  overflow-wrap: anywhere;
+}
+.spiegel-portfolio .sp-portfolio-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.spiegel-portfolio .sp-portfolio-actions > * {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+.spiegel-portfolio .sp-portfolio-section {
+  display: grid;
+  gap: clamp(22px, 3vw, 30px);
+  padding: clamp(38px, 6vw, 72px) 0 0;
+}
+.spiegel-portfolio .sp-portfolio-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 42px);
+  background: var(--sp-portfolio-surface);
+  border: 1px solid var(--sp-portfolio-line);
+  border-radius: 22px;
+  padding: clamp(16px, 2.7vw, 30px);
+}
+.spiegel-portfolio .sp-portfolio-project-image {
+  overflow: hidden;
+  border-radius: 15px;
+  line-height: 0;
+}
+.spiegel-portfolio .sp-portfolio-project-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+.spiegel-portfolio .sp-portfolio-feature-copy {
+  display: grid;
+  gap: 13px;
+  padding: 4px 0;
+}
+.spiegel-portfolio .sp-portfolio-feature-copy h3 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+}
+.spiegel-portfolio .sp-portfolio-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+.spiegel-portfolio .sp-portfolio-project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--sp-portfolio-surface);
+  border: 1px solid var(--sp-portfolio-line);
+  border-radius: 17px;
+}
+.spiegel-portfolio .sp-portfolio-project > .sp-portfolio-stack {
+  margin-top: auto;
+  padding-top: 6px;
+}
+.spiegel-portfolio .sp-portfolio-project-wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, .6fr);
+  align-items: center;
+  gap: 20px;
+}
+.spiegel-portfolio .sp-portfolio-research-copy { display: grid; gap: 10px; }
+.spiegel-portfolio .sp-portfolio-project-wide > .sp-portfolio-stack {
+  margin: 0;
+  padding: 0;
+}
+.spiegel-portfolio .sp-portfolio-expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(20px, 4vw, 42px);
+}
+.spiegel-portfolio .sp-portfolio-expertise-item {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  border-top: 2px solid var(--sp-portfolio-line);
+  padding-top: 18px;
+}
+.spiegel-portfolio .sp-portfolio-expertise-item h3 {
+  font-size: 1.14rem;
+  letter-spacing: -0.015em;
+}
+.spiegel-portfolio .sp-portfolio-resource-section {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+.spiegel-portfolio .sp-portfolio-resource {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: clamp(20px, 3vw, 30px);
+  border-radius: 17px;
+  background: var(--sp-portfolio-panel);
+}
+.spiegel-portfolio .sp-portfolio-resource h2 { font-size: clamp(1.3rem, 2vw, 1.65rem); }
+.spiegel-portfolio .sp-portfolio-contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: clamp(38px, 6vw, 72px);
+  border-top: 1px solid var(--sp-portfolio-line);
+  padding-top: 28px;
+}
+.spiegel-portfolio .sp-portfolio-contact-copy { display: grid; gap: 8px; }
+.spiegel-portfolio .sp-portfolio-actions mdui-button { max-width: 100%; }
+.spiegel-portfolio #selected-work { scroll-margin-top: 7rem; }
+@media (max-width: 820px) {
+  .spiegel-portfolio .sp-portfolio-hero { grid-template-columns: minmax(0,1fr); gap: 26px; }
+  .spiegel-portfolio .sp-portfolio-hero-aside { padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--sp-portfolio-line); }
+  .spiegel-portfolio .sp-portfolio-feature { grid-template-columns: minmax(0,1fr); }
+  .spiegel-portfolio .sp-portfolio-expertise-grid { grid-template-columns: minmax(0,1fr); gap: 22px; }
+}
+@media (max-width: 560px) {
+  main.spiegel-portfolio { width: calc(100% - 32px); padding-top: 30px; }
+  .spiegel-portfolio .sp-portfolio-project-grid,
+  .spiegel-portfolio .sp-portfolio-resource-section,
+  .spiegel-portfolio .sp-portfolio-project-wide { grid-template-columns: minmax(0,1fr); }
+  .spiegel-portfolio .sp-portfolio-hero h1 { font-size: clamp(2.6rem, 11vw, 3.4rem); }
+  .spiegel-portfolio .sp-portfolio-contact { align-items: flex-start; }
+}

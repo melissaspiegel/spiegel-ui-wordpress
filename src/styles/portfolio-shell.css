@@ -1,0 +1,171 @@
+
+/* Portfolio template parts.
+ * Bootstrap: layout and spacing.
+ * MDUI: colors and theme management.
+ * Custom CSS: portfolio-specific appearance.
+ */
+
+:where(.sp-portfolio-header, .sp-portfolio-footer) {
+  --sp-shell-bg: rgb(var(--mdui-color-surface));
+  --sp-shell-panel: rgb(var(--mdui-color-surface-container));
+  --sp-shell-ink: rgb(var(--mdui-color-on-surface));
+  --sp-shell-muted: rgb(var(--mdui-color-on-surface-variant));
+  --sp-shell-accent: rgb(var(--mdui-color-primary));
+  --sp-shell-on-accent: rgb(var(--mdui-color-on-primary));
+  --sp-shell-line: rgb(var(--mdui-color-outline-variant));
+
+  background-color: var(--sp-shell-bg);
+  color: var(--sp-shell-ink);
+
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+
+  max-width: none;
+  margin: 0;
+}
+
+/* Shared typography */
+
+:is(.sp-portfolio-header, .sp-portfolio-footer) p {
+  color: var(--sp-shell-muted);
+}
+
+:is(.sp-portfolio-header, .sp-portfolio-footer) a {
+  color: var(--sp-shell-ink);
+  text-decoration: none;
+}
+
+:is(.sp-portfolio-header, .sp-portfolio-footer) a:hover {
+  color: var(--sp-shell-accent);
+}
+
+:is(.sp-portfolio-header, .sp-portfolio-footer) a:focus-visible {
+  outline: 3px solid var(--sp-shell-accent);
+  outline-offset: 4px;
+}
+
+/* Header */
+
+.sp-portfolio-header {
+  border-bottom: 1px solid var(--sp-shell-line);
+}
+
+.sp-portfolio-header .sp-header-layout {
+  min-height: 84px;
+}
+
+/* Brand identity */
+
+:is(.sp-portfolio-header, .sp-portfolio-footer) .sp-shell-identity {
+  min-width: 0;
+}
+
+:is(.sp-portfolio-header, .sp-portfolio-footer) .sp-shell-monogram {
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+
+  background-color: rgb(var(--mdui-color-primary-container));
+  color: rgb(var(--mdui-color-on-primary-container));
+
+  border: 1px solid var(--sp-shell-line);
+  border-radius: 9px;
+
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-weight: 750;
+  font-size: .93rem;
+  letter-spacing: -.055em;
+}
+
+:is(.sp-portfolio-header, .sp-portfolio-footer) .sp-shell-name {
+  font-size: 1.02rem;
+  font-weight: 750;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+
+:is(.sp-portfolio-header, .sp-portfolio-footer) .sp-shell-name small {
+  color: var(--sp-shell-muted);
+  font-size: .76rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Navigation */
+
+.sp-portfolio-header .sp-shell-nav a {
+  min-height: 44px;
+  font-size: .9rem;
+  white-space: nowrap;
+}
+
+.sp-portfolio-header .sp-shell-nav a:not(.sp-shell-cta):hover {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+/* Legacy CTA — remove when migrated to mdui-button */
+
+.sp-portfolio-header .sp-shell-cta,
+.sp-portfolio-header .sp-shell-cta:hover {
+  background-color: var(--sp-shell-accent);
+  color: var(--sp-shell-on-accent);
+  border: 1px solid var(--sp-shell-accent);
+  border-radius: 8px;
+}
+
+/* Footer */
+
+.sp-portfolio-footer {
+  background-color: var(--sp-shell-panel);
+  border-top: 1px solid var(--sp-shell-line);
+}
+
+.sp-portfolio-footer .sp-footer-identity > p {
+  font-size: .89rem;
+}
+
+.sp-portfolio-footer .sp-footer-label {
+  color: var(--sp-shell-ink);
+  font-size: .86rem;
+}
+
+.sp-portfolio-footer .sp-footer-links a {
+  min-height: 44px;
+  font-size: .91rem;
+  color: var(--sp-shell-muted);
+}
+
+.sp-portfolio-footer .sp-footer-links a:hover {
+  color: var(--sp-shell-accent);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.sp-portfolio-footer .sp-footer-bottom {
+  border-top: 1px solid var(--sp-shell-line);
+  font-size: .8rem;
+}
+
+.sp-portfolio-footer .sp-footer-signature > span:first-child {
+  color: var(--sp-shell-accent);
+  font-weight: 700;
+}
+
+.sp-portfolio-footer .sp-footer-top {
+  min-height: 44px;
+}
+
+.sp-portfolio-footer .sp-footer-top:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+/* WordPress template-part spacing */
+
+.wp-site-blocks > header:has(.sp-portfolio-header),
+.wp-site-blocks > footer:has(.sp-portfolio-footer),
+.wp-site-blocks > header:has(.sp-portfolio-header) + .sp-home {
+  margin-block: 0 !important;
+}

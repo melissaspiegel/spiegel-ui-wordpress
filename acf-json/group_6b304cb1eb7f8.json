@@ -1,0 +1,588 @@
+{
+    "key": "group_6b304cb1eb7f8",
+    "title": "MoxieSyntaxConfiguration",
+    "fields": [
+        {
+            "key": "field_moxiesyntax_config_001",
+            "label": "Social Links",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moxiesyntax_config_002",
+            "label": "GitHub",
+            "name": "github_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Select or enter your GitHub profile. Set the link text and target.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_moxiesyntax_config_003",
+            "label": "LinkedIn",
+            "name": "linkedin_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Your professional LinkedIn profile.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_moxiesyntax_config_004",
+            "label": "Medium",
+            "name": "medium_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Your technical publishing profile.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_moxiesyntax_config_005",
+            "label": "Upwork",
+            "name": "upwork_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Optional freelance consulting profile.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_moxiesyntax_config_006",
+            "label": "DEV Community",
+            "name": "dev_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Optional developer community profile.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_moxiesyntax_config_007",
+            "label": "Author & Contact",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moxiesyntax_config_008",
+            "label": "Author Name",
+            "name": "author_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "default_value": "Melissa Spiegel",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moxiesyntax_config_009",
+            "label": "Professional Title",
+            "name": "professional_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "default_value": "Senior Software Engineer",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moxiesyntax_config_010",
+            "label": "Public Contact Email",
+            "name": "contact_email",
+            "aria-label": "",
+            "type": "email",
+            "instructions": "Only enter an email intended for public display.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moxiesyntax_config_011",
+            "label": "Contact Page",
+            "name": "contact_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Optional link to your contact page.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_moxiesyntax_config_012",
+            "label": "Profile Image",
+            "name": "author_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Add a professional profile image and descriptive alt text in the Media Library.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "35",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_moxiesyntax_config_013",
+            "label": "Biography",
+            "name": "author_bio",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "A short reusable professional biography.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "65",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "default_value": "",
+            "maxlength": "",
+            "rows": 6,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_moxiesyntax_config_014",
+            "label": "Branding",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moxiesyntax_config_015",
+            "label": "Site Logo",
+            "name": "site_logo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Horizontal brand logo for your dark website header.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_moxiesyntax_config_016",
+            "label": "Site Icon",
+            "name": "site_icon",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Square icon; use an image at least 512 × 512 pixels.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_moxiesyntax_config_017",
+            "label": "Primary Color",
+            "name": "primary_color",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "default_value": "#C6F432",
+            "enable_opacity": 0,
+            "return_format": "string",
+            "custom_palette_source": "",
+            "palette_colors": "",
+            "show_color_wheel": true
+        },
+        {
+            "key": "field_moxiesyntax_config_018",
+            "label": "Surface Color",
+            "name": "surface_color",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "default_value": "#101820",
+            "enable_opacity": 0,
+            "return_format": "string",
+            "custom_palette_source": "",
+            "palette_colors": "",
+            "show_color_wheel": true
+        },
+        {
+            "key": "field_moxiesyntax_config_019",
+            "label": "On-Surface Color",
+            "name": "on_surface_color",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "default_value": "#F8FAFC",
+            "enable_opacity": 0,
+            "return_format": "string",
+            "custom_palette_source": "",
+            "palette_colors": "",
+            "show_color_wheel": true
+        },
+        {
+            "key": "field_moxiesyntax_config_020",
+            "label": "SEO & Sharing",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moxiesyntax_config_021",
+            "label": "Social Sharing Title",
+            "name": "social_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Default sharing title; page-level metadata can override it.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "default_value": "MoxieSyntax — Engineering with Purpose",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_moxiesyntax_config_022",
+            "label": "Social Sharing Description",
+            "name": "social_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Default social preview description.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "default_value": "Accessible software. Intelligent tools.",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_moxiesyntax_config_023",
+            "label": "Social Sharing Image",
+            "name": "social_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Upload a branded landscape Open Graph image (recommended ratio 1200 × 630).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_moxiesyntax_config_024",
+            "label": "Products & Resources",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_moxiesyntax_config_025",
+            "label": "Resume Studio",
+            "name": "resume_studio_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Public link to Resume Studio, when available.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_moxiesyntax_config_026",
+            "label": "Spiegel PDF Studio",
+            "name": "pdf_studio_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Public link to Spiegel PDF Studio, when available.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_moxiesyntax_config_027",
+            "label": "Documentation",
+            "name": "documentation_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Public link to technical documentation.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_moxiesyntax_config_028",
+            "label": "Accessibility Resources",
+            "name": "accessibility_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Public link to accessibility resources.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": 0,
+            "return_format": "array"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "moxiesyntax-config"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Global public-facing MoxieSyntax configuration. WordPress core settings remain the source for site name and tagline.",
+    "show_in_rest": 0,
+    "display_title": "MoxieSyntax Acf Configuration",
+    "enable_acf_abilities": 0,
+    "ai_description": "",
+    "modified": 1798331532
+}
