@@ -4,6 +4,7 @@ defined('ABSPATH') || exit;
 
 function spiegel_studio_files() {
     return [
+        'urls' => ['config/site-urls.json', 'Site URLs', 'Saved reference for setup. Change live local URLs in wp-config.php and the export destination in Simply Static.'],
         'pages' => ['config/pages.json', 'Starter pages', 'Create missing pages with the WordPress setup script.'],
         'templates' => ['config/templates.json', 'Templates', 'Change layouts, titles and supported post types.'],
         'components' => ['config/mdui-overrides.json', 'MDUI overrides', 'Adjust generated component controls and defaults.'],
@@ -57,6 +58,11 @@ function spiegel_studio_page() {
             'raw' => $raw === false ? '' : $raw, 'hash' => $raw === false ? '' : hash('sha256', $raw),
             'valid' => $valid, 'exists' => is_file($path), 'readOnly' => $id === 'state'];
     }
+    $static = get_option('simply-static', []);
+    $destination = ($static['destination_url_type'] ?? '') === 'absolute'
+        ? ($static['destination_scheme'] ?? '') . ($static['destination_host'] ?? '') : 'No absolute destination';
+    $data['urls']['description'] .= sprintf(' Active site %s • Dashboard %s • Export %s',
+        home_url('/'), admin_url(), $destination);
     $boot = ['files' => $data, 'canWrite' => spiegel_studio_writable(),
         'nonce' => wp_create_nonce('spiegel_studio_save'), 'ajax' => admin_url('admin-ajax.php')];
     echo '<div class="wrap spiegel-studio"><h1>Spiegel UI Configuration</h1><div id="spiegel-studio-root"></div></div>';
@@ -104,6 +110,17 @@ function spiegel_studio_validate($id, $data) {
     } elseif ($id === 'navigation') {
         foreach (get_object_vars($data) as $slug => $name) {
             if (!spiegel_studio_slug($slug) || !is_string($name) || !preg_match('/^[a-z0-9_]+$/D', $name)) { return 'Navigation needs page slugs and unsuffixed Material Icon names.'; }
+        }
+    } elseif ($id === 'urls') {
+        foreach (['home', 'site', 'dashboard', 'staticExport'] as $key) {
+            $url = $data->$key ?? '';
+            if (!is_string($url) || !filter_var($url, FILTER_VALIDATE_URL)
+                || !preg_match('~^https?://[^@?#]+$~D', $url)) {
+                return 'Enter an HTTP or HTTPS URL without credentials, query or fragment for ' . $key;
+            }
+        }
+        if (trailingslashit($data->dashboard) !== trailingslashit($data->site) . 'wp-admin/') {
+            return 'Dashboard must be the WordPress site URL followed by /wp-admin/.';
         }
     } elseif ($id === 'theme') {
         if (!in_array($data->version ?? null, [2,3], true)) { return 'Expected theme.json version 2 or 3.'; }

@@ -5,7 +5,7 @@
     {"slug": "ui-gallery", "title": "UI Gallery", "template": "page-ui-gallery"},
     {"slug": "documentation", "title": "Documentation", "template": "documentation"},
     {"slug": "about", "title": "About Me", "template": "narrow-content"},
-    {"slug": "portfolio", "title": "Portfolio", "template": "full-width"},
+    {"slug": "portfolio", "title": "Portfolio", "template": "portfolio"},
     {"slug": "projects", "title": "Projects", "template": "full-width"},
     {"slug": "blog", "title": "Blog"},
     {"slug": "contact", "title": "Contact", "template": "narrow-content"}

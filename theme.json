@@ -9,6 +9,7 @@
     }
   },
   "customTemplates": [
+    {"name": "portfolio", "title": "Portfolio", "postTypes": ["page"]},
     {
       "name": "page-no-title",
       "title": "Page without title",

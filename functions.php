@@ -69,3 +69,11 @@ require_once get_theme_file_path('/inc/config-studio.php');
 
 // Load the compound MDUI card blocks.
 require_once get_theme_file_path('/inc/content-card.php');
+
+add_action('wp_enqueue_scripts', function () {
+    if (!is_page_template('portfolio')) { return; }
+    foreach (['bootstrap-grid', 'portfolio'] as $name) {
+        $path = "assets/portfolio/$name.css";
+        wp_enqueue_style("spiegel-$name", get_theme_file_uri($path), [], filemtime(get_theme_file_path($path)));
+    }
+}, 30);
